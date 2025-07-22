@@ -11,5 +11,8 @@ ultralytics>=8.0.0
 # Data handling
 Pillow>=9.0.0
 
+# Web UI dependencies (for headless systems)
+Flask>=2.0.0
+
 # Optional: For enhanced logging
 loguru>=0.6.0

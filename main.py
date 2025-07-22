@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Enhanced Thermal Fruit Analysis System
+Enhanced Thermal Fruit Analysis System with Real UI Controls
 Main application entry point
 """
 import os
@@ -23,7 +23,7 @@ from utils.fps_counter import FPSCounter
 from utils.system_monitor import SystemMonitor
 
 class ThermalFruitAnalysisApp:
-    """Main application class for thermal fruit analysis"""
+    """Main application class for thermal fruit analysis with real UI controls"""
     
     def __init__(self):
         self.setup_logging()
@@ -69,7 +69,7 @@ class ThermalFruitAnalysisApp:
         Returns:
             True if initialization successful, False otherwise
         """
-        self.logger.info("Starting Enhanced Thermal Fruit Analysis System...")
+        self.logger.info("Starting Enhanced Thermal Fruit Analysis System with Real UI...")
         
         # Find YOLO model
         model_path = self._find_model()
@@ -97,7 +97,7 @@ class ThermalFruitAnalysisApp:
             return
         
         self.running = True
-        self.logger.info("✓ Enhanced thermal fruit analysis started!")
+        self.logger.info("✓ Enhanced thermal fruit analysis with real UI started!")
         
         if self.display_service.is_available():
             self._print_controls_help()
@@ -137,6 +137,9 @@ class ThermalFruitAnalysisApp:
             from ultralytics import YOLO
             self.logger.info("✓ Ultralytics available")
             
+            import tkinter as tk
+            self.logger.info("✓ Tkinter available for UI controls")
+            
             return True
         except ImportError as e:
             self.logger.error(f"❌ Missing dependency: {e}")
@@ -154,30 +157,22 @@ class ThermalFruitAnalysisApp:
         if not self.inference_service.initialize():
             return False
         
-        # Display service
+        # Display service with web control panel only
         self.display_service = DisplayService(self.logger)
         if not self.display_service.initialize():
             self.logger.warning("Display not available - running in headless mode")
         else:
             if not self.display_service.create_main_window():
                 return False
-            
-            # Create trackbars
-            initial_values = {
-                'rgb_weight': int(self.rgb_weight * 100),
-                'depth_plane': self.static_depth_plane,
-                'confidence': int(self.confidence_threshold * 100)
-            }
-            self.display_service.create_trackbars(initial_values)
         
         return True
     
     def _setup_parameter_callbacks(self) -> None:
-        """Setup callbacks for parameter updates"""
-        self.display_service.register_update_callback('rgb_weight', self._update_rgb_weight)
-        self.display_service.register_update_callback('depth_plane', self._update_depth_plane)
-        self.display_service.register_update_callback('confidence', self._update_confidence)
-        self.display_service.register_update_callback('select_fruit', self._update_selected_fruit)
+        """Setup callbacks for parameter updates from real UI"""
+        self.display_service.register_parameter_callback('rgb_weight', self._update_rgb_weight)
+        self.display_service.register_parameter_callback('depth_plane', self._update_depth_plane)
+        self.display_service.register_parameter_callback('confidence', self._update_confidence)
+        self.display_service.register_fruit_selection_callback(self._update_selected_fruit)
     
     def _process_frame(self) -> None:
         """Process a single frame"""
@@ -241,7 +236,7 @@ class ThermalFruitAnalysisApp:
         # Prepare system info
         system_info = self._get_system_info(thermal_frame)
         
-        # Update display
+        # Update display (this will also update the real UI control panel)
         self.display_service.update_display(
             rgb_detected, thermal_aligned, fruit_mask, rgb_annotated,
             detections, self.fps_counter.get_fps(), system_info
@@ -276,23 +271,14 @@ class ThermalFruitAnalysisApp:
             cv2.putText(rgb_detected, label, (x1, y1 - 10),
                        cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
             
-            # Enhanced annotations for selected fruit
+            # Minimal annotations for selected fruit (detailed info in UI panel)
             if idx == selected_index:
-                thermal_stats = detection.thermal_stats
-                fst_data = detection.fst_data
-                
-                info_lines = [
-                    f"SELECTED: {class_name.upper()}",
-                    f"Temp: {thermal_stats.mean:.1f}°C"
-                ]
-                
-                if fst_data and fst_data.fst:
-                    info_lines.append(f"FST: {fst_data.fst:.1f}°C")
-                
-                for i, line in enumerate(info_lines):
-                    cv2.putText(rgb_annotated, line, 
-                               (x2 + 5, y1 + 20 + i * 20),
-                               cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
+                cv2.putText(rgb_annotated, f"SELECTED: {class_name.upper()}", 
+                           (x2 + 5, y1 + 20),
+                           cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
+                cv2.putText(rgb_annotated, "See Control Panel for details", 
+                           (x2 + 5, y1 + 40),
+                           cv2.FONT_HERSHEY_SIMPLEX, 0.4, color, 1)
     
     def _get_system_info(self, thermal_frame: np.ndarray) -> dict:
         """Prepare system information for display"""
@@ -327,10 +313,10 @@ class ThermalFruitAnalysisApp:
             self.running = False
         elif action == 'save':
             self._save_analysis_data()
-        elif action == 'reset':
-            self._reset_parameters()
         elif action == 'help':
             self._print_controls_help()
+        elif action == 'open_web_panel':
+            self._open_web_panel()
         elif action.startswith('select_fruit_'):
             fruit_num = int(action.split('_')[-1])
             if self.latest_results and fruit_num < len(self.latest_results.detections):
@@ -405,29 +391,6 @@ class ThermalFruitAnalysisApp:
         except Exception as e:
             self.logger.error(f"Failed to save analysis data: {e}")
     
-    def _reset_parameters(self) -> None:
-        """Reset all parameters to defaults"""
-        self.rgb_weight = RGB_WEIGHT
-        self.thermal_weight = THERMAL_WEIGHT
-        self.static_depth_plane = STATIC_DEPTH_PLANE
-        self.confidence_threshold = CONFIDENCE_THRESHOLD
-        
-        # Update services
-        self.camera_service.update_depth_plane(self.static_depth_plane)
-        self.inference_service.update_confidence_threshold(self.confidence_threshold)
-        
-        # Update display trackbars
-        if self.display_service.is_available():
-            values = {
-                'rgb_weight': int(self.rgb_weight * 100),
-                'depth_plane': self.static_depth_plane,
-                'confidence': int(self.confidence_threshold * 100)
-            }
-            self.display_service.update_trackbar_values(values)
-            self.display_service.set_selected_fruit_index(0)
-        
-        self.logger.info("✓ Parameters reset to defaults")
-    
     def _update_status(self) -> None:
         """Print periodic status updates"""
         if self.frame_count % 150 == 0:  # Every 10 seconds at 15fps
@@ -440,51 +403,68 @@ class ThermalFruitAnalysisApp:
                 f"CPU: {status.cpu_usage:.1f}%, Selected: {selected}"
             )
     
+    def _open_web_panel(self) -> None:
+        """Open web control panel in browser"""
+        try:
+            import webbrowser
+            webbrowser.open('http://localhost:5000')
+            self.logger.info("✓ Opening web control panel in browser")
+        except Exception as e:
+            self.logger.error(f"Could not open browser: {e}")
+            self.logger.info("Manually open: http://localhost:5000")
+    
     def _print_controls_help(self) -> None:
         """Print help information"""
-        print("\n=== Enhanced Thermal Fruit Analysis Controls ===")
-        print("Trackbars:")
-        print("  - RGB Weight %: Thermal/RGB blend (0=thermal only, 100=RGB only)")
-        print("  - Depth Plane: Thermal alignment depth in mm")
-        print("  - Confidence %: YOLO detection confidence threshold")
-        print("  - Select Fruit: Choose fruit for detailed analysis")
-        print("Keyboard:")
+        print("\n=== Enhanced Thermal Fruit Analysis with Real UI Controls ===")
+        print("Main Display:")
+        print("  - 2x2 quad view showing RGB, Thermal, Mask, and Analysis")
+        print("  - Yellow boxes indicate selected fruit")
+        print("")
+        print("Control Panel (Separate Window):")
+        print("  - Real sliders for RGB Weight, Depth Plane, Confidence")
+        print("  - Dropdown menu for fruit selection")
+        print("  - Tabbed interface for Thermal, FST, and Color analysis")
+        print("  - Export and Reset buttons")
+        print("")
+        print("Keyboard Shortcuts (Main Window):")
         print("  - Numbers 1-9: Quick fruit selection")
+        print("  - 'c': Show/Focus control panel window")
         print("  - 'q': Quit application")
-        print("  - 's': Save comprehensive analysis data")
-        print("  - 'r': Reset all settings to defaults")
+        print("  - 's': Save analysis data")
         print("  - 'h': Show this help")
-        print("Display Panels:")
-        print("  1. RGB + Detections: Basic fruit detection boxes")
-        print("  2. Thermal Aligned: Thermal-RGB blend with detections")
-        print("  3. Fruit Mask: Binary mask of detected fruit regions")
-        print("  4. Thermal Analysis: RGB with detailed temperature stats")
-        print("Analysis Panel:")
-        print("  - Shows FST (Fruit Surface Temperature)")
-        print("  - Color distribution with interactive graph")
-        print("  - Detailed thermal statistics per fruit")
-        print("==============================================\n")
+        print("")
+        print("Analysis Features:")
+        print("  - FST: Fruit Surface Temperature (hottest 20% pixels)")
+        print("  - Color Distribution: Red, Yellow, Green percentages")
+        print("  - Real-time thermal statistics")
+        print("  - Visual progress bars for color analysis")
+        print("  - Ripeness indicators based on color")
+        print("=============================================================\n")
     
-    # Parameter update callbacks
-    def _update_rgb_weight(self, value: int) -> None:
-        """Update RGB weight parameter"""
-        self.rgb_weight = float(value) / 100.0
+    # Parameter update callbacks (called from real UI controls)
+    def _update_rgb_weight(self, value: float) -> None:
+        """Update RGB weight parameter from UI"""
+        self.rgb_weight = value / 100.0
         self.thermal_weight = 1.0 - self.rgb_weight
+        self.logger.debug(f"RGB weight updated: {self.rgb_weight:.2f}")
     
     def _update_depth_plane(self, value: int) -> None:
-        """Update depth plane parameter"""
+        """Update depth plane parameter from UI"""
         self.static_depth_plane = value
         self.camera_service.update_depth_plane(value)
+        self.logger.debug(f"Depth plane updated: {value}")
     
-    def _update_confidence(self, value: int) -> None:
-        """Update confidence threshold parameter"""
-        self.confidence_threshold = float(value) / 100.0
+    def _update_confidence(self, value: float) -> None:
+        """Update confidence threshold parameter from UI"""
+        self.confidence_threshold = value / 100.0
         self.inference_service.update_confidence_threshold(self.confidence_threshold)
+        self.logger.debug(f"Confidence updated: {self.confidence_threshold:.2f}")
     
-    def _update_selected_fruit(self, value: int) -> None:
-        """Update selected fruit index"""
-        # This is handled directly by display service
-        pass
+    def _update_selected_fruit(self, index: int) -> None:
+        """Update selected fruit index from UI"""
+        if self.latest_results and index < len(self.latest_results.detections):
+            self.display_service.set_selected_fruit_index(index)
+            self.logger.debug(f"Selected fruit updated: {index + 1}")
     
     def _cleanup(self) -> None:
         """Cleanup application resources"""
