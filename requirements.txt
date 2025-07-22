@@ -1,0 +1,15 @@
+# Core dependencies
+numpy>=1.21.0
+opencv-python>=4.5.0
+matplotlib>=3.5.0
+psutil>=5.8.0
+
+# DepthAI and YOLO
+depthai>=2.20.0
+ultralytics>=8.0.0
+
+# Data handling
+Pillow>=9.0.0
+
+# Optional: For enhanced logging
+loguru>=0.6.0
