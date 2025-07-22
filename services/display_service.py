@@ -180,6 +180,14 @@ class DisplayService:
             return 'help'
         elif key == ord('w'):  # Open web panel in browser
             return 'open_web_panel'
+        elif key == ord('l'):  # Force log current detections
+            return 'force_log'
+        elif key == ord('i'):  # Show log statistics
+            return 'show_log_stats'
+        elif key == ord('t'):  # Toggle auto logging
+            return 'toggle_auto_log'
+        elif key == ord('r'):  # Change log interval
+            return 'change_log_interval'
         elif KEY_BINDINGS['fruit_1'] <= key <= KEY_BINDINGS['fruit_9']:
             # Handle fruit selection
             fruit_num = key - KEY_BINDINGS['fruit_1']
@@ -234,14 +242,91 @@ class DisplayService:
             cv2.putText(fruit_mask, f"Coverage: {mask_coverage:.1f}%", 
                        (10, fruit_mask.shape[0] - 30), font, 0.7, color, 2)
         
-        # Panel 4: Web control instructions
-        cv2.putText(rgb_annotated, f"CPU: {system_info.get('cpu_usage', 0):.1f}% | "
-                   f"Temp: {system_info.get('system_temp', 0):.1f}°C", 
-                   (10, rgb_annotated.shape[0] - 90), font, 0.7, color, 2)
-        cv2.putText(rgb_annotated, f"Web Control: http://localhost:5000", 
-                   (10, rgb_annotated.shape[0] - 60), font, 0.6, (0, 255, 255), 2)
-        cv2.putText(rgb_annotated, f"Press 'w' to open in browser", 
-                   (10, rgb_annotated.shape[0] - 30), font, 0.6, (0, 255, 255), 2)
+        # Panel 4: Enhanced analysis visualization
+        self._add_analysis_visualization(rgb_annotated, detections, system_info)
+    
+    def _add_analysis_visualization(self, rgb_annotated: np.ndarray, 
+                                   detections: List[FruitDetection], system_info: dict) -> None:
+        """Add minimal system info - FST and color data shown in main annotations"""
+        height, width = rgb_annotated.shape[:2]
+        font = cv2.FONT_HERSHEY_SIMPLEX
+        
+        # Add minimal system info at bottom
+        system_y = height - 40
+        cpu_temp_text = f"CPU: {system_info.get('cpu_usage', 0):.1f}% | Temp: {system_info.get('system_temp', 0):.1f}°C"
+        cv2.putText(rgb_annotated, cpu_temp_text, (10, system_y), font, 0.5, (200, 200, 200), 1)
+        
+        # Selected fruit indicator
+        if len(detections) > 0 and self.selected_fruit_index < len(detections):
+            selected_fruit = detections[self.selected_fruit_index]
+            selected_text = f"Selected: {selected_fruit.class_name.title()} #{self.selected_fruit_index + 1}"
+            cv2.putText(rgb_annotated, selected_text, (10, system_y + 20), font, 0.5, (0, 255, 255), 1)
+    
+    def _get_fst_color(self, fst_value: float) -> tuple:
+        """Get color for FST value based on temperature ranges"""
+        if fst_value < 10:
+            return (255, 0, 0)    # Blue - too cold
+        elif fst_value < 15:
+            return (255, 255, 0)  # Cyan - cool
+        elif fst_value <= 25:
+            return (0, 255, 0)    # Green - normal
+        elif fst_value <= 30:
+            return (0, 255, 255)  # Yellow - warm
+        else:
+            return (0, 0, 255)    # Red - hot
+    
+    def _get_dominant_color(self, color_data) -> str:
+        """Get the dominant color name"""
+        colors = {
+            'Red': color_data.red_percent,
+            'Yellow': color_data.yellow_percent,
+            'Green': color_data.green_percent
+        }
+        return max(colors, key=colors.get)
+    
+    def _get_color_rgb(self, color_name: str) -> tuple:
+        """Get BGR color tuple for OpenCV"""
+        color_map = {
+            'Red': (0, 0, 255),
+            'Yellow': (0, 255, 255),
+            'Green': (0, 255, 0)
+        }
+        return color_map.get(color_name, (255, 255, 255))
+    
+    def _add_color_legend(self, img: np.ndarray, width: int, height: int) -> None:
+        """Add color and FST legends"""
+        legend_x = width - 180
+        legend_y = height - 120
+        
+        # FST legend
+        cv2.putText(img, "FST Legend:", (legend_x, legend_y), 
+                   cv2.FONT_HERSHEY_SIMPLEX, 0.4, (255, 255, 255), 1)
+        
+        fst_ranges = [
+            ("<10°C", (255, 0, 0)),
+            ("10-15°C", (255, 255, 0)),
+            ("15-25°C", (0, 255, 0)),
+            ("25-30°C", (0, 255, 255)),
+            (">30°C", (0, 0, 255))
+        ]
+        
+        for i, (temp_range, color) in enumerate(fst_ranges):
+            y_pos = legend_y + 15 + (i * 12)
+            cv2.circle(img, (legend_x + 10, y_pos), 4, color, -1)
+            cv2.putText(img, temp_range, (legend_x + 20, y_pos + 3), 
+                       cv2.FONT_HERSHEY_SIMPLEX, 0.3, (200, 200, 200), 1)
+        
+        # Color legend
+        color_legend_y = legend_y + 80
+        cv2.putText(img, "Color:", (legend_x, color_legend_y), 
+                   cv2.FONT_HERSHEY_SIMPLEX, 0.4, (255, 255, 255), 1)
+        
+        colors = [("Red", (0, 0, 255)), ("Yellow", (0, 255, 255)), ("Green", (0, 255, 0))]
+        for i, (color_name, color_bgr) in enumerate(colors):
+            y_pos = color_legend_y + 15 + (i * 12)
+            cv2.circle(img, (legend_x + 10, y_pos), 4, color_bgr, -1)
+            cv2.putText(img, color_name, (legend_x + 20, y_pos + 3), 
+                       cv2.FONT_HERSHEY_SIMPLEX, 0.3, (200, 200, 200), 1)
     
     def _create_quad_layout(self, rgb_detected: np.ndarray, thermal_aligned: np.ndarray,
                            fruit_mask: np.ndarray, rgb_annotated: np.ndarray) -> np.ndarray:
@@ -267,7 +352,7 @@ class DisplayService:
         cv2.putText(rgb_panel, PANEL_LABELS['rgb_detected'], (10, 30), font, 0.8, label_color, 2)
         cv2.putText(thermal_panel, PANEL_LABELS['thermal_aligned'], (10, 30), font, 0.8, label_color, 2)
         cv2.putText(mask_panel, PANEL_LABELS['fruit_mask'], (10, 30), font, 0.8, label_color, 2)
-        cv2.putText(annotated_panel, PANEL_LABELS['thermal_analysis'], (10, 30), font, 0.8, label_color, 2)
+        cv2.putText(annotated_panel, "FST & Color Analysis", (10, 30), font, 0.8, label_color, 2)
         
         # Create quad layout
         top_row = np.hstack([rgb_panel, thermal_panel])

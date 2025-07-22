@@ -1,8 +1,4 @@
-#!/usr/bin/env python3
-"""
-Enhanced Thermal Fruit Analysis System with Real UI Controls
-Main application entry point
-"""
+
 import os
 import time
 import json
@@ -14,11 +10,13 @@ import numpy as np
 # Local imports
 from config.settings import (
     MODEL_CANDIDATES, PROCESSING_INTERVAL, RGB_WEIGHT, THERMAL_WEIGHT, 
-    STATIC_DEPTH_PLANE, CONFIDENCE_THRESHOLD, EXPORTS_DIR, LOGS_DIR
+    STATIC_DEPTH_PLANE, CONFIDENCE_THRESHOLD, EXPORTS_DIR, LOGS_DIR,
+    LOGGING_INTERVAL_SECONDS, ENABLE_AUTO_LOGGING, MAX_LOG_FILES_PER_DAY
 )
 from services.camera_service import CameraService
 from services.inference_service import InferenceService
 from services.display_service import DisplayService
+from services.data_logger import DataLogger
 from utils.fps_counter import FPSCounter
 from utils.system_monitor import SystemMonitor
 
@@ -33,6 +31,7 @@ class ThermalFruitAnalysisApp:
         self.camera_service: CameraService = None
         self.inference_service: InferenceService = None
         self.display_service: DisplayService = None
+        self.data_logger: DataLogger = None
         
         # Utilities
         self.fps_counter = FPSCounter()
@@ -48,6 +47,10 @@ class ThermalFruitAnalysisApp:
         self.thermal_weight = THERMAL_WEIGHT
         self.static_depth_plane = STATIC_DEPTH_PLANE
         self.confidence_threshold = CONFIDENCE_THRESHOLD
+        
+        # Data logging parameters
+        self.logging_interval = LOGGING_INTERVAL_SECONDS
+        self.auto_logging_enabled = ENABLE_AUTO_LOGGING
         
     def setup_logging(self):
         """Setup logging configuration"""
@@ -165,6 +168,9 @@ class ThermalFruitAnalysisApp:
             if not self.display_service.create_main_window():
                 return False
         
+        # Data logger service
+        self.data_logger = DataLogger(logger=self.logger)
+        
         return True
     
     def _setup_parameter_callbacks(self) -> None:
@@ -199,6 +205,10 @@ class ThermalFruitAnalysisApp:
         results = self.inference_service.get_results()
         if results is not None:
             self.latest_results = results
+            
+            # Log fruit detection data if we have new detections
+            if results.detections:
+                self._log_detection_data(frame_data.rgb_frame, thermal_frame, results.detections)
         
         # Update display if available
         if self.display_service.is_available() and self.latest_results:
@@ -271,14 +281,27 @@ class ThermalFruitAnalysisApp:
             cv2.putText(rgb_detected, label, (x1, y1 - 10),
                        cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
             
-            # Minimal annotations for selected fruit (detailed info in UI panel)
+            # Enhanced annotations for selected fruit with FST and color data
             if idx == selected_index:
-                cv2.putText(rgb_annotated, f"SELECTED: {class_name.upper()}", 
-                           (x2 + 5, y1 + 20),
-                           cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
-                cv2.putText(rgb_annotated, "See Control Panel for details", 
-                           (x2 + 5, y1 + 40),
-                           cv2.FONT_HERSHEY_SIMPLEX, 0.4, color, 1)
+                cv2.putText(rgb_annotated, f"Fruit: {class_name.upper()}", 
+                           (x2 + 5, y1 + 20), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
+                
+                # Show FST data if available
+                if detection.fst_data and detection.fst_data.fst is not None:
+                    cv2.putText(rgb_annotated, f"FST: {detection.fst_data.fst:.1f}C", 
+                               (x2 + 5, y1 + 40), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 255, 255), 2)
+                else:
+                    cv2.putText(rgb_annotated, "FST: N/A", 
+                               (x2 + 5, y1 + 40), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (128, 128, 128), 1)
+                
+                # Show color percentages if available
+                if detection.color_data:
+                    color_text = f"R:{detection.color_data.red_percent:.0f}% Y:{detection.color_data.yellow_percent:.0f}% G:{detection.color_data.green_percent:.0f}%"
+                    cv2.putText(rgb_annotated, color_text, 
+                               (x2 + 5, y1 + 60), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (200, 200, 200), 1)
+                else:
+                    cv2.putText(rgb_annotated, "Color: N/A", 
+                               (x2 + 5, y1 + 60), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (128, 128, 128), 1)
     
     def _get_system_info(self, thermal_frame: np.ndarray) -> dict:
         """Prepare system information for display"""
@@ -313,6 +336,14 @@ class ThermalFruitAnalysisApp:
             self.running = False
         elif action == 'save':
             self._save_analysis_data()
+        elif action == 'force_log':
+            self._force_log_current_detections()
+        elif action == 'show_log_stats':
+            self._show_log_statistics()
+        elif action == 'toggle_auto_log':
+            self._toggle_auto_logging()
+        elif action == 'change_log_interval':
+            self._change_log_interval()
         elif action == 'help':
             self._print_controls_help()
         elif action == 'open_web_panel':
@@ -322,6 +353,48 @@ class ThermalFruitAnalysisApp:
             if self.latest_results and fruit_num < len(self.latest_results.detections):
                 self.display_service.set_selected_fruit_index(fruit_num)
                 self.logger.info(f"✓ Selected fruit {fruit_num + 1}")
+    
+    def _log_detection_data(self, rgb_frame: np.ndarray, thermal_frame: np.ndarray, 
+                           detections: list) -> None:
+        """Log fruit detection data to files and CSV"""
+        try:
+            # Check if auto-logging is enabled
+            if not self.auto_logging_enabled:
+                return
+            
+            # Only log if we have valid detections
+            if not detections or not self.data_logger:
+                return
+            
+            # Check if enough time has passed since last log for this type of fruit
+            current_time = time.time()
+            should_log = False
+            
+            # Throttling: only log once per fruit type every LOGGING_INTERVAL_SECONDS
+            if not hasattr(self, '_last_log_time'):
+                self._last_log_time = {}
+            
+            for detection in detections:
+                # Create a spatial key to avoid logging the same fruit multiple times
+                fruit_key = f"{detection.class_name}_{int(detection.bbox[0])//50}_{int(detection.bbox[1])//50}"
+                last_logged = self._last_log_time.get(fruit_key, 0)
+                
+                if current_time - last_logged > self.logging_interval:
+                    should_log = True
+                    self._last_log_time[fruit_key] = current_time
+                    break
+            
+            if should_log:
+                # Log the detections
+                logged_ids = self.data_logger.log_fruit_detection(
+                    rgb_frame, thermal_frame, detections
+                )
+                
+                if logged_ids:
+                    self.logger.info(f"✓ Auto-logged {len(logged_ids)} fruit detections: {', '.join(logged_ids)}")
+                    
+        except Exception as e:
+            self.logger.error(f"Failed to log detection data: {e}")
     
     def _save_analysis_data(self) -> None:
         """Save comprehensive analysis data"""
@@ -403,6 +476,115 @@ class ThermalFruitAnalysisApp:
                 f"CPU: {status.cpu_usage:.1f}%, Selected: {selected}"
             )
     
+    def _force_log_current_detections(self) -> None:
+        """Force log current detections immediately (ignoring throttling)"""
+        if not self.latest_results or not self.latest_results.detections:
+            self.logger.warning("No current detections to log")
+            return
+        
+        try:
+            # Get current frame data
+            frame_data = self.camera_service.get_frame_data(self.frame_count)
+            if frame_data is None:
+                self.logger.warning("No current frame data available")
+                return
+            
+            # Handle NaN values in thermal frame
+            thermal_frame = frame_data.thermal_frame.copy()
+            mask = np.isnan(thermal_frame)
+            if np.any(mask):
+                thermal_frame[mask] = np.nanmean(thermal_frame)
+            
+            # Force log without throttling
+            logged_ids = self.data_logger.log_fruit_detection(
+                frame_data.rgb_frame, thermal_frame, self.latest_results.detections
+            )
+            
+            if logged_ids:
+                self.logger.info(f"✓ Force logged {len(logged_ids)} detections: {', '.join(logged_ids)}")
+            
+        except Exception as e:
+            self.logger.error(f"Failed to force log detections: {e}")
+    
+    def _toggle_auto_logging(self) -> None:
+        """Toggle automatic logging on/off"""
+        self.auto_logging_enabled = not self.auto_logging_enabled
+        status = "enabled" if self.auto_logging_enabled else "disabled"
+        self.logger.info(f"✓ Auto-logging {status}")
+        print(f"🔄 Auto-logging {status} (interval: {self.logging_interval}s)")
+    
+    def _change_log_interval(self) -> None:
+        """Change the logging interval"""
+        try:
+            print(f"\nCurrent logging interval: {self.logging_interval} seconds")
+            print("Common intervals:")
+            print("  1 = 1 second (frequent)")
+            print("  5 = 5 seconds (default)")
+            print("  10 = 10 seconds") 
+            print("  30 = 30 seconds")
+            print("  60 = 1 minute (sparse)")
+            
+            new_interval = float(input("Enter new interval in seconds: "))
+            
+            if new_interval < 0.1:
+                print("❌ Interval too small (minimum 0.1 seconds)")
+                return
+            elif new_interval > 3600:
+                print("❌ Interval too large (maximum 1 hour)")
+                return
+            
+            self.logging_interval = new_interval
+            self.logger.info(f"✓ Logging interval changed to {self.logging_interval} seconds")
+            print(f"✅ Logging interval set to {self.logging_interval} seconds")
+            
+        except (ValueError, KeyboardInterrupt):
+            print("❌ Invalid input or cancelled")
+    
+    def _show_log_statistics(self) -> None:
+        """Show data logging statistics"""
+        try:
+            stats = self.data_logger.get_log_statistics()
+            
+            print("\n" + "="*50)
+            print("📊 DATA LOGGING STATISTICS")
+            print("="*50)
+            print(f"Total Records: {stats.get('total_records', 0)}")
+            print(f"CSV File Size: {stats.get('csv_file_size', 0)} bytes")
+            
+            # Fruit type breakdown
+            fruit_types = stats.get('fruit_types', {})
+            if fruit_types:
+                print("\nFruit Type Breakdown:")
+                for fruit_type, count in fruit_types.items():
+                    print(f"  {fruit_type}: {count}")
+            
+            # Date range
+            date_range = stats.get('date_range', {})
+            if date_range.get('earliest') and date_range.get('latest'):
+                print(f"\nDate Range:")
+                print(f"  Earliest: {date_range['earliest'].strftime('%Y-%m-%d %H:%M:%S')}")
+                print(f"  Latest: {date_range['latest'].strftime('%Y-%m-%d %H:%M:%S')}")
+            
+            # Temperature stats
+            temp_stats = stats.get('temperature_stats', {})
+            if temp_stats.get('min') is not None:
+                print(f"\nTemperature Statistics:")
+                print(f"  Min: {temp_stats['min']:.2f}°C")
+                print(f"  Max: {temp_stats['max']:.2f}°C")
+                print(f"  Avg: {temp_stats['avg']:.2f}°C")
+            
+            print(f"\nData Location: {self.data_logger.base_data_dir}")
+            print(f"CSV File: {self.data_logger.csv_file}")
+            print("")
+            print("CURRENT LOGGING SETTINGS:")
+            print(f"  Auto-logging: {'✅ Enabled' if self.auto_logging_enabled else '❌ Disabled'}")
+            print(f"  Logging interval: {self.logging_interval} seconds")
+            print(f"  Max files per day: {MAX_LOG_FILES_PER_DAY}")
+            print("="*50)
+            
+        except Exception as e:
+            self.logger.error(f"Failed to show log statistics: {e}")
+    
     def _open_web_panel(self) -> None:
         """Open web control panel in browser"""
         try:
@@ -434,11 +616,11 @@ class ThermalFruitAnalysisApp:
         print("  - 'h': Show this help")
         print("")
         print("Analysis Features:")
-        print("  - FST: Fruit Surface Temperature (hottest 20% pixels)")
-        print("  - Color Distribution: Red, Yellow, Green percentages")
-        print("  - Real-time thermal statistics")
-        print("  - Visual progress bars for color analysis")
-        print("  - Ripeness indicators based on color")
+        print("  - FST: Fruit Surface Temperature displayed next to bounding boxes")
+        print("  - Color Distribution: R, Y, G percentages shown for each fruit")
+        print("  - Real-time thermal statistics in web panel")
+        print("  - Enhanced bounding boxes with color coding")
+        print("  - Clean, uncluttered analysis view")
         print("=============================================================\n")
     
     # Parameter update callbacks (called from real UI controls)

@@ -62,3 +62,8 @@ LOGS_DIR = os.path.join(DATA_DIR, "logs")
 # Ensure directories exist
 os.makedirs(EXPORTS_DIR, exist_ok=True)
 os.makedirs(LOGS_DIR, exist_ok=True)
+
+# Data logging settings
+LOGGING_INTERVAL_SECONDS = 10.0  # Time between automatic fruit detection logs
+ENABLE_AUTO_LOGGING = True      # Enable/disable automatic logging
+MAX_LOG_FILES_PER_DAY = 1000    # Maximum number of image files per day

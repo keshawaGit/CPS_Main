@@ -1,0 +1,98 @@
+2025-07-21 21:30:17,791 - __main__ - INFO - Starting Enhanced Thermal Fruit Analysis System with Real UI...
+2025-07-21 21:30:17,791 - __main__ - INFO - ✓ Using YOLO model: ML_models/best.pt
+2025-07-21 21:30:17,791 - __main__ - INFO - DepthAI version: 2.30.0.0
+2025-07-21 21:30:19,339 - __main__ - INFO - ✓ Ultralytics available
+2025-07-21 21:30:19,340 - __main__ - INFO - ✓ Tkinter available for UI controls
+2025-07-21 21:30:31,274 - __main__ - INFO - ✓ Connected to Oak Thermal device at 169.254.1.222
+2025-07-21 21:30:31,275 - __main__ - INFO - Detecting cameras...
+2025-07-21 21:30:31,280 - __main__ - INFO -   - IMX462 on socket CAM_A
+2025-07-21 21:30:31,280 - __main__ - INFO -   - TINY1C on socket CAM_E
+2025-07-21 21:30:31,280 - __main__ - INFO -     ✓ Thermal camera found: 256x192
+2025-07-21 21:30:31,303 - __main__ - INFO - ✓ Camera calibration loaded
+2025-07-21 21:30:31,304 - __main__ - INFO - ✓ Pipeline created
+2025-07-21 21:30:31,729 - __main__ - INFO - ✓ Pipeline started
+2025-07-21 21:30:32,004 - __main__ - INFO - ✓ YOLO model loaded: ML_models/best.pt
+2025-07-21 21:30:32,004 - __main__ - INFO - Model classes: {0: 'apple', 1: 'grape'}
+2025-07-21 21:30:32,004 - __main__ - INFO - ✓ Starting inference worker thread
+2025-07-21 21:30:32,004 - __main__ - INFO - ✓ Inference service started
+2025-07-21 21:30:32,213 - __main__ - INFO - ✓ Control panel UI initialized
+2025-07-21 21:30:32,214 - __main__ - INFO - ✓ Display environment setup successful
+2025-07-21 21:30:32,224 - __main__ - ERROR - UI error: Calling Tcl from different apartment
+2025-07-21 21:30:32,224 - __main__ - INFO - ✓ Control panel started
+2025-07-21 21:30:32,225 - __main__ - INFO - ✓ Main window and control panel created
+2025-07-21 21:30:32,225 - __main__ - INFO - ✓ Application initialization completed
+2025-07-21 21:30:32,225 - __main__ - INFO - ✓ Enhanced thermal fruit analysis with real UI started!
+2025-07-21 21:30:35,765 - __main__ - INFO - Processing frame 1 for fruit detection...
+2025-07-21 21:30:39,142 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-07-21 21:30:39,344 - __main__ - INFO - Processing frame 2 for fruit detection...
+2025-07-21 21:30:40,877 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-07-21 21:30:41,078 - __main__ - INFO - Processing frame 3 for fruit detection...
+2025-07-21 21:30:42,688 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-07-21 21:30:55,932 - __main__ - INFO - FST: 26.911869049072266, Range: 20.90625-30.84375
+2025-07-21 21:30:57,566 - __main__ - INFO - FST: 26.847936630249023, Range: 20.84375-30.84375
+2025-07-21 21:30:58,359 - __main__ - INFO - Status: 1 fruits, 6.1 FPS, CPU: 43.6%, Selected: 1
+2025-07-21 21:30:59,220 - __main__ - INFO - FST: 24.27743148803711, Range: 19.64453125-26.99609375
+2025-07-21 21:31:00,889 - __main__ - INFO - FST: 27.52432632446289, Range: 20.96875-31.15625
+2025-07-21 21:31:02,640 - __main__ - INFO - FST: 27.637590408325195, Range: 20.96875-31.59375
+2025-07-21 21:31:04,316 - __main__ - INFO - FST: 27.594369888305664, Range: 20.78125-31.65625
+2025-07-21 21:31:06,031 - __main__ - INFO - FST: 27.53938102722168, Range: 20.65625-31.71875
+2025-07-21 21:31:07,718 - __main__ - INFO - FST: 27.592744827270508, Range: 21.03125-32.34375
+2025-07-21 21:31:11,387 - __main__ - INFO - FST: 29.828245162963867, Range: 21.53125-33.28125
+2025-07-21 21:31:13,102 - __main__ - INFO - FST: 29.2773494720459, Range: 21.4375-32.90625
+2025-07-21 21:31:20,097 - __main__ - INFO - FST: 27.353361129760742, Range: 21.6015625-31.03125
+2025-07-21 21:31:23,272 - __main__ - INFO - Status: 0 fruits, 6.0 FPS, CPU: 43.9%, Selected: 1
+2025-07-21 21:31:36,623 - __main__ - INFO - FST: 25.93900489807129, Range: 21.53125-29.931640625
+2025-07-21 21:31:38,427 - __main__ - INFO - FST: 26.670909881591797, Range: 21.40625-31.00390625
+2025-07-21 21:31:40,253 - __main__ - INFO - FST: 26.621931076049805, Range: 21.40625-30.87890625
+2025-07-21 21:31:49,476 - __main__ - INFO - Status: 0 fruits, 5.8 FPS, CPU: 47.5%, Selected: 1
+2025-07-21 21:32:04,185 - __main__ - INFO - FST: 28.80412483215332, Range: 22.65625-33.09375
+2025-07-21 21:32:11,882 - __main__ - INFO - FST: 27.737808227539062, Range: 22.6875-29.875
+2025-07-21 21:32:14,052 - __main__ - INFO - FST: 27.49527931213379, Range: 22.6875-28.65625
+2025-07-21 21:32:15,780 - __main__ - INFO - Status: 1 fruits, 5.6 FPS, CPU: 30.8%, Selected: 1
+2025-07-21 21:32:16,035 - __main__ - INFO - FST: 27.626745223999023, Range: 22.875-28.69921875
+2025-07-21 21:32:17,881 - __main__ - INFO - FST: 27.5062313079834, Range: 23.03125-28.40625
+2025-07-21 21:32:20,069 - __main__ - INFO - FST: 27.989511489868164, Range: 23.09375-28.9375
+2025-07-21 21:32:21,749 - __main__ - INFO - FST: 28.161041259765625, Range: 22.96875-29.21875
+2025-07-21 21:32:23,484 - __main__ - INFO - FST: 27.44862937927246, Range: 22.71875-28.90625
+2025-07-21 21:32:25,241 - __main__ - INFO - FST: 27.768051147460938, Range: 22.78125-28.90625
+2025-07-21 21:32:26,997 - __main__ - INFO - FST: 27.416976928710938, Range: 22.78125-28.59375
+2025-07-21 21:32:28,710 - __main__ - INFO - FST: 27.489437103271484, Range: 22.59375-28.46875
+2025-07-21 21:32:32,233 - __main__ - INFO - FST: 26.243343353271484, Range: 22.3515625-28.34375
+2025-07-21 21:32:40,510 - __main__ - INFO - FST: 28.359899520874023, Range: 22.71875-31.78125
+2025-07-21 21:32:40,761 - __main__ - INFO - Status: 1 fruits, 6.2 FPS, CPU: 0.0%, Selected: 1
+2025-07-21 21:32:45,520 - __main__ - INFO - FST: 23.041296005249023, Range: 20.34375-25.40625
+2025-07-21 21:32:47,300 - __main__ - INFO - FST: 22.6774959564209, Range: 20.28125-26.21875
+2025-07-21 21:32:48,908 - __main__ - INFO - FST: 22.81740379333496, Range: 20.46875-26.21875
+2025-07-21 21:32:50,615 - __main__ - INFO - FST: 22.485197067260742, Range: 20.34375-24.78125
+2025-07-21 21:32:53,989 - __main__ - INFO - FST: 22.479764938354492, Range: 20.34375-24.34375
+2025-07-21 21:32:55,624 - __main__ - INFO - FST: 23.177377700805664, Range: 20.46875-27.78125
+2025-07-21 21:32:57,286 - __main__ - INFO - FST: 23.025390625, Range: 20.71875-24.349609375
+2025-07-21 21:32:59,041 - __main__ - INFO - FST: 23.244342803955078, Range: 20.71875-25.15625
+2025-07-21 21:33:00,653 - __main__ - INFO - FST: 23.401344299316406, Range: 20.6875-25.34375
+2025-07-21 21:33:02,274 - __main__ - INFO - FST: 23.044584274291992, Range: 20.65625-24.96875
+2025-07-21 21:33:03,896 - __main__ - INFO - FST: 23.727548599243164, Range: 20.89453125-26.59375
+2025-07-21 21:33:04,512 - __main__ - INFO - Status: 1 fruits, 6.3 FPS, CPU: 40.0%, Selected: 1
+2025-07-21 21:33:05,550 - __main__ - INFO - FST: 25.30673599243164, Range: 20.84375-29.123046875
+2025-07-21 21:33:08,853 - __main__ - INFO - FST: 28.25422477722168, Range: 22.53125-31.125
+2025-07-21 21:33:12,115 - __main__ - INFO - FST: 31.481203079223633, Range: 22.28125-32.53125
+2025-07-21 21:33:13,753 - __main__ - INFO - FST: 28.60755157470703, Range: 22.40625-32.09375
+2025-07-21 21:33:15,345 - __main__ - INFO - FST: 29.478864669799805, Range: 22.53125-32.65625
+2025-07-21 21:33:17,012 - __main__ - INFO - FST: 30.286529541015625, Range: 22.34375-33.28125
+2025-07-21 21:33:18,738 - __main__ - INFO - FST: 27.277360916137695, Range: 22.09375-32.5625
+2025-07-21 21:33:20,381 - __main__ - INFO - FST: 29.223806381225586, Range: 22.21875-32.84375
+2025-07-21 21:33:22,038 - __main__ - INFO - FST: 29.03545570373535, Range: 22.15625-32.84375
+2025-07-21 21:33:23,642 - __main__ - INFO - FST: 29.040607452392578, Range: 22.46875-32.96875
+2025-07-21 21:33:26,932 - __main__ - INFO - FST: 28.215576171875, Range: 22.40625-33.53125
+2025-07-21 21:33:28,610 - __main__ - INFO - FST: 28.37657928466797, Range: 22.40625-33.59375
+2025-07-21 21:33:28,666 - __main__ - INFO - Status: 1 fruits, 6.2 FPS, CPU: 35.9%, Selected: 1
+2025-07-21 21:33:30,237 - __main__ - INFO - FST: 27.841259002685547, Range: 22.625-33.65625
+2025-07-21 21:33:33,600 - __main__ - INFO - FST: 26.88544464111328, Range: 22.1328125-28.59375
+2025-07-21 21:33:52,614 - __main__ - INFO - Status: 0 fruits, 6.4 FPS, CPU: 26.3%, Selected: 1
+2025-07-21 21:34:15,838 - __main__ - INFO - Status: 0 fruits, 6.5 FPS, CPU: 0.0%, Selected: 1
+2025-07-21 21:34:39,256 - __main__ - INFO - Status: 0 fruits, 6.5 FPS, CPU: 36.8%, Selected: 1
+2025-07-21 21:35:02,724 - __main__ - INFO - Status: 0 fruits, 6.4 FPS, CPU: 33.3%, Selected: 1
+2025-07-21 21:35:26,088 - __main__ - INFO - Status: 0 fruits, 6.4 FPS, CPU: 27.5%, Selected: 1
+2025-07-21 21:35:49,816 - __main__ - INFO - Status: 0 fruits, 6.4 FPS, CPU: 42.9%, Selected: 1
+2025-07-21 21:36:14,007 - __main__ - INFO - Status: 0 fruits, 6.2 FPS, CPU: 2.5%, Selected: 1
+2025-07-21 21:36:16,056 - __main__ - INFO - Application interrupted by user
+2025-07-21 21:36:16,056 - __main__ - INFO - Cleaning up application resources...

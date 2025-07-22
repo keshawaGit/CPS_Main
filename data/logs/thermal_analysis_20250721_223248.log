@@ -1,0 +1,7 @@
+2025-07-21 22:32:48,753 - __main__ - INFO - Starting Enhanced Thermal Fruit Analysis System with Real UI...
+2025-07-21 22:32:48,754 - __main__ - INFO - ✓ Using YOLO model: ML_models/best.pt
+2025-07-21 22:32:48,754 - __main__ - INFO - DepthAI version: 2.30.0.0
+2025-07-21 22:32:50,230 - __main__ - INFO - ✓ Ultralytics available
+2025-07-21 22:32:50,315 - __main__ - INFO - ✓ Tkinter available for UI controls
+2025-07-21 22:32:50,831 - __main__ - ERROR - ❌ Camera initialization failed: Cannot find any device with given deviceInfo
+2025-07-21 22:32:50,831 - __main__ - ERROR - ❌ Application initialization failed

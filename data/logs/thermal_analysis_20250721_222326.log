@@ -1,0 +1,60 @@
+2025-07-21 22:23:26,564 - __main__ - INFO - Starting Enhanced Thermal Fruit Analysis System with Real UI...
+2025-07-21 22:23:26,564 - __main__ - INFO - ✓ Using YOLO model: ML_models/best.pt
+2025-07-21 22:23:26,564 - __main__ - INFO - DepthAI version: 2.30.0.0
+2025-07-21 22:23:28,019 - __main__ - INFO - ✓ Ultralytics available
+2025-07-21 22:23:28,104 - __main__ - INFO - ✓ Tkinter available for UI controls
+2025-07-21 22:23:40,547 - __main__ - INFO - ✓ Connected to Oak Thermal device at 169.254.1.222
+2025-07-21 22:23:40,547 - __main__ - INFO - Detecting cameras...
+2025-07-21 22:23:40,552 - __main__ - INFO -   - IMX462 on socket CAM_A
+2025-07-21 22:23:40,552 - __main__ - INFO -   - TINY1C on socket CAM_E
+2025-07-21 22:23:40,552 - __main__ - INFO -     ✓ Thermal camera found: 256x192
+2025-07-21 22:23:40,575 - __main__ - INFO - ✓ Camera calibration loaded
+2025-07-21 22:23:40,575 - __main__ - INFO - ✓ Pipeline created
+2025-07-21 22:23:41,001 - __main__ - INFO - ✓ Pipeline started
+2025-07-21 22:23:41,265 - __main__ - INFO - ✓ YOLO model loaded: ML_models/best.pt
+2025-07-21 22:23:41,265 - __main__ - INFO - Model classes: {0: 'apple', 1: 'grape'}
+2025-07-21 22:23:41,266 - __main__ - INFO - ✓ Starting inference worker thread
+2025-07-21 22:23:41,266 - __main__ - INFO - ✓ Inference service started
+2025-07-21 22:23:41,365 - __main__ - INFO - ✓ Control panel UI initialized
+2025-07-21 22:23:41,365 - __main__ - INFO - ✓ Tkinter control panel initialized successfully
+2025-07-21 22:23:41,434 - __main__ - INFO - ✓ Web control panel initialized
+2025-07-21 22:23:41,434 - __main__ - INFO - ✓ Web control panel initialized successfully
+2025-07-21 22:23:41,434 - __main__ - INFO - ✓ Using tkinter control panel
+2025-07-21 22:23:41,535 - __main__ - ERROR - UI error: Calling Tcl from different apartment
+2025-07-21 22:23:41,536 - __main__ - INFO - ✓ Control panel started
+2025-07-21 22:23:41,536 - __main__ - INFO - ✓ Tkinter control panel started
+2025-07-21 22:23:41,536 - __main__ - INFO - ✓ Web control panel started at http://localhost:5000
+2025-07-21 22:23:41,537 - __main__ - INFO - Starting web server on all interfaces...
+2025-07-21 22:23:41,537 - __main__ - INFO - ✓ Access the control panel in your browser
+2025-07-21 22:23:41,537 - __main__ - INFO - Access locally: http://localhost:5000
+2025-07-21 22:23:41,538 - __main__ - INFO - Access remotely: http://127.0.1.1:5000
+2025-07-21 22:23:41,538 - __main__ - INFO - ✓ Web panel: http://localhost:5000
+2025-07-21 22:23:41,538 - __main__ - INFO - Network access: http://192.168.30.206:5000
+2025-07-21 22:23:41,538 - __main__ - INFO - ✓ Remote access: http://127.0.1.1:5000
+2025-07-21 22:23:41,539 - __main__ - INFO - ✓ Network access: http://192.168.30.206:5000
+2025-07-21 22:23:41,539 - __main__ - INFO - ✓ Main window created and control panels started
+2025-07-21 22:23:41,539 - __main__ - INFO - ✓ Application initialization completed
+2025-07-21 22:23:41,540 - __main__ - INFO - ✓ Enhanced thermal fruit analysis with real UI started!
+2025-07-21 22:23:41,540 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.30.206:5000
+2025-07-21 22:23:41,541 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-07-21 22:23:41,604 - werkzeug - INFO - 192.168.30.171 - - [21/Jul/2025 22:23:41] "GET /api/status HTTP/1.1" 200 -
+2025-07-21 22:23:45,005 - __main__ - INFO - Processing frame 1 for fruit detection...
+2025-07-21 22:23:48,489 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-07-21 22:23:48,690 - __main__ - INFO - Processing frame 2 for fruit detection...
+2025-07-21 22:23:50,226 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-07-21 22:23:50,428 - __main__ - INFO - Processing frame 3 for fruit detection...
+2025-07-21 22:23:52,135 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-07-21 22:23:59,445 - __main__ - INFO - ✓ Switched to web control panel
+2025-07-21 22:24:00,697 - __main__ - INFO - ✓ Switched to tkinter control panel
+2025-07-21 22:24:09,036 - __main__ - INFO - Status: 0 fruits, 5.8 FPS, CPU: 39.0%, Selected: 1
+2025-07-21 22:24:17,287 - werkzeug - INFO - 192.168.30.171 - - [21/Jul/2025 22:24:17] "GET /api/status HTTP/1.1" 200 -
+2025-07-21 22:24:18,603 - werkzeug - INFO - 192.168.30.171 - - [21/Jul/2025 22:24:18] "GET /api/status HTTP/1.1" 200 -
+2025-07-21 22:24:18,739 - werkzeug - INFO - 192.168.30.171 - - [21/Jul/2025 22:24:18] "GET / HTTP/1.1" 200 -
+2025-07-21 22:24:18,934 - werkzeug - INFO - 192.168.30.171 - - [21/Jul/2025 22:24:18] "GET /api/status HTTP/1.1" 200 -
+2025-07-21 22:24:20,859 - werkzeug - INFO - 192.168.30.171 - - [21/Jul/2025 22:24:20] "GET /api/status HTTP/1.1" 200 -
+2025-07-21 22:24:22,852 - werkzeug - INFO - 192.168.30.171 - - [21/Jul/2025 22:24:22] "GET /api/status HTTP/1.1" 200 -
+2025-07-21 22:24:24,517 - __main__ - INFO - Application interrupted by user
+2025-07-21 22:24:24,517 - __main__ - INFO - Cleaning up application resources...

@@ -1,0 +1,146 @@
+2025-07-22 11:55:31,879 - __main__ - INFO - Starting Enhanced Thermal Fruit Analysis System with Real UI...
+2025-07-22 11:55:31,880 - __main__ - INFO - ✓ Using YOLO model: ML_models/best.pt
+2025-07-22 11:55:31,880 - __main__ - INFO - DepthAI version: 2.30.0.0
+2025-07-22 11:55:33,361 - __main__ - INFO - ✓ Ultralytics available
+2025-07-22 11:55:33,367 - __main__ - INFO - ✓ Tkinter available for UI controls
+2025-07-22 11:55:46,842 - __main__ - INFO - ✓ Connected to Oak Thermal device at 169.254.1.222
+2025-07-22 11:55:46,842 - __main__ - INFO - Detecting cameras...
+2025-07-22 11:55:46,847 - __main__ - INFO -   - IMX462 on socket CAM_A
+2025-07-22 11:55:46,847 - __main__ - INFO -   - TINY1C on socket CAM_E
+2025-07-22 11:55:46,847 - __main__ - INFO -     ✓ Thermal camera found: 256x192
+2025-07-22 11:55:46,871 - __main__ - INFO - ✓ Camera calibration loaded
+2025-07-22 11:55:46,871 - __main__ - INFO - ✓ Pipeline created
+2025-07-22 11:55:47,297 - __main__ - INFO - ✓ Pipeline started
+2025-07-22 11:55:47,568 - __main__ - INFO - ✓ YOLO model loaded: ML_models/best.pt
+2025-07-22 11:55:47,568 - __main__ - INFO - Model classes: {0: 'apple', 1: 'grape'}
+2025-07-22 11:55:47,569 - __main__ - INFO - ✓ Starting inference worker thread
+2025-07-22 11:55:47,569 - __main__ - INFO - ✓ Inference service started
+2025-07-22 11:55:47,572 - __main__ - INFO - ✓ Web control panel initialized
+2025-07-22 11:55:47,572 - __main__ - INFO - ✓ Display environment setup successful
+2025-07-22 11:55:47,667 - __main__ - INFO - ✓ Web control panel started at http://localhost:5000
+2025-07-22 11:55:47,667 - __main__ - INFO - ✓ Access the control panel in your browser
+2025-07-22 11:55:47,667 - __main__ - INFO - ✓ Main window created and web control panel started
+2025-07-22 11:55:47,667 - __main__ - INFO - Starting web server on all interfaces...
+2025-07-22 11:55:47,667 - __main__ - INFO - ✓ Web panel: http://localhost:5000
+2025-07-22 11:55:47,668 - __main__ - INFO - Access locally: http://localhost:5000
+2025-07-22 11:55:47,668 - __main__ - INFO - ✓ Remote access: http://127.0.1.1:5000
+2025-07-22 11:55:47,668 - __main__ - INFO - Access remotely: http://127.0.1.1:5000
+2025-07-22 11:55:47,668 - __main__ - INFO - ✓ Network access: http://192.168.30.204:5000
+2025-07-22 11:55:47,669 - __main__ - INFO - ✓ Application initialization completed
+2025-07-22 11:55:47,669 - __main__ - INFO - Network access: http://192.168.30.204:5000
+2025-07-22 11:55:47,669 - __main__ - INFO - ✓ Enhanced thermal fruit analysis with real UI started!
+2025-07-22 11:55:47,678 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.30.204:5000
+2025-07-22 11:55:47,678 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-07-22 11:55:47,814 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:55:47] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:55:47,834 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:55:47] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:55:49,530 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:55:49] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:55:51,271 - __main__ - INFO - Processing frame 1 for fruit detection...
+2025-07-22 11:55:51,535 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:55:51] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:55:53,537 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:55:53] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:55:54,930 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-07-22 11:55:55,131 - __main__ - INFO - Processing frame 2 for fruit detection...
+2025-07-22 11:55:55,541 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:55:55] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:55:56,580 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-07-22 11:55:56,782 - __main__ - INFO - Processing frame 3 for fruit detection...
+2025-07-22 11:55:57,552 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:55:57] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:55:58,329 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-07-22 11:55:59,532 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:55:59] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:00,027 - __main__ - INFO - FST: 25.93683624267578, Range: 20.8125-31.15625
+2025-07-22 11:56:00,032 - __main__ - INFO - FST: 20.7440185546875, Range: 17.34375-21.84375
+2025-07-22 11:56:01,529 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:01] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:01,790 - __main__ - INFO - FST: 25.45214080810547, Range: 19.96484375-30.19921875
+2025-07-22 11:56:01,797 - __main__ - INFO - FST: 20.460256576538086, Range: 16.21875-21.84375
+2025-07-22 11:56:03,535 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:03] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:05,553 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:05] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:07,541 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:07] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:08,803 - __main__ - INFO - FST: 22.286235809326172, Range: 16.84375-24.46875
+2025-07-22 11:56:09,543 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:09] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:11,531 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:11] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:13,539 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:13] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:14,316 - __main__ - INFO - Status: 0 fruits, 6.0 FPS, CPU: 43.9%, Selected: 1
+2025-07-22 11:56:15,536 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:15] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:17,539 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:17] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:19,534 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:19] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:21,541 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:21] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:23,538 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:23] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:25,548 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:25] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:27,538 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:27] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:29,540 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:29] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:31,547 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:31] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:32,826 - __main__ - INFO - FST: 31.299331665039062, Range: 21.09375-32.09375
+2025-07-22 11:56:33,538 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:33] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:34,681 - __main__ - INFO - FST: 26.842313766479492, Range: 21.59375-29.34375
+2025-07-22 11:56:35,532 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:35] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:37,541 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:37] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:39,444 - __main__ - INFO - Status: 0 fruits, 5.9 FPS, CPU: 31.7%, Selected: 1
+2025-07-22 11:56:39,562 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:39] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:41,538 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:41] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:43,491 - __main__ - INFO - FST: 27.004056930541992, Range: 21.53125-30.46875
+2025-07-22 11:56:43,529 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:43] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:45,265 - __main__ - INFO - FST: 27.001893997192383, Range: 21.59375-30.59375
+2025-07-22 11:56:45,547 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:45] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:47,017 - __main__ - INFO - FST: 26.75922393798828, Range: 21.59375-30.171875
+2025-07-22 11:56:47,537 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:47] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:48,685 - __main__ - INFO - FST: 26.607946395874023, Range: 21.53125-30.03125
+2025-07-22 11:56:49,534 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:49] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:50,378 - __main__ - INFO - FST: 26.57477378845215, Range: 21.53125-30.15625
+2025-07-22 11:56:51,539 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:51] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:52,227 - __main__ - INFO - FST: 26.648115158081055, Range: 21.53125-30.1875
+2025-07-22 11:56:53,530 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:53] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:54,085 - __main__ - INFO - FST: 26.71896743774414, Range: 21.53125-30.03125
+2025-07-22 11:56:55,537 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:55] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:55,856 - __main__ - INFO - FST: 26.723630905151367, Range: 21.53125-30.03125
+2025-07-22 11:56:57,542 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:57] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:56:57,558 - __main__ - INFO - FST: 26.540794372558594, Range: 21.46875-29.96875
+2025-07-22 11:56:59,250 - __main__ - INFO - FST: 26.49223518371582, Range: 21.40625-29.90625
+2025-07-22 11:56:59,541 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:56:59] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:00,962 - __main__ - INFO - FST: 26.486553192138672, Range: 21.34375-29.875
+2025-07-22 11:57:01,547 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:01] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:02,725 - __main__ - INFO - FST: 26.496984481811523, Range: 21.34375-29.8125
+2025-07-22 11:57:03,538 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:03] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:04,466 - __main__ - INFO - FST: 26.427383422851562, Range: 21.34375-29.8125
+2025-07-22 11:57:04,521 - __main__ - INFO - Status: 1 fruits, 6.0 FPS, CPU: 43.6%, Selected: 1
+2025-07-22 11:57:05,539 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:05] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:06,279 - __main__ - INFO - FST: 27.03281021118164, Range: 21.90625-30.314453125
+2025-07-22 11:57:07,549 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:07] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:08,053 - __main__ - INFO - FST: 26.978172302246094, Range: 21.90625-30.294921875
+2025-07-22 11:57:09,552 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:09] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:09,807 - __main__ - INFO - FST: 26.982433319091797, Range: 21.90625-30.314453125
+2025-07-22 11:57:11,545 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:11] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:11,581 - __main__ - INFO - FST: 26.946409225463867, Range: 21.90625-30.16015625
+2025-07-22 11:57:13,317 - __main__ - INFO - FST: 26.96110725402832, Range: 21.96875-30.169921875
+2025-07-22 11:57:13,533 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:13] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:15,140 - __main__ - INFO - FST: 26.878616333007812, Range: 21.90625-29.90234375
+2025-07-22 11:57:15,538 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:15] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:16,863 - __main__ - INFO - FST: 26.835630416870117, Range: 21.78125-30.03515625
+2025-07-22 11:57:17,544 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:17] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:18,692 - __main__ - INFO - FST: 26.742448806762695, Range: 21.65625-30.03515625
+2025-07-22 11:57:19,541 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:19] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:20,415 - __main__ - INFO - FST: 26.751522064208984, Range: 21.65625-29.7890625
+2025-07-22 11:57:21,542 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:21] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:22,213 - __main__ - INFO - FST: 26.73305320739746, Range: 21.59375-29.666015625
+2025-07-22 11:57:23,544 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:23] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:23,988 - __main__ - INFO - FST: 26.69497299194336, Range: 21.53125-29.666015625
+2025-07-22 11:57:25,536 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:25] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:25,749 - __main__ - INFO - FST: 26.614517211914062, Range: 21.53125-29.62109375
+2025-07-22 11:57:27,530 - __main__ - INFO - FST: 26.589448928833008, Range: 21.53125-29.591796875
+2025-07-22 11:57:27,533 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:27] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:29,218 - __main__ - INFO - FST: 26.572771072387695, Range: 21.46875-29.58203125
+2025-07-22 11:57:29,548 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:29] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:29,790 - __main__ - INFO - Status: 1 fruits, 5.9 FPS, CPU: 30.0%, Selected: 1
+2025-07-22 11:57:31,069 - __main__ - INFO - FST: 26.591293334960938, Range: 21.53125-29.654296875
+2025-07-22 11:57:31,535 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:31] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:32,815 - __main__ - INFO - FST: 26.487215042114258, Range: 21.40625-29.48046875
+2025-07-22 11:57:33,531 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:33] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:34,550 - __main__ - INFO - FST: 26.484909057617188, Range: 21.34375-29.509765625
+2025-07-22 11:57:35,554 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:35] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:36,371 - __main__ - INFO - FST: 26.6032657623291, Range: 21.46875-29.5859375
+2025-07-22 11:57:37,535 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:37] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:39,532 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:39] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:41,563 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:41] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:43,540 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 11:57:43] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 11:57:43,867 - __main__ - INFO - Application interrupted by user
+2025-07-22 11:57:43,867 - __main__ - INFO - Cleaning up application resources...
