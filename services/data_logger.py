@@ -13,6 +13,8 @@ from pathlib import Path
 
 from models.detection_result import FruitDetection
 from config.settings import EXPORTS_DIR
+from services.lora_queue_worker import enqueue_detection
+
 
 class DataLogger:
     """Log fruit detection data including images and analysis results"""
@@ -147,7 +149,8 @@ class DataLogger:
                 self._log_to_csv(detection, image_id, timestamp, image_paths)
                 
                 saved_image_ids.append(image_id)
-                
+                enqueue_detection(detection, image_id)
+
             self.logger.info(f"✓ Logged {len(detections)} fruit detections")
             return saved_image_ids
             

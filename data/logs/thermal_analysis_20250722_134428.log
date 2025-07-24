@@ -1,0 +1,56 @@
+2025-07-22 13:44:28,352 - __main__ - INFO - Starting Enhanced Thermal Fruit Analysis System with Real UI...
+2025-07-22 13:44:28,352 - __main__ - INFO - ✓ Using YOLO model: ML_models/best.pt
+2025-07-22 13:44:28,352 - __main__ - INFO - DepthAI version: 2.30.0.0
+2025-07-22 13:44:29,841 - __main__ - INFO - ✓ Ultralytics available
+2025-07-22 13:44:29,847 - __main__ - INFO - ✓ Tkinter available for UI controls
+2025-07-22 13:44:42,806 - __main__ - INFO - ✓ Connected to Oak Thermal device at 169.254.1.222
+2025-07-22 13:44:42,807 - __main__ - INFO - Detecting cameras...
+2025-07-22 13:44:42,812 - __main__ - INFO -   - IMX462 on socket CAM_A
+2025-07-22 13:44:42,812 - __main__ - INFO -   - TINY1C on socket CAM_E
+2025-07-22 13:44:42,812 - __main__ - INFO -     ✓ Thermal camera found: 256x192
+2025-07-22 13:44:42,835 - __main__ - INFO - ✓ Camera calibration loaded
+2025-07-22 13:44:42,836 - __main__ - INFO - ✓ Pipeline created
+2025-07-22 13:44:43,262 - __main__ - INFO - ✓ Pipeline started
+2025-07-22 13:44:43,525 - __main__ - INFO - ✓ YOLO model loaded: ML_models/best.pt
+2025-07-22 13:44:43,525 - __main__ - INFO - Model classes: {0: 'apple', 1: 'grape'}
+2025-07-22 13:44:43,525 - __main__ - INFO - ✓ Starting inference worker thread
+2025-07-22 13:44:43,525 - __main__ - INFO - ✓ Inference service started
+2025-07-22 13:44:43,529 - __main__ - INFO - ✓ Web control panel initialized
+2025-07-22 13:44:43,529 - __main__ - INFO - ✓ Display environment setup successful
+2025-07-22 13:44:43,624 - __main__ - INFO - ✓ Web control panel started at http://localhost:5000
+2025-07-22 13:44:43,624 - __main__ - INFO - ✓ Access the control panel in your browser
+2025-07-22 13:44:43,624 - __main__ - INFO - Starting web server on all interfaces...
+2025-07-22 13:44:43,625 - __main__ - INFO - ✓ Main window created and web control panel started
+2025-07-22 13:44:43,625 - __main__ - INFO - Access locally: http://localhost:5000
+2025-07-22 13:44:43,625 - __main__ - INFO - ✓ Web panel: http://localhost:5000
+2025-07-22 13:44:43,626 - __main__ - INFO - Access remotely: http://127.0.1.1:5000
+2025-07-22 13:44:43,626 - __main__ - INFO - ✓ Remote access: http://127.0.1.1:5000
+2025-07-22 13:44:43,626 - __main__ - INFO - Network access: http://192.168.30.204:5000
+2025-07-22 13:44:43,626 - __main__ - INFO - ✓ Network access: http://192.168.30.204:5000
+2025-07-22 13:44:43,627 - __main__ - INFO - ✓ Data directories created: data/exports/fruit_data
+2025-07-22 13:44:43,630 - __main__ - INFO - ✓ DataLogger initialized - saving to: data/exports/fruit_data
+2025-07-22 13:44:43,634 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.30.204:5000
+2025-07-22 13:44:43,634 - __main__ - INFO - ✓ Application initialization completed
+2025-07-22 13:44:43,634 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-07-22 13:44:43,634 - __main__ - INFO - ✓ Enhanced thermal fruit analysis with real UI started!
+2025-07-22 13:44:47,239 - __main__ - INFO - Processing frame 1 for fruit detection...
+2025-07-22 13:44:50,968 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-07-22 13:44:51,169 - __main__ - INFO - Processing frame 2 for fruit detection...
+2025-07-22 13:44:52,801 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-07-22 13:44:53,002 - __main__ - INFO - Processing frame 3 for fruit detection...
+2025-07-22 13:44:54,547 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-07-22 13:45:10,651 - __main__ - INFO - Status: 0 fruits, 6.0 FPS, CPU: 39.0%, Selected: 1
+2025-07-22 13:45:13,404 - werkzeug - INFO - 192.168.30.171 - - [22/Jul/2025 13:45:13] "GET /api/status HTTP/1.1" 200 -
+2025-07-22 13:45:35,955 - __main__ - INFO - Status: 0 fruits, 6.0 FPS, CPU: 47.6%, Selected: 1
+2025-07-22 13:45:47,889 - __main__ - INFO - FST: 24.39848518371582, Range: 22.21875-33.65625
+2025-07-22 13:45:47,891 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 1.24%
+2025-07-22 13:45:47,924 - __main__ - ERROR - Application error: 'FrameData' object has no attribute 'original_rgb_frame'
+2025-07-22 13:45:47,925 - __main__ - INFO - Cleaning up application resources...
+2025-07-22 13:45:47,992 - __main__ - INFO - ✓ Inference worker thread stopped
+2025-07-22 13:45:47,992 - __main__ - INFO - ✓ Inference service stopped
+2025-07-22 13:45:50,804 - __main__ - INFO - ✓ Camera service closed
+2025-07-22 13:45:50,806 - __main__ - INFO - ✓ Display service closed
+2025-07-22 13:45:50,806 - __main__ - INFO - ✓ Application cleanup completed
