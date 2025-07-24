@@ -1,0 +1,65 @@
+Thermalcam0:
+Device EUI (MSB): d53c812d473ec40b
+Join EUI (MSB):  2259e6c515761218
+Application Key (*MSB) : c6936d7ed9ffa81948e114eb0b335ee0
+
+
+Thermalcam1:
+
+Device EUI (MSB): 08413602ac691b1d
+Join EUI (MSB):  487076da2a1cd10a
+Application Key (*MSB) : 8e143fa33284012bda216f040624430b
+
+Thermalcam2:
+
+Device EUI (MSB): 76afa89932bcc552
+Join EUI (MSB):  90d8cb99f749c63d
+Application Key (*MSB) : d030ce0af9f2e92b90c9d35eb2c8abbd
+
+
+Thermalcam3:
+
+Device EUI (MSB): e4826e75413a4a60
+Join EUI (MSB):  e1b24a2239b85b55
+Application Key (*MSB) : 764f25940ef45e2e3b48dc053f2dd8fd
+
+
+
+Fix the UART Configuration:
+1. Check current UART settings:
+bash# Check boot config
+grep -E "(enable_uart|dtoverlay)" /boot/config.txt
+
+# Check if serial console is disabled
+sudo raspi-config nonint get_serial_hw
+sudo raspi-config nonint get_serial_console
+2. Reconfigure UART properly:
+bashsudo raspi-config
+
+Go to Interface Options
+Select Serial Port
+"Would you like a login shell accessible over serial?" → No
+"Would you like the serial port hardware enabled?" → Yes
+Finish and reboot
+
+3. Alternative: Manual configuration:
+bash# Add/check these lines in boot config
+sudo nano /boot/config.txt
+Add these lines if missing:
+enable_uart=1
+dtoverlay=disable-bt
+4. Check and fix permissions:
+bash# Add user to dialout group
+sudo usermod -a -G dialout thermalcam
+
+# Fix the serial port group ownership
+sudo chgrp dialout /dev/ttyAMA0
+sudo chmod 660 /dev/ttyAMA0
+
+# Verify fix
+ls -l /dev/ttyAMA0
+5. Restart and verify:
+bashsudo reboot
+After reboot, check:
+bash# Should show dialout group and proper permissions
+ls -l /dev/ttyAMA0
