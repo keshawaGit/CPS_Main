@@ -15,12 +15,12 @@ def send_command(ser, cmd, wait=1.2):
 def init_lora(ser):
     send_command(ser, "AT+RESET", 3)
     send_command(ser, "AT")
-    send_command(ser, "AT+ID=DevEui,\"d53c812d473ec40b\"")
-    send_command(ser, "AT+ID=AppEui,\"2259e6c515761218\"")
-    send_command(ser, "AT+KEY=APPKEY,\"c6936d7ed9ffa81948e114eb0b335ee0\"")
+    send_command(ser, "AT+ID=DevEui,\"08413602ac691b1d\"")
+    send_command(ser, "AT+ID=AppEui,\"487076da2a1cd10a\"")
+    send_command(ser, "AT+KEY=APPKEY,\"8e143fa33284012bda216f040624430b\"")
     send_command(ser, "AT+MODE=LWOTAA")
     send_command(ser, "AT+DR=3")
-    send_command(ser, "AT+CH=NUM,0-7")
+    send_command(ser, "AT+CH=NUM,8-15")
     for ch in range(8):
         send_command(ser, f"AT+CH={ch},ON", 0.3)
     send_command(ser, "AT+POWER=14")

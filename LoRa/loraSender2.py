@@ -28,7 +28,7 @@ send_command("AT+ID=AppEui,\"2259e6c515761218\"")
 send_command("AT+KEY=APPKEY,\"c6936d7ed9ffa81948e114eb0b335ee0\"")
 send_command("AT+MODE=LWOTAA")
 send_command("AT+DR=3")
-send_command("AT+CH=NUM,0-7")
+send_command("AT+CH=NUM,8-15")
 for ch in range(8):
     send_command(f"AT+CH={ch},ON", 0.3)
 send_command("AT+POWER=14")

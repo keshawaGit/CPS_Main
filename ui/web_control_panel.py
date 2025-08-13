@@ -29,6 +29,7 @@ class WebControlPanel:
             'depth_plane': 823,
             'confidence': 70.0
         }
+        self.temperature_unit = 'celsius'  # New parameter for temperature unit
         
         # Callback functions
         self.parameter_callbacks: Dict[str, Callable] = {}
@@ -171,6 +172,7 @@ class WebControlPanel:
                     'depth_plane': self._safe_int(self.parameters['depth_plane']),
                     'confidence': self._safe_float(self.parameters['confidence'])
                 },
+                'temperature_unit': self.temperature_unit,
                 'total_fruits': len(self.current_detections)
             })
         
@@ -191,6 +193,18 @@ class WebControlPanel:
                 return jsonify({'success': True})
             
             return jsonify({'success': False, 'error': 'Invalid parameter'})
+        
+        @self.app.route('/api/set_temperature_unit', methods=['POST'])
+        def set_temperature_unit():
+            """Set temperature unit (celsius or fahrenheit)"""
+            data = request.get_json()
+            unit = data.get('unit', 'celsius')
+            
+            if unit in ['celsius', 'fahrenheit']:
+                self.temperature_unit = unit
+                return jsonify({'success': True})
+            
+            return jsonify({'success': False, 'error': 'Invalid temperature unit'})
         
         @self.app.route('/api/select_fruit', methods=['POST'])
         def select_fruit():
@@ -219,6 +233,7 @@ class WebControlPanel:
                     'timestamp': timestamp,
                     'total_fruits': len(self.current_detections),
                     'selected_fruit': int(self.selected_fruit_index),
+                    'temperature_unit': self.temperature_unit,
                     'parameters': {
                         'rgb_weight': float(self.parameters['rgb_weight']),
                         'depth_plane': int(self.parameters['depth_plane']),
@@ -341,6 +356,26 @@ class WebControlPanel:
             text-align: center;
             color: #333;
             margin-bottom: 30px;
+            position: relative;
+        }
+        .temp-unit-selector {
+            position: absolute;
+            top: 70px;
+            right: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .temp-unit-selector label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .temp-unit-selector select {
+            padding: 5px 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            background: #f9f9f9;
         }
         .section {
             margin-bottom: 30px;
@@ -453,6 +488,13 @@ class WebControlPanel:
 <body>
     <div class="container">
         <div class="header">
+            <div class="temp-unit-selector">
+                <label>🌡️ Unit:</label>
+                <select id="tempUnit">
+                    <option value="celsius">°C (Celsius)</option>
+                    <option value="fahrenheit">°F (Fahrenheit)</option>
+                </select>
+            </div>
             <h1>🍎 Thermal Fruit Analysis Control Panel 🌡️</h1>
             <div class="status" id="status">Loading...</div>
         </div>
@@ -543,9 +585,42 @@ class WebControlPanel:
     </div>
 
     <script>
+        let currentTempUnit = 'celsius';
+
+        // Temperature conversion functions
+        function celsiusToFahrenheit(celsius) {
+            return (celsius * 9/5) + 32;
+        }
+
+        function formatTemperature(celsius, unit) {
+            if (unit === 'fahrenheit') {
+                return celsiusToFahrenheit(celsius).toFixed(2) + '°F';
+            }
+            return celsius.toFixed(2) + '°C';
+        }
+
+        function getTemperatureUnit() {
+            return currentTempUnit === 'fahrenheit' ? '°F' : '°C';
+        }
+
         // Update status every 2 seconds
         setInterval(updateStatus, 2000);
         updateStatus();
+
+        // Temperature unit change handler
+        document.getElementById('tempUnit').addEventListener('change', function() {
+            const newUnit = this.value;
+            currentTempUnit = newUnit;
+            
+            fetch('/api/set_temperature_unit', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({unit: newUnit})
+            });
+            
+            // Refresh the display with new temperature unit
+            updateStatus();
+        });
 
         // Parameter change handlers
         document.getElementById('rgbWeight').addEventListener('input', function() {
@@ -571,9 +646,13 @@ class WebControlPanel:
             fetch('/api/status')
                 .then(response => response.json())
                 .then(data => {
+                    // Update temperature unit selector
+                    currentTempUnit = data.temperature_unit || 'celsius';
+                    document.getElementById('tempUnit').value = currentTempUnit;
+                    
                     // Update status
                     document.getElementById('status').textContent = 
-                        `${data.total_fruits} fruits detected | Selected: ${data.selected_fruit_index + 1}`;
+                        `${data.total_fruits} fruits detected | Selected: ${data.selected_fruit_index + 1} | Unit: ${getTemperatureUnit()}`;
                     
                     // Update fruit dropdown
                     const select = document.getElementById('fruitSelect');
@@ -606,34 +685,42 @@ class WebControlPanel:
         }
 
         function updateAnalysisData(data) {
+            const tempUnit = getTemperatureUnit();
+            
             // Thermal data
             const thermalText = `Thermal Statistics for ${data.class_name.toUpperCase()}:
 
 Confidence: ${data.confidence.toFixed(3)}
 
 Temperature Analysis:
-  • Minimum: ${data.thermal_stats.min.toFixed(2)}°C
-  • Maximum: ${data.thermal_stats.max.toFixed(2)}°C
-  • Mean: ${data.thermal_stats.mean.toFixed(2)}°C
-  • Std Dev: ${data.thermal_stats.std.toFixed(2)}°C
+  • Minimum: ${formatTemperature(data.thermal_stats.min, currentTempUnit)}
+  • Maximum: ${formatTemperature(data.thermal_stats.max, currentTempUnit)}
+  • Mean: ${formatTemperature(data.thermal_stats.mean, currentTempUnit)}
+  • Std Dev: ${formatTemperature(data.thermal_stats.std, currentTempUnit)}
   • Pixel Count: ${data.thermal_stats.count}
 
-Temperature Range: ${(data.thermal_stats.max - data.thermal_stats.min).toFixed(2)}°C`;
+Temperature Range: ${formatTemperature(data.thermal_stats.max - data.thermal_stats.min, currentTempUnit)}`;
             document.getElementById('thermalData').textContent = thermalText;
 
             // FST data
             if (data.fst_data && data.fst_data.fst) {
+                const normalRangeCelsius = [15, 25];
+                const normalRangeFahrenheit = [59, 77];
+                const normalRange = currentTempUnit === 'fahrenheit' ? normalRangeFahrenheit : normalRangeCelsius;
+                const fstValue = currentTempUnit === 'fahrenheit' ? celsiusToFahrenheit(data.fst_data.fst) : data.fst_data.fst;
+                
                 const fstText = `FST Analysis for ${data.class_name.toUpperCase()}:
 
-Fruit Surface Temperature: ${data.fst_data.fst.toFixed(2)}°C
+Fruit Surface Temperature: ${formatTemperature(data.fst_data.fst, currentTempUnit)}
 (Mean of hottest 20% pixels)
 
 Temperature Range:
-  • Minimum: ${data.fst_data.min_temp.toFixed(2)}°C
-  • Maximum: ${data.fst_data.max_temp.toFixed(2)}°C
-  • Span: ${(data.fst_data.max_temp - data.fst_data.min_temp).toFixed(2)}°C
+  • Minimum: ${formatTemperature(data.fst_data.min_temp, currentTempUnit)}
+  • Maximum: ${formatTemperature(data.fst_data.max_temp, currentTempUnit)}
+  • Span: ${formatTemperature(data.fst_data.max_temp - data.fst_data.min_temp, currentTempUnit)}
 
-Status: ${(data.fst_data.fst >= 15 && data.fst_data.fst <= 25) ? 'Normal' : 'Attention Required'}`;
+Normal Range: ${normalRange[0]}${tempUnit} - ${normalRange[1]}${tempUnit}
+Status: ${(fstValue >= normalRange[0] && fstValue <= normalRange[1]) ? 'Normal' : 'Attention Required'}`;
                 document.getElementById('fstData').textContent = fstText;
             } else {
                 document.getElementById('fstData').textContent = 'FST data not available for this fruit.';
