@@ -1,7 +1,0 @@
-2025-07-22 12:16:26,606 - __main__ - INFO - Starting Enhanced Thermal Fruit Analysis System with Real UI...
-2025-07-22 12:16:26,606 - __main__ - INFO - ✓ Using YOLO model: ML_models/best.pt
-2025-07-22 12:16:26,606 - __main__ - INFO - DepthAI version: 2.30.0.0
-2025-07-22 12:16:28,111 - __main__ - INFO - ✓ Ultralytics available
-2025-07-22 12:16:28,118 - __main__ - INFO - ✓ Tkinter available for UI controls
-2025-07-22 12:16:33,145 - __main__ - ERROR - ❌ Camera initialization failed: Failed to connect to device, error message: X_LINK_DEVICE_NOT_FOUND
-2025-07-22 12:16:33,145 - __main__ - ERROR - ❌ Application initialization failed

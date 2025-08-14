@@ -1,0 +1,27 @@
+============================================================
+SCHEDULED FRUIT ANALYSIS SESSION REPORT
+============================================================
+Session ID: 20250814_005359
+Generated: 2025-08-14 00:56:07
+
+SESSION SUMMARY
+------------------------------
+Total captures planned: 5
+Successful captures: 1
+Success rate: 20.0%
+Total session time: 13.0 seconds
+
+DETECTION SUMMARY
+------------------------------
+Total fruits detected: 0
+Apples: 0
+Grapes: 0
+Average per capture: 0.0
+
+CAPTURE DETAILS
+------------------------------
+Capture 1: 2025-08-14 00:55:54.813811
+  Detections: 0 (0 apples, 0 grapes)
+  Inference: 1308.8ms
+
+============================================================

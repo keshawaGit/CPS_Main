@@ -1,0 +1,155 @@
+{
+  "session_info": {
+    "session_id": "20250814_005359",
+    "start_time": "2025-08-14T00:55:54.813811",
+    "end_time": "2025-08-14T00:56:07.836057",
+    "total_time_seconds": 13.022433519363403,
+    "successful_captures": 1,
+    "total_planned_captures": 5,
+    "success_rate": 20.0
+  },
+  "configuration": {
+    "capture_settings": {
+      "total_captures": 5,
+      "interval_seconds": 60,
+      "warmup_time": 10,
+      "capture_timeout": 30,
+      "description": "Settings for scheduled image capture"
+    },
+    "camera_settings": {
+      "confidence_threshold": 0.7,
+      "depth_plane": 823,
+      "rgb_weight": 0.4,
+      "thermal_weight": 0.6,
+      "fps": 15.0,
+      "resolution": "1080p",
+      "poe_ip": "169.254.1.222",
+      "description": "Camera and thermal alignment parameters"
+    },
+    "analysis_settings": {
+      "save_images": true,
+      "save_thermal_data": true,
+      "create_annotated_images": true,
+      "enable_fst_analysis": true,
+      "enable_color_analysis": true,
+      "fst_hottest_pixels_ratio": 0.2,
+      "description": "Analysis and data saving options"
+    },
+    "output_settings": {
+      "create_summary_report": true,
+      "export_json": true,
+      "export_csv": true,
+      "cleanup_temp_files": false,
+      "compress_output": false,
+      "description": "Output and export configuration"
+    },
+    "system_settings": {
+      "max_processing_time": 180,
+      "cpu_threshold": 85,
+      "memory_threshold": 85,
+      "enable_system_monitoring": true,
+      "temperature_threshold": 70,
+      "description": "System performance and safety limits"
+    },
+    "web_panel_settings": {
+      "port": 5000,
+      "enable_live_feed": true,
+      "feed_fps": 10,
+      "enable_remote_control": true,
+      "auto_refresh_interval": 2000,
+      "enable_snapshots": true,
+      "snapshot_quality": 90,
+      "description": "Web control panel configuration"
+    },
+    "display_settings": {
+      "show_detections": true,
+      "show_thermal_overlay": true,
+      "show_fst_data": true,
+      "show_color_data": true,
+      "default_view": "blended",
+      "overlay_opacity": 0.7,
+      "description": "Display and visualization options"
+    },
+    "color_analysis": {
+      "red_hue_ranges": [
+        [
+          0,
+          19
+        ],
+        [
+          165,
+          180
+        ]
+      ],
+      "yellow_hue_range": [
+        20,
+        34
+      ],
+      "green_hue_range": [
+        35,
+        85
+      ],
+      "saturation_threshold": 40,
+      "value_threshold": 40,
+      "description": "HSV color analysis parameters"
+    },
+    "thermal_analysis": {
+      "min_valid_temperature": -10,
+      "max_valid_temperature": 60,
+      "nan_handling": "interpolate",
+      "smoothing_enabled": false,
+      "description": "Thermal data processing settings"
+    },
+    "profiles": {
+      "quick_test": {
+        "total_captures": 3,
+        "interval_seconds": 10,
+        "description": "Quick testing profile"
+      },
+      "hourly_monitoring": {
+        "total_captures": 12,
+        "interval_seconds": 300,
+        "description": "Hourly monitoring for 1 hour"
+      },
+      "daily_sampling": {
+        "total_captures": 24,
+        "interval_seconds": 3600,
+        "description": "Daily sampling every hour"
+      },
+      "intensive_study": {
+        "total_captures": 60,
+        "interval_seconds": 60,
+        "description": "Intensive 1-hour study"
+      }
+    }
+  },
+  "summary_statistics": {
+    "fruit_counts": {
+      "total_apples": 0,
+      "total_grapes": 0,
+      "total_detections": 0,
+      "avg_per_capture": 0.0
+    },
+    "performance": {
+      "avg_inference_time_ms": 1308.8059425354004,
+      "min_inference_time_ms": 1308.8059425354004,
+      "max_inference_time_ms": 1308.8059425354004
+    }
+  },
+  "captures": [
+    {
+      "capture_number": 1,
+      "timestamp": "2025-08-14 00:55:54.813811",
+      "total_detections": 0,
+      "apple_count": 0,
+      "grape_count": 0,
+      "inference_time_ms": 1308.8059425354004,
+      "system_stats": {
+        "cpu_usage": 0.0,
+        "memory_usage": 31.9,
+        "temperature": 66.65
+      },
+      "detections": []
+    }
+  ]
+}
