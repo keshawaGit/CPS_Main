@@ -41,7 +41,20 @@ class EnhancedWebControlPanel:
             'rgb_weight': 40.0,
             'depth_plane': 823,
             'confidence': 70.0,
-            'fps': 15.0
+            'fps': 15.0,
+            # Camera Controls - match camera service defaults
+            'auto_exposure': True,        # Auto exposure enabled by default
+            'exposure_time': 8000,        # microseconds (8ms default)
+            'iso_sensitivity': 400,       # ISO 400 default
+            'auto_focus': True,           # Auto focus enabled by default
+            'focus_position': 130,        # 0-255, 130 is middle range
+            'auto_white_balance': True,   # Auto white balance enabled by default
+            'white_balance_temperature': 4000,  # Kelvin, 4000K default
+            'brightness': 0,              # -10 to 10, neutral
+            'contrast': 0,                # -10 to 10, neutral
+            'saturation': 0,              # -10 to 10, neutral
+            'sharpness': 0,               # 0 to 4, neutral
+            'anti_banding_mode': '60Hz'   # '60Hz', '50Hz', 'Off'
         }
         
         # View settings
@@ -129,6 +142,27 @@ class EnhancedWebControlPanel:
         """Register callback for configuration actions"""
         self.config_callbacks[config_action] = callback
     
+    def register_camera_service(self, camera_service) -> None:
+        """Register camera service for camera parameter updates"""
+        self.camera_service = camera_service
+        
+        # Register callback for camera parameter updates
+        self.parameter_callbacks['camera_parameter_update'] = self._handle_camera_parameter_update
+    
+    def _handle_camera_parameter_update(self, parameter: str, value) -> None:
+        """Handle camera parameter updates by forwarding to camera service"""
+        if hasattr(self, 'camera_service') and self.camera_service:
+            try:
+                success = self.camera_service.update_camera_parameter(parameter, value)
+                if success:
+                    self.logger.info(f"✓ Camera parameter updated: {parameter} = {value}")
+                else:
+                    self.logger.warning(f"Failed to update camera parameter: {parameter}")
+            except Exception as e:
+                self.logger.error(f"Error updating camera parameter {parameter}: {e}")
+        else:
+            self.logger.warning("Camera service not registered for parameter updates")
+    
     def _setup_routes(self) -> None:
         """Setup Flask routes"""
         
@@ -183,6 +217,118 @@ class EnhancedWebControlPanel:
                 return jsonify({'success': True})
             
             return jsonify({'success': False, 'error': 'Invalid parameter'})
+        
+        @self.app.route('/api/update_camera_parameter', methods=['POST'])
+        def update_camera_parameter():
+            """Update camera parameter with proper type handling"""
+            data = request.get_json()
+            parameter = data.get('parameter')
+            value = data.get('value')
+            
+            if parameter in self.camera_parameters:
+                # Handle different parameter types
+                if parameter in ['auto_exposure', 'auto_focus', 'auto_white_balance']:
+                    # Boolean parameters
+                    value = bool(value)
+                elif parameter in ['exposure_time', 'iso_sensitivity', 'focus_position', 'white_balance_temperature']:
+                    # Integer parameters
+                    value = int(value)
+                elif parameter in ['brightness', 'contrast', 'saturation', 'sharpness']:
+                    # Integer parameters that can be negative
+                    value = int(value)
+                elif parameter == 'anti_banding_mode':
+                    # String parameter
+                    value = str(value)
+                
+                self.camera_parameters[parameter] = value
+                
+                # Call camera service directly for camera parameters
+                camera_success = False
+                if hasattr(self, 'camera_service') and self.camera_service:
+                    try:
+                        camera_success = self.camera_service.update_camera_parameter(parameter, value)
+                        if camera_success:
+                            self.logger.info(f"✅ Camera parameter updated: {parameter} = {value}")
+                        else:
+                            self.logger.warning(f"⚠️ Camera service failed to update: {parameter}")
+                    except Exception as e:
+                        self.logger.error(f"❌ Camera service error for {parameter}: {e}")
+                else:
+                    self.logger.warning("⚠️ Camera service not available for parameter update")
+                
+                # Also call registered callback if available (for compatibility)
+                if parameter in self.parameter_callbacks:
+                    try:
+                        self.parameter_callbacks[parameter](value)
+                    except Exception as e:
+                        self.logger.warning(f"Parameter callback error for {parameter}: {e}")
+                elif 'camera_parameter_update' in self.parameter_callbacks:
+                    try:
+                        self.parameter_callbacks['camera_parameter_update'](parameter, value)
+                    except Exception as e:
+                        self.logger.warning(f"Generic camera callback error for {parameter}: {e}")
+                
+                return jsonify({
+                    'success': True, 
+                    'parameter': parameter, 
+                    'value': value,
+                    'camera_updated': camera_success
+                })
+            
+            return jsonify({'success': False, 'error': f'Invalid parameter: {parameter}'})
+        
+        @self.app.route('/api/apply_camera_preset', methods=['POST'])
+        def apply_camera_preset():
+            """Apply camera preset through camera service"""
+            data = request.get_json()
+            preset_name = data.get('preset_name')
+            
+            if hasattr(self, 'camera_service') and self.camera_service:
+                try:
+                    success = self.camera_service.apply_camera_preset(preset_name)
+                    if success:
+                        # Update web panel parameters to match camera state
+                        camera_state = self.camera_service.get_camera_state()
+                        for param, value in camera_state.items():
+                            if param in self.camera_parameters:
+                                self.camera_parameters[param] = value
+                        
+                        return jsonify({
+                            'success': True, 
+                            'preset_name': preset_name,
+                            'camera_state': camera_state
+                        })
+                    else:
+                        return jsonify({'success': False, 'error': f'Failed to apply preset: {preset_name}'})
+                except Exception as e:
+                    return jsonify({'success': False, 'error': f'Preset application error: {str(e)}'})
+            else:
+                return jsonify({'success': False, 'error': 'Camera service not available'})
+        
+        @self.app.route('/api/reset_camera_defaults', methods=['POST'])
+        def reset_camera_defaults():
+            """Reset camera to hardware defaults through camera service"""
+            if hasattr(self, 'camera_service') and self.camera_service:
+                try:
+                    success = self.camera_service.reset_to_hardware_defaults()
+                    if success:
+                        # Update web panel parameters to match camera state
+                        camera_state = self.camera_service.get_camera_state()
+                        for param, value in camera_state.items():
+                            if param in self.camera_parameters:
+                                self.camera_parameters[param] = value
+                        
+                        return jsonify({
+                            'success': True,
+                            'camera_state': camera_state
+                        })
+                    else:
+                        return jsonify({'success': False, 'error': 'Failed to reset camera to defaults'})
+                except Exception as e:
+                    return jsonify({'success': False, 'error': f'Reset error: {str(e)}'})
+            else:
+                return jsonify({'success': False, 'error': 'Camera service not available'})
+        
         
         @self.app.route('/api/update_view', methods=['POST'])
         def update_view():
@@ -1030,6 +1176,125 @@ class EnhancedWebControlPanel:
                         <span class="slider-value" id="fpsValue">15</span>
                     </div>
                 </div>
+                
+                <!-- Advanced Camera Controls -->
+                <div style="border-top: 1px solid #e0e0e0; margin: 15px 0; padding-top: 15px;">
+                    <h4 style="margin-bottom: 10px; font-size: 0.9em; color: #2c3e50;">📷 Camera Controls</h4>
+                    
+                    <!-- Auto/Manual Mode Toggles -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                        <label style="display: flex; align-items: center; gap: 5px; font-size: 0.8em;">
+                            <input type="checkbox" id="autoExposure" checked onchange="updateParameter('auto_exposure', this.checked)">
+                            Auto Exposure
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 5px; font-size: 0.8em;">
+                            <input type="checkbox" id="autoWhiteBalance" checked onchange="updateParameter('auto_white_balance', this.checked)">
+                            Auto WB
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 5px; font-size: 0.8em;">
+                            <input type="checkbox" id="autoFocus" onchange="updateParameter('auto_focus', this.checked)">
+                            Auto Focus
+                        </label>
+                    </div>
+                    
+                    <!-- Exposure Controls -->
+                    <div class="control-group">
+                        <label>Exposure Time (μs)</label>
+                        <div class="slider-container">
+                            <input type="range" class="slider" id="exposureTime" min="1" max="33000" value="20000"
+                                   oninput="updateParameter('exposure_time', this.value)">
+                            <span class="slider-value" id="exposureTimeValue">20000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>ISO Sensitivity</label>
+                        <div class="slider-container">
+                            <input type="range" class="slider" id="isoSensitivity" min="100" max="1600" value="200"
+                                   oninput="updateParameter('iso_sensitivity', this.value)">
+                            <span class="slider-value" id="isoSensitivityValue">200</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Focus Control -->
+                    <div class="control-group">
+                        <label>Focus Position</label>
+                        <div class="slider-container">
+                            <input type="range" class="slider" id="focusPosition" min="0" max="255" value="130"
+                                   oninput="updateParameter('focus_position', this.value)">
+                            <span class="slider-value" id="focusPositionValue">130</span>
+                        </div>
+                    </div>
+                    
+                    <!-- White Balance -->
+                    <div class="control-group">
+                        <label>White Balance (K)</label>
+                        <div class="slider-container">
+                            <input type="range" class="slider" id="whiteBalance" min="2000" max="7000" value="4000"
+                                   oninput="updateParameter('white_balance_temperature', this.value)">
+                            <span class="slider-value" id="whiteBalanceValue">4000</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Image Quality Controls -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="control-group">
+                            <label>Brightness</label>
+                            <div class="slider-container">
+                                <input type="range" class="slider" id="brightness" min="-10" max="10" value="0"
+                                       oninput="updateParameter('brightness', this.value)">
+                                <span class="slider-value" id="brightnessValue">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label>Contrast</label>
+                            <div class="slider-container">
+                                <input type="range" class="slider" id="contrast" min="-10" max="10" value="0"
+                                       oninput="updateParameter('contrast', this.value)">
+                                <span class="slider-value" id="contrastValue">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label>Saturation</label>
+                            <div class="slider-container">
+                                <input type="range" class="slider" id="saturation" min="-10" max="10" value="0"
+                                       oninput="updateParameter('saturation', this.value)">
+                                <span class="slider-value" id="saturationValue">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label>Sharpness</label>
+                            <div class="slider-container">
+                                <input type="range" class="slider" id="sharpness" min="0" max="4" value="0"
+                                       oninput="updateParameter('sharpness', this.value)">
+                                <span class="slider-value" id="sharpnessValue">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Anti-Banding -->
+                    <div class="control-group">
+                        <label>Anti-Banding Mode</label>
+                        <select id="antiBandingMode" onchange="updateParameter('anti_banding_mode', this.value)" style="width: 100%; padding: 5px; border: 1px solid #ddd; border-radius: 3px;">
+                            <option value="0">Off</option>
+                            <option value="1" selected>50Hz</option>
+                            <option value="2">60Hz</option>
+                            <option value="3">Auto</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Camera Control Buttons -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;">
+                        <button class="btn btn-secondary" onclick="resetCameraControls()" style="font-size: 0.8em; padding: 6px;">🔄 Reset</button>
+                        <button class="btn btn-warning" onclick="applyCameraPreset('sunlight')" style="font-size: 0.8em; padding: 6px;">🌞 Sunlight</button>
+                        <button class="btn btn-info" onclick="applyCameraPreset('outdoor')" style="font-size: 0.8em; padding: 6px;">☀️ Outdoor</button>
+                        <button class="btn btn-info" onclick="applyCameraPreset('indoor')" style="font-size: 0.8em; padding: 6px;">🏠 Indoor</button>
+                        <button class="btn btn-info" onclick="applyCameraPreset('lowlight')" style="font-size: 0.8em; padding: 6px;">🌙 Low Light</button>
+                    </div>
+                </div>
             </div>
             
             <!-- Display Settings -->
@@ -1379,13 +1644,31 @@ class EnhancedWebControlPanel:
         }
         
         function updateParameter(parameter, value) {
-            fetch('/api/update_parameter', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({parameter: parameter, value: parseFloat(value)})
-            });
+            // Check if this is a camera parameter
+            const cameraParams = [
+                'auto_exposure', 'auto_focus', 'auto_white_balance',
+                'exposure_time', 'iso_sensitivity', 'focus_position', 'white_balance_temperature', 
+                'brightness', 'contrast', 'saturation', 'sharpness', 'anti_banding_mode'
+            ];
             
-            // Update display
+            if (cameraParams.includes(parameter)) {
+                // Use camera parameter API for real-time camera updates
+                updateCameraParameter(parameter, value);
+            } else {
+                // For other parameters, use the original API
+                fetch('/api/update_parameter', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({parameter: parameter, value: parseFloat(value)})
+                });
+            }
+            
+            // Always update display immediately for responsive UI
+            updateParameterDisplay(parameter, value);
+        }
+        
+        function updateParameterDisplay(parameter, value) {
+            // Update display values
             if (parameter === 'rgb_weight') {
                 document.getElementById('rgbWeightValue').textContent = value;
             } else if (parameter === 'depth_plane') {
@@ -1394,7 +1677,262 @@ class EnhancedWebControlPanel:
                 document.getElementById('confidenceValue').textContent = value;
             } else if (parameter === 'fps') {
                 document.getElementById('fpsValue').textContent = value;
+            } else if (parameter === 'exposure_time') {
+                const display = document.getElementById('exposureValue');
+                if (display) display.textContent = value;
+            } else if (parameter === 'iso_sensitivity') {
+                const display = document.getElementById('isoValue');
+                if (display) display.textContent = value;
+            } else if (parameter === 'focus_position') {
+                const display = document.getElementById('focusValue');
+                if (display) display.textContent = value;
+            } else if (parameter === 'white_balance_temperature') {
+                const display = document.getElementById('whiteBalanceValue');
+                if (display) display.textContent = value;
+            } else if (parameter === 'brightness') {
+                const display = document.getElementById('brightnessValue');
+                if (display) display.textContent = value;
+            } else if (parameter === 'contrast') {
+                const display = document.getElementById('contrastValue');
+                if (display) display.textContent = value;
+            } else if (parameter === 'saturation') {
+                const display = document.getElementById('saturationValue');
+                if (display) display.textContent = value;
+            } else if (parameter === 'sharpness') {
+                const display = document.getElementById('sharpnessValue');
+                if (display) display.textContent = value;
             }
+        }
+        
+        function updateCameraParameter(parameter, value) {
+            fetch('/api/update_camera_parameter', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({parameter: parameter, value: value})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.camera_updated) {
+                    console.log(`Camera parameter updated: ${parameter} = ${value}`);
+                } else if (data.success && !data.camera_updated) {
+                    console.warn(`Parameter saved but camera update failed: ${parameter}`);
+                } else {
+                    console.error(`Failed to update parameter: ${parameter}`, data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error updating camera parameter:', error);
+            });
+        }
+        
+        function toggleCameraMode(parameter, checkbox) {
+            const manualControlId = parameter.replace('auto_', '') + '_manual';
+            const manualControl = document.getElementById(manualControlId);
+            
+            if (checkbox.checked) {
+                manualControl.style.display = 'none';
+                updateCameraParameter(parameter, true);
+            } else {
+                manualControl.style.display = 'block';
+                updateCameraParameter(parameter, false);
+            }
+        }
+        
+        function resetCameraControls() {
+            // Use the camera service hardware reset
+            fetch('/api/reset_camera_defaults', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    console.log('Camera reset to hardware defaults');
+                    
+                    // Reset all UI sliders and checkboxes to hardware defaults
+                    resetUIToDefaults();
+                    
+                    showStatusMessage('🔄 Camera reset to original defaults', 'success');
+                } else {
+                    console.error('Failed to reset camera:', data.error);
+                    showStatusMessage('❌ Failed to reset camera', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error resetting camera:', error);
+                showStatusMessage('❌ Error resetting camera', 'error');
+            });
+        }
+        
+        function resetUIToDefaults() {
+            // Define hardware default values
+            const defaults = {
+                'auto_exposure': true,
+                'auto_focus': true,
+                'auto_white_balance': true,
+                'exposure_time': 8000,
+                'iso_sensitivity': 400,
+                'focus_position': 130,
+                'white_balance_temperature': 4000,
+                'brightness': 0,
+                'contrast': 0,
+                'saturation': 0,
+                'sharpness': 0,
+                'anti_banding_mode': '60Hz'
+            };
+            
+            // Reset checkboxes
+            const autoExposureCheckbox = document.getElementById('autoExposure');
+            if (autoExposureCheckbox) {
+                autoExposureCheckbox.checked = defaults.auto_exposure;
+            }
+            
+            const autoFocusCheckbox = document.getElementById('autoFocus');
+            if (autoFocusCheckbox) {
+                autoFocusCheckbox.checked = defaults.auto_focus;
+            }
+            
+            const autoWhiteBalanceCheckbox = document.getElementById('autoWhiteBalance');
+            if (autoWhiteBalanceCheckbox) {
+                autoWhiteBalanceCheckbox.checked = defaults.auto_white_balance;
+            }
+            
+            // Reset sliders and their displays
+            const exposureSlider = document.getElementById('exposureTime');
+            if (exposureSlider) {
+                exposureSlider.value = defaults.exposure_time;
+                const exposureValue = document.getElementById('exposureValue');
+                if (exposureValue) exposureValue.textContent = defaults.exposure_time;
+            }
+            
+            const isoSlider = document.getElementById('isoSensitivity');
+            if (isoSlider) {
+                isoSlider.value = defaults.iso_sensitivity;
+                const isoValue = document.getElementById('isoValue');
+                if (isoValue) isoValue.textContent = defaults.iso_sensitivity;
+            }
+            
+            const focusSlider = document.getElementById('focusPosition');
+            if (focusSlider) {
+                focusSlider.value = defaults.focus_position;
+                const focusValue = document.getElementById('focusValue');
+                if (focusValue) focusValue.textContent = defaults.focus_position;
+            }
+            
+            const whiteBalanceSlider = document.getElementById('whiteBalance');
+            if (whiteBalanceSlider) {
+                whiteBalanceSlider.value = defaults.white_balance_temperature;
+                const whiteBalanceValue = document.getElementById('whiteBalanceValue');
+                if (whiteBalanceValue) whiteBalanceValue.textContent = defaults.white_balance_temperature;
+            }
+            
+            const brightnessSlider = document.getElementById('brightness');
+            if (brightnessSlider) {
+                brightnessSlider.value = defaults.brightness;
+                const brightnessValue = document.getElementById('brightnessValue');
+                if (brightnessValue) brightnessValue.textContent = defaults.brightness;
+            }
+            
+            const contrastSlider = document.getElementById('contrast');
+            if (contrastSlider) {
+                contrastSlider.value = defaults.contrast;
+                const contrastValue = document.getElementById('contrastValue');
+                if (contrastValue) contrastValue.textContent = defaults.contrast;
+            }
+            
+            const saturationSlider = document.getElementById('saturation');
+            if (saturationSlider) {
+                saturationSlider.value = defaults.saturation;
+                const saturationValue = document.getElementById('saturationValue');
+                if (saturationValue) saturationValue.textContent = defaults.saturation;
+            }
+            
+            const sharpnessSlider = document.getElementById('sharpness');
+            if (sharpnessSlider) {
+                sharpnessSlider.value = defaults.sharpness;
+                const sharpnessValue = document.getElementById('sharpnessValue');
+                if (sharpnessValue) sharpnessValue.textContent = defaults.sharpness;
+            }
+            
+            // Reset anti-banding dropdown
+            const antiBandingSelect = document.getElementById('antiBandingMode');
+            if (antiBandingSelect) {
+                antiBandingSelect.value = defaults.anti_banding_mode;
+            }
+        }
+        
+        function applyCameraPreset(presetName) {
+            // Use the backend API to apply preset through camera service
+            fetch('/api/apply_camera_preset', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({preset_name: presetName})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    console.log(`Camera preset '${presetName}' applied successfully`);
+                    
+                    // Update UI elements to reflect the camera state
+                    if (data.camera_state) {
+                        Object.entries(data.camera_state).forEach(([param, value]) => {
+                            const element = document.getElementById(param);
+                            if (element) {
+                                if (element.type === 'checkbox') {
+                                    element.checked = value;
+                                    if (param.startsWith('auto_')) {
+                                        toggleCameraMode(param, element);
+                                    }
+                                } else if (element.type === 'range') {
+                                    element.value = value;
+                                    const valueDisplay = document.getElementById(param.replace('_', '') + 'Value');
+                                    if (valueDisplay) valueDisplay.textContent = value;
+                                } else if (element.tagName === 'SELECT') {
+                                    element.value = value;
+                                }
+                            }
+                        });
+                    }
+                    
+                    // Show success feedback
+                    showStatusMessage(`📸 ${presetName.charAt(0).toUpperCase() + presetName.slice(1)} preset applied`, 'success');
+                } else {
+                    console.error('Failed to apply camera preset:', data.error);
+                    showStatusMessage(`❌ Failed to apply ${presetName} preset: ${data.error}`, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error applying camera preset:', error);
+                showStatusMessage(`❌ Error applying ${presetName} preset`, 'error');
+            });
+        }
+        
+        function showStatusMessage(message, type) {
+            // Create or update status message element
+            let statusElement = document.getElementById('status-message');
+            if (!statusElement) {
+                statusElement = document.createElement('div');
+                statusElement.id = 'status-message';
+                statusElement.style.position = 'fixed';
+                statusElement.style.top = '20px';
+                statusElement.style.right = '20px';
+                statusElement.style.padding = '10px 15px';
+                statusElement.style.borderRadius = '5px';
+                statusElement.style.zIndex = '9999';
+                statusElement.style.fontWeight = 'bold';
+                document.body.appendChild(statusElement);
+            }
+            
+            statusElement.textContent = message;
+            statusElement.style.backgroundColor = type === 'success' ? '#28a745' : '#dc3545';
+            statusElement.style.color = 'white';
+            statusElement.style.display = 'block';
+            
+            // Auto-hide after 3 seconds
+            setTimeout(() => {
+                statusElement.style.display = 'none';
+            }, 3000);
         }
         
         function updateViewSetting(setting, value) {

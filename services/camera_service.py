@@ -22,12 +22,33 @@ class CameraService:
         self.pipeline: Optional[dai.Pipeline] = None
         self.queue_device = None
         self.config_queue = None
+        self.control_queue = None
+        self.cam_rgb = None
         self.calibration_handler = None
         self.rgb_distortion = None
         self.thermal_socket = None
         self.thermal_width = 0
         self.thermal_height = 0
         self.static_depth_plane = 823
+        
+        # Camera control state tracking
+        self.camera_state = {
+            'auto_exposure': True,  # Start with auto modes (hardware defaults)
+            'exposure_time': 8000,  # Default exposure
+            'iso_sensitivity': 400,  # Default ISO
+            'auto_focus': True,     # Auto focus enabled
+            'focus_position': 130,
+            'auto_white_balance': True,  # Auto WB enabled (hardware default)
+            'white_balance_temperature': 4000,  # Default temperature
+            'brightness': 0,
+            'contrast': 0,
+            'saturation': 0,
+            'sharpness': 0,
+            'anti_banding_mode': '60Hz'
+        }
+        
+        # Save original hardware defaults for reset
+        self.hardware_defaults = self.camera_state.copy()
         
     def initialize(self) -> bool:
         """
@@ -104,11 +125,11 @@ class CameraService:
             self.pipeline = dai.Pipeline()
             
             # RGB Camera
-            cam_rgb = self.pipeline.create(dai.node.ColorCamera)
-            cam_rgb.setBoardSocket(RGB_SOCKET)
-            cam_rgb.setResolution(COLOR_RESOLUTION)
-            cam_rgb.setFps(FPS)
-            cam_rgb.setIspScale(1, ISP_SCALE)
+            self.cam_rgb = self.pipeline.create(dai.node.ColorCamera)
+            self.cam_rgb.setBoardSocket(RGB_SOCKET)
+            self.cam_rgb.setResolution(COLOR_RESOLUTION)
+            self.cam_rgb.setFps(FPS)
+            self.cam_rgb.setIspScale(1, ISP_SCALE)
             
             # Thermal Camera
             thermal_cam = self.pipeline.create(dai.node.Camera)
@@ -126,14 +147,19 @@ class CameraService:
             cfg_in = self.pipeline.create(dai.node.XLinkIn)
             cfg_in.setStreamName("config")
             
+            # Camera control input
+            control_in = self.pipeline.create(dai.node.XLinkIn)
+            control_in.setStreamName("control")
+            control_in.out.link(self.cam_rgb.inputControl)
+            
             # Output
             out = self.pipeline.create(dai.node.XLinkOut)
             out.setStreamName("out")
             
             # Link nodes
             align.outputAligned.link(sync.inputs["aligned"])
-            cam_rgb.isp.link(sync.inputs["rgb"])
-            cam_rgb.isp.link(align.inputAlignTo)
+            self.cam_rgb.isp.link(sync.inputs["rgb"])
+            self.cam_rgb.isp.link(align.inputAlignTo)
             thermal_cam.raw.link(align.input)
             sync.out.link(out.input)
             cfg_in.out.link(align.inputConfig)
@@ -146,6 +172,7 @@ class CameraService:
             # Get queues
             self.queue_device = self.device.getOutputQueue("out", 8, False)
             self.config_queue = self.device.getInputQueue("config")
+            self.control_queue = self.device.getInputQueue("control")
             
             # Initialize alignment configuration
             cfg = align.initialConfig.get()
@@ -245,6 +272,267 @@ class CameraService:
             'fps': FPS,
             'static_depth_plane': self.static_depth_plane
         }
+    
+    def update_camera_parameter(self, parameter: str, value) -> bool:
+        """
+        Update camera parameter through control queue with proper state management
+        
+        Args:
+            parameter: Parameter name to update
+            value: New parameter value
+            
+        Returns:
+            True if parameter updated successfully
+        """
+        if not self.control_queue:
+            self.logger.warning("Control queue not available")
+            return False
+            
+        try:
+            # Update internal state
+            if parameter in self.camera_state:
+                self.camera_state[parameter] = value
+            
+            ctrl = dai.CameraControl()
+            
+            # Handle exposure controls with proper coordination
+            if parameter == 'auto_exposure':
+                if value:
+                    ctrl.setAutoExposureEnable()
+                    self.logger.info("Auto exposure enabled")
+                else:
+                    # Use current state values for manual exposure
+                    exposure_time = self.camera_state['exposure_time']
+                    iso_value = self.camera_state['iso_sensitivity']
+                    ctrl.setManualExposure(exposure_time, iso_value)
+                    self.logger.info(f"Manual exposure: {exposure_time}µs, ISO {iso_value}")
+                    
+            elif parameter == 'exposure_time':
+                # Always set manual exposure when changing exposure time
+                self.camera_state['auto_exposure'] = False
+                iso_value = self.camera_state['iso_sensitivity']
+                ctrl.setManualExposure(int(value), iso_value)
+                self.logger.info(f"Manual exposure: {value}µs, ISO {iso_value}")
+                
+            elif parameter == 'iso_sensitivity':
+                # Always set manual exposure when changing ISO
+                self.camera_state['auto_exposure'] = False
+                exposure_time = self.camera_state['exposure_time']
+                ctrl.setManualExposure(exposure_time, int(value))
+                self.logger.info(f"Manual exposure: {exposure_time}µs, ISO {value}")
+                
+            # Handle focus controls
+            elif parameter == 'auto_focus':
+                if value:
+                    ctrl.setAutoFocusMode(dai.CameraControl.AutoFocusMode.AUTO)
+                    self.logger.info("Auto focus enabled")
+                else:
+                    ctrl.setAutoFocusMode(dai.CameraControl.AutoFocusMode.OFF)
+                    # Set manual focus position
+                    focus_pos = self.camera_state['focus_position']
+                    ctrl.setManualFocus(focus_pos)
+                    self.logger.info(f"Manual focus: position {focus_pos}")
+                    
+            elif parameter == 'focus_position':
+                # Always set manual focus when changing position
+                self.camera_state['auto_focus'] = False
+                ctrl.setAutoFocusMode(dai.CameraControl.AutoFocusMode.OFF)
+                ctrl.setManualFocus(int(value))
+                self.logger.info(f"Manual focus: position {value}")
+                
+            # Handle white balance controls
+            elif parameter == 'auto_white_balance':
+                if value:
+                    ctrl.setAutoWhiteBalanceMode(dai.CameraControl.AutoWhiteBalanceMode.AUTO)
+                    self.logger.info("Auto white balance enabled")
+                else:
+                    ctrl.setAutoWhiteBalanceMode(dai.CameraControl.AutoWhiteBalanceMode.OFF)
+                    # Set manual white balance temperature
+                    wb_temp = self.camera_state['white_balance_temperature']
+                    ctrl.setManualWhiteBalance(wb_temp)
+                    self.logger.info(f"Manual white balance: {wb_temp}K")
+                    
+            elif parameter == 'white_balance_temperature':
+                # Always set manual white balance when changing temperature
+                self.camera_state['auto_white_balance'] = False
+                ctrl.setAutoWhiteBalanceMode(dai.CameraControl.AutoWhiteBalanceMode.OFF)
+                ctrl.setManualWhiteBalance(int(value))
+                self.logger.info(f"Manual white balance: {value}K")
+                
+            # Handle image quality controls
+            elif parameter == 'brightness':
+                ctrl.setBrightness(int(value))
+                self.logger.info(f"Brightness: {value}")
+                
+            elif parameter == 'contrast':
+                ctrl.setContrast(int(value))
+                self.logger.info(f"Contrast: {value}")
+                
+            elif parameter == 'saturation':
+                ctrl.setSaturation(int(value))
+                self.logger.info(f"Saturation: {value}")
+                
+            elif parameter == 'sharpness':
+                ctrl.setSharpness(int(value))
+                self.logger.info(f"Sharpness: {value}")
+                
+            elif parameter == 'anti_banding_mode':
+                if value == '50Hz':
+                    ctrl.setAntiBandingMode(dai.CameraControl.AntiBandingMode.MAINS_50_HZ)
+                elif value == '60Hz':
+                    ctrl.setAntiBandingMode(dai.CameraControl.AntiBandingMode.MAINS_60_HZ)
+                else:
+                    ctrl.setAntiBandingMode(dai.CameraControl.AntiBandingMode.OFF)
+                self.logger.info(f"Anti-banding: {value}")
+                
+            else:
+                self.logger.warning(f"Unknown camera parameter: {parameter}")
+                return False
+            
+            # Send control command
+            self.control_queue.send(ctrl)
+            self.logger.info(f"✅ Camera control sent: {parameter} = {value}")
+            return True
+            
+        except Exception as e:
+            self.logger.error(f"❌ Failed to update camera parameter {parameter}: {e}")
+            return False
+    
+    def apply_camera_preset(self, preset_name: str) -> bool:
+        """
+        Apply a camera preset configuration
+        
+        Args:
+            preset_name: Name of preset ('outdoor', 'indoor', 'lowlight')
+            
+        Returns:
+            True if preset applied successfully
+        """
+        presets = {
+            'outdoor': {
+                'auto_exposure': False,
+                'exposure_time': 5000,
+                'iso_sensitivity': 250,
+                'auto_focus': False,
+                'focus_position': 200,
+                'auto_white_balance': False,
+                'white_balance_temperature': 5200,
+                'brightness': 2,
+                'contrast': 5,
+                'saturation': 2,
+                'sharpness': 2,
+                'anti_banding_mode': '60Hz'
+            },
+            'indoor': {
+                'auto_exposure': False,
+                'exposure_time': 10000,
+                'iso_sensitivity': 350,
+                'auto_focus': True,
+                'focus_position': 130,
+                'auto_white_balance': False,
+                'white_balance_temperature': 3500,
+                'brightness': 0,
+                'contrast': 3,
+                'saturation': 0,
+                'sharpness': 1,
+                'anti_banding_mode': '60Hz'
+            },
+            'lowlight': {
+                'auto_exposure': False,
+                'exposure_time': 20000,
+                'iso_sensitivity': 600,
+                'auto_focus': True,
+                'focus_position': 130,
+                'auto_white_balance': False,
+                'white_balance_temperature': 3200,
+                'brightness': 5,
+                'contrast': 8,
+                'saturation': -2,
+                'sharpness': 2,
+                'anti_banding_mode': '50Hz'
+            },
+            # Moderate sunlight preset - less aggressive
+            'sunlight': {
+                'auto_exposure': False,
+                'exposure_time': 3000,  # Shorter but not extreme
+                'iso_sensitivity': 150,  # Lower but reasonable
+                'auto_focus': False,
+                'focus_position': 220,   # Focus to distance
+                'auto_white_balance': False,
+                'white_balance_temperature': 5800,  # Less extreme daylight
+                'brightness': -5,        # Moderate reduction
+                'contrast': 8,           # Moderate increase
+                'saturation': 3,         # Slight boost, not extreme
+                'sharpness': 3,          # Good sharpness
+                'anti_banding_mode': '60Hz'
+            }
+        }
+        
+        if preset_name not in presets:
+            self.logger.error(f"Unknown camera preset: {preset_name}")
+            return False
+            
+        preset = presets[preset_name]
+        self.logger.info(f"Applying camera preset: {preset_name}")
+        
+        # Apply all preset parameters
+        success = True
+        for param, value in preset.items():
+            if not self.update_camera_parameter(param, value):
+                success = False
+                
+        if success:
+            self.logger.info(f"✅ Camera preset '{preset_name}' applied successfully")
+        else:
+            self.logger.warning(f"⚠️ Some parameters in preset '{preset_name}' failed to apply")
+            
+        return success
+    
+    def reset_to_hardware_defaults(self) -> bool:
+        """
+        Reset camera to true hardware defaults (auto modes enabled)
+        
+        Returns:
+            True if reset successful
+        """
+        if not self.control_queue:
+            self.logger.warning("Control queue not available for reset")
+            return False
+            
+        try:
+            self.logger.info("🔄 Resetting camera to hardware defaults...")
+            
+            # Reset to hardware defaults (auto modes)
+            ctrl = dai.CameraControl()
+            
+            # Enable all auto modes (true hardware defaults)
+            ctrl.setAutoExposureEnable()
+            ctrl.setAutoFocusMode(dai.CameraControl.AutoFocusMode.AUTO)
+            ctrl.setAutoWhiteBalanceMode(dai.CameraControl.AutoWhiteBalanceMode.AUTO)
+            
+            # Reset image quality to neutral
+            ctrl.setBrightness(0)
+            ctrl.setContrast(0) 
+            ctrl.setSaturation(0)
+            ctrl.setSharpness(0)
+            ctrl.setAntiBandingMode(dai.CameraControl.AntiBandingMode.MAINS_60_HZ)
+            
+            # Send reset command
+            self.control_queue.send(ctrl)
+            
+            # Update internal state to match hardware defaults
+            self.camera_state = self.hardware_defaults.copy()
+            
+            self.logger.info("✅ Camera reset to hardware defaults (auto modes enabled)")
+            return True
+            
+        except Exception as e:
+            self.logger.error(f"❌ Failed to reset camera to defaults: {e}")
+            return False
+    
+    def get_camera_state(self) -> dict:
+        """Get current camera parameter state"""
+        return self.camera_state.copy()
     
     def close(self) -> None:
         """Clean up camera resources"""

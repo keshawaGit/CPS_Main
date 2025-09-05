@@ -216,6 +216,9 @@ class ScheduledFruitAnalyzer:
     
     def _setup_web_callbacks(self):
         """Setup callbacks for web panel controls"""
+        # Register camera service for camera parameter updates
+        self.web_panel.register_camera_service(self.camera_service)
+        
         # Camera parameter callbacks
         self.web_panel.register_parameter_callback('rgb_weight', self._update_rgb_weight)
         self.web_panel.register_parameter_callback('depth_plane', self._update_depth_plane)
