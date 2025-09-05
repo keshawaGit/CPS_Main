@@ -1,8 +1,14 @@
 import serial
 import time
+import platform
 from models.detection_result import FruitDetection
 
-SERIAL_PORT = '/dev/ttyAMA0'
+# Auto-detect serial port based on OS
+if platform.system() == "Windows":
+    SERIAL_PORT = 'COM3'  # Common Windows LoRa port, adjust as needed
+else:
+    SERIAL_PORT = '/dev/ttyAMA0'  # Raspberry Pi default
+
 BAUD_RATE = 9600
 LORA_JOIN_TIMEOUT = 15
 
@@ -60,13 +66,25 @@ def send_detection_over_lora(detection: FruitDetection, image_id: str, port: int
     if not join_lora_network(ser):
         print("[LoRa] Join failed.")
         ser.close()
-        return
+        return False
 
     payload = build_payload_from_detection(detection, image_id)
     hex_payload = payload.encode().hex()
 
     send_command(ser, f"AT+PORT={port}")
-    send_command(ser, f"AT+MSGHEX={hex_payload}", 3)
+    response = send_command(ser, f"AT+MSGHEX={hex_payload}", 3)
 
-    print("[LoRa] Transmission complete.")
+    # Check for successful transmission indicators
+    success_indicators = ["Start", "Done", "RXWIN1", "RXWIN2", "ACK", "OK"]
+    response_upper = response.upper()
+    transmission_success = any(indicator.upper() in response_upper for indicator in success_indicators)
+    
+    if transmission_success:
+        print(f"[LoRa] Transmission successful: {payload}")
+        if "RSSI" in response:
+            print(f"[LoRa] Signal quality info: {response.strip()}")
+    else:
+        print(f"[LoRa] Transmission may have failed: {response.strip()}")
+    
     ser.close()
+    return transmission_success

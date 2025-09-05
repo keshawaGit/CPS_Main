@@ -59,6 +59,9 @@ class EnhancedWebControlPanel:
         self.control_callbacks: Dict[str, Callable] = {}
         self.config_callbacks: Dict[str, Callable] = {}
         
+        # LoRa test service
+        self.lora_test_service = None
+        
         # Setup Flask routes
         self._setup_routes()
     
@@ -182,6 +185,10 @@ class EnhancedWebControlPanel:
             data = request.get_json()
             action = data.get('action')
             params = data.get('params', {})
+            
+            # Handle LoRa test actions
+            if action.startswith('lora_'):
+                return self._handle_lora_action(action, params)
             
             if action in self.control_callbacks:
                 try:
@@ -412,6 +419,56 @@ class EnhancedWebControlPanel:
             }
         
         return details
+    
+    def _handle_lora_action(self, action: str, params: dict) -> dict:
+        """Handle LoRa testing actions"""
+        try:
+            # Initialize LoRa test service if not already done
+            if self.lora_test_service is None:
+                try:
+                    from services.lora_test_service import LoRaTestService
+                    self.lora_test_service = LoRaTestService(self.logger)
+                except ImportError as e:
+                    return {
+                        'success': False,
+                        'message': f'LoRa test service not available: {e}',
+                        'status': 'unavailable'
+                    }
+            
+            # Route to appropriate test method
+            if action == 'lora_test_serial':
+                return self.lora_test_service.test_serial_connection()
+            elif action == 'lora_test_init':
+                return self.lora_test_service.test_lora_initialization()
+            elif action == 'lora_test_join':
+                return self.lora_test_service.test_network_join()
+            elif action == 'lora_test_complete':
+                data_type = params.get('data_type', 'basic')
+                return self.lora_test_service.test_complete_transmission(data_type)
+            elif action == 'lora_get_status':
+                status = self.lora_test_service.get_status()
+                return {'success': True, **status}
+            elif action == 'lora_send_dummy':
+                data_type = params.get('data_type', 'basic')
+                custom_data = params.get('custom_data', '')
+                return self.lora_test_service.send_dummy_data(data_type, custom_data)
+            elif action == 'lora_send_detection':
+                detection_data = params.get('detection_data', {})
+                return self.lora_test_service.send_detection_data_manual(detection_data)
+            else:
+                return {
+                    'success': False,
+                    'message': f'Unknown LoRa action: {action}',
+                    'status': 'error'
+                }
+                
+        except Exception as e:
+            self.logger.error(f"LoRa action error: {e}")
+            return {
+                'success': False,
+                'message': f'LoRa action failed: {str(e)}',
+                'status': 'error'
+            }
     
     def _run_server(self) -> None:
         """Run the Flask server"""
@@ -813,7 +870,7 @@ class EnhancedWebControlPanel:
 <body>
     <div class="container">
         <div class="header">
-            <h1>🍎 Enhanced Thermal Fruit Analysis Control Panel 🌡️</h1>
+            <h1>🍎 Thermal Fruit Analysis Control Panel 🌡️</h1>
             <div class="status-bar">
                 <div class="status-item" id="sessionStatus">Session: Not Started</div>
                 <div class="status-item" id="cameraStatus">Camera: Disconnected</div>
@@ -980,6 +1037,71 @@ class EnhancedWebControlPanel:
                     <div style="text-align: center; color: #7f8c8d; padding: 20px;">
                         No detections available
                     </div>
+                </div>
+            </div>
+            
+            <!-- LoRa Testing -->
+            <div class="panel-section">
+                <h3>📡 LoRa Testing</h3>
+                
+                <!-- Connection Status -->
+                <div class="control-group">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                        <span>Status:</span>
+                        <span id="loraStatus" style="padding: 4px 8px; border-radius: 12px; font-size: 0.8em; background: #95a5a6; color: white;">Disconnected</span>
+                    </div>
+                </div>
+                
+                <!-- Basic Connection Tests -->
+                <div style="margin-bottom: 15px;">
+                    <h4 style="margin-bottom: 8px; font-size: 0.9em; color: #2c3e50;">Connection Tests</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                        <button class="btn btn-info" onclick="testSerialConnection()" style="font-size: 0.8em; padding: 6px 8px;">🔌 Serial Test</button>
+                        <button class="btn btn-info" onclick="testLoRaInit()" style="font-size: 0.8em; padding: 6px 8px;">⚙️ Init Test</button>
+                        <button class="btn btn-warning" onclick="testNetworkJoin()" style="font-size: 0.8em; padding: 6px 8px;">🌐 Join Test</button>
+                        <button class="btn btn-primary" onclick="getLoRaStatus()" style="font-size: 0.8em; padding: 6px 8px;">📊 Status</button>
+                    </div>
+                </div>
+                
+                <!-- Dummy Data Tests -->
+                <div style="margin-bottom: 15px;">
+                    <h4 style="margin-bottom: 8px; font-size: 0.9em; color: #2c3e50;">Data Transmission Tests</h4>
+                    <div style="margin-bottom: 8px;">
+                        <button class="btn btn-primary" onclick="testCompleteTransmission()" style="width: 100%; font-size: 0.8em; padding: 8px; margin-bottom: 5px;">🔄 Complete Test (Recommended)</button>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                        <button class="btn btn-success" onclick="sendDummyData('fst_test')" style="font-size: 0.8em; padding: 6px 8px;">🌡️ FST Test</button>
+                        <button class="btn btn-success" onclick="sendDummyData('color_test')" style="font-size: 0.8em; padding: 6px 8px;">🎨 Color Test</button>
+                        <button class="btn btn-success" onclick="sendDummyData('full_test')" style="font-size: 0.8em; padding: 6px 8px;">🔬 Full Test</button>
+                        <button class="btn btn-success" onclick="sendDummyData('basic')" style="font-size: 0.8em; padding: 6px 8px;">📤 Basic Test</button>
+                    </div>
+                </div>
+                
+                <!-- Manual Detection Data -->
+                <div style="margin-bottom: 15px;">
+                    <h4 style="margin-bottom: 8px; font-size: 0.9em; color: #2c3e50;">Manual Detection Data</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 8px;">
+                        <input type="text" id="manualClassName" placeholder="Class (e.g., apple)" style="padding: 4px; border: 1px solid #ddd; border-radius: 3px; font-size: 0.8em;">
+                        <input type="number" id="manualConfidence" placeholder="Confidence" min="0" max="100" value="85" style="padding: 4px; border: 1px solid #ddd; border-radius: 3px; font-size: 0.8em;">
+                        <input type="number" id="manualFST" placeholder="FST °C" step="0.1" value="18.5" style="padding: 4px; border: 1px solid #ddd; border-radius: 3px; font-size: 0.8em;">
+                        <input type="number" id="manualRed" placeholder="Red %" min="0" max="100" value="45" style="padding: 4px; border: 1px solid #ddd; border-radius: 3px; font-size: 0.8em;">
+                        <input type="number" id="manualYellow" placeholder="Yellow %" min="0" max="100" value="35" style="padding: 4px; border: 1px solid #ddd; border-radius: 3px; font-size: 0.8em;">
+                        <input type="number" id="manualGreen" placeholder="Green %" min="0" max="100" value="20" style="padding: 4px; border: 1px solid #ddd; border-radius: 3px; font-size: 0.8em;">
+                    </div>
+                    <button class="btn btn-primary" onclick="sendManualDetectionData()" style="width: 100%; font-size: 0.8em; padding: 6px;">📡 Send Manual Data</button>
+                </div>
+                
+                <!-- Custom Data -->
+                <div style="margin-bottom: 15px;">
+                    <h4 style="margin-bottom: 8px; font-size: 0.9em; color: #2c3e50;">Custom Payload</h4>
+                    <textarea id="customPayload" placeholder="Enter custom payload (e.g., TEST123,apple,85,15.2,18.5,22.1,18.7,45.2,35.8,19.0)" 
+                              style="width: 100%; height: 60px; padding: 6px; border: 1px solid #ddd; border-radius: 3px; font-size: 0.8em; resize: vertical;"></textarea>
+                    <button class="btn btn-secondary" onclick="sendCustomData()" style="width: 100%; margin-top: 5px; font-size: 0.8em; padding: 6px;">📤 Send Custom</button>
+                </div>
+                
+                <!-- Test Results -->
+                <div id="loraTestResults" style="max-height: 150px; overflow-y: auto; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 5px; padding: 8px; font-size: 0.8em; margin-top: 10px;">
+                    <div style="color: #6c757d; text-align: center;">Test results will appear here...</div>
                 </div>
             </div>
             
@@ -1258,6 +1380,204 @@ class EnhancedWebControlPanel:
                     alert('Failed to load configuration: ' + data.error);
                 }
             });
+        }
+        
+        // LoRa Testing Functions
+        function testSerialConnection() {
+            addLoRaTestResult('Testing serial connection...', 'info');
+            controlAction('lora_test_serial').then(data => {
+                updateLoRaStatus(data.status || 'error');
+                if (data.success) {
+                    addLoRaTestResult(`✅ Serial: ${data.message}`, 'success');
+                } else {
+                    addLoRaTestResult(`❌ Serial: ${data.message}`, 'error');
+                }
+            }).catch(err => {
+                addLoRaTestResult(`❌ Serial test failed: ${err}`, 'error');
+            });
+        }
+        
+        function testLoRaInit() {
+            addLoRaTestResult('Testing LoRa initialization...', 'info');
+            controlAction('lora_test_init').then(data => {
+                if (data.success) {
+                    addLoRaTestResult(`✅ Init: ${data.message}`, 'success');
+                    if (data.responses) {
+                        data.responses.forEach(resp => {
+                            addLoRaTestResult(`   ${resp}`, 'info');
+                        });
+                    }
+                } else {
+                    addLoRaTestResult(`❌ Init: ${data.message}`, 'error');
+                }
+            }).catch(err => {
+                addLoRaTestResult(`❌ Init test failed: ${err}`, 'error');
+            });
+        }
+        
+        function testNetworkJoin() {
+            addLoRaTestResult('Testing network join...', 'info');
+            controlAction('lora_test_join').then(data => {
+                updateLoRaStatus(data.status || 'error');
+                if (data.success) {
+                    addLoRaTestResult(`✅ Join: ${data.message}`, 'success');
+                } else {
+                    addLoRaTestResult(`❌ Join: ${data.message}`, 'warning');
+                }
+            }).catch(err => {
+                addLoRaTestResult(`❌ Join test failed: ${err}`, 'error');
+            });
+        }
+        
+        function getLoRaStatus() {
+            controlAction('lora_get_status').then(data => {
+                if (data.success) {
+                    addLoRaTestResult(`📊 Status: ${data.connection_status}`, 'info');
+                    addLoRaTestResult(`   Port: ${data.serial_port}, Baud: ${data.baud_rate}`, 'info');
+                    updateLoRaStatus(data.connection_status);
+                } else {
+                    addLoRaTestResult(`❌ Status: ${data.message}`, 'error');
+                }
+            }).catch(err => {
+                addLoRaTestResult(`❌ Status check failed: ${err}`, 'error');
+            });
+        }
+        
+        function testCompleteTransmission() {
+            addLoRaTestResult('Starting complete transmission test...', 'info');
+            controlAction('lora_test_complete').then(data => {
+                if (data.success) {
+                    addLoRaTestResult(`✅ Complete Test: ${data.message}`, 'success');
+                    if (data.steps) {
+                        data.steps.forEach(step => {
+                            addLoRaTestResult(`   ${step}`, 'info');
+                        });
+                    }
+                    if (data.payload) {
+                        addLoRaTestResult(`   Payload: ${data.payload}`, 'info');
+                    }
+                } else {
+                    addLoRaTestResult(`❌ Complete Test: ${data.message}`, 'error');
+                    if (data.steps) {
+                        data.steps.forEach(step => {
+                            addLoRaTestResult(`   ${step}`, 'info');
+                        });
+                    }
+                }
+            }).catch(err => {
+                addLoRaTestResult(`❌ Complete test failed: ${err}`, 'error');
+            });
+        }
+        
+        function sendDummyData(dataType) {
+            addLoRaTestResult(`Sending ${dataType} dummy data...`, 'info');
+            const params = { data_type: dataType };
+            controlAction('lora_send_dummy', params).then(data => {
+                if (data.success) {
+                    addLoRaTestResult(`✅ Sent: ${data.message}`, 'success');
+                    addLoRaTestResult(`   Payload: ${data.payload}`, 'info');
+                } else {
+                    addLoRaTestResult(`❌ Send: ${data.message}`, 'error');
+                }
+            }).catch(err => {
+                addLoRaTestResult(`❌ Send failed: ${err}`, 'error');
+            });
+        }
+        
+        function sendManualDetectionData() {
+            const detectionData = {
+                image_id: 'MANUAL_' + new Date().getTime(),
+                class_name: document.getElementById('manualClassName').value || 'fruit',
+                confidence: parseFloat(document.getElementById('manualConfidence').value) || 85,
+                fst: parseFloat(document.getElementById('manualFST').value) || 18.5,
+                red_percent: parseFloat(document.getElementById('manualRed').value) || 45,
+                yellow_percent: parseFloat(document.getElementById('manualYellow').value) || 35,
+                green_percent: parseFloat(document.getElementById('manualGreen').value) || 20,
+                thermal_min: 15.0,
+                thermal_mean: 18.0,
+                thermal_max: 22.0
+            };
+            
+            addLoRaTestResult('Sending manual detection data...', 'info');
+            const params = { detection_data: detectionData };
+            controlAction('lora_send_detection', params).then(data => {
+                if (data.success) {
+                    addLoRaTestResult(`✅ Detection: ${data.message}`, 'success');
+                    addLoRaTestResult(`   Payload: ${data.payload}`, 'info');
+                } else {
+                    addLoRaTestResult(`❌ Detection: ${data.message}`, 'error');
+                }
+            }).catch(err => {
+                addLoRaTestResult(`❌ Detection send failed: ${err}`, 'error');
+            });
+        }
+        
+        function sendCustomData() {
+            const customPayload = document.getElementById('customPayload').value;
+            if (!customPayload.trim()) {
+                addLoRaTestResult('❌ Custom: Please enter a payload', 'error');
+                return;
+            }
+            
+            addLoRaTestResult('Sending custom data...', 'info');
+            const params = { data_type: 'custom', custom_data: customPayload };
+            controlAction('lora_send_dummy', params).then(data => {
+                if (data.success) {
+                    addLoRaTestResult(`✅ Custom: ${data.message}`, 'success');
+                    addLoRaTestResult(`   Payload: ${data.payload}`, 'info');
+                } else {
+                    addLoRaTestResult(`❌ Custom: ${data.message}`, 'error');
+                }
+            }).catch(err => {
+                addLoRaTestResult(`❌ Custom send failed: ${err}`, 'error');
+            });
+        }
+        
+        function addLoRaTestResult(message, type) {
+            const resultsDiv = document.getElementById('loraTestResults');
+            const timestamp = new Date().toLocaleTimeString();
+            
+            const colors = {
+                success: '#28a745',
+                error: '#dc3545',
+                warning: '#ffc107',
+                info: '#17a2b8'
+            };
+            
+            const color = colors[type] || colors.info;
+            
+            const resultHtml = `
+                <div style="margin-bottom: 5px; padding: 3px 0; border-bottom: 1px solid #eee;">
+                    <span style="color: #6c757d; font-size: 0.7em;">[${timestamp}]</span>
+                    <span style="color: ${color}; margin-left: 5px;">${message}</span>
+                </div>
+            `;
+            
+            resultsDiv.innerHTML += resultHtml;
+            resultsDiv.scrollTop = resultsDiv.scrollHeight;
+            
+            // Keep only last 50 results
+            const results = resultsDiv.children;
+            if (results.length > 50) {
+                resultsDiv.removeChild(results[0]);
+            }
+        }
+        
+        function updateLoRaStatus(status) {
+            const statusElement = document.getElementById('loraStatus');
+            const statusColors = {
+                connected: '#28a745',
+                joined: '#17a2b8',
+                initialized: '#ffc107',
+                disconnected: '#6c757d',
+                error: '#dc3545'
+            };
+            
+            const color = statusColors[status] || statusColors.disconnected;
+            const displayStatus = status.charAt(0).toUpperCase() + status.slice(1);
+            
+            statusElement.textContent = displayStatus;
+            statusElement.style.backgroundColor = color;
         }
         
         // Initialize interface
