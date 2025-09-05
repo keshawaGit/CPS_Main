@@ -6,6 +6,7 @@ import numpy as np
 import time
 import threading
 import queue
+import datetime
 from typing import Optional, List
 import logging
 
@@ -19,6 +20,7 @@ from models.detection_result import (
 from utils.thermal_analyzer import ThermalAnalyzer, FSTEstimator
 from utils.color_quantifier import ColorQuantifier
 from utils.system_monitor import SystemMonitor
+from services.lora_send_from_detection import build_payload_from_detection, send_command, send_detection_over_lora
 
 class InferenceService:
     """YOLO inference service with thermal and color analysis"""
@@ -43,6 +45,9 @@ class InferenceService:
         
         # Statistics
         self.frames_processed = 0
+        
+        # LoRa automatic transmission
+        self.auto_lora_enabled = False  # Can be toggled via web panel
         
     def initialize(self) -> bool:
         """
@@ -159,6 +164,10 @@ class InferenceService:
                 # Process frame
                 results = self._process_frame(frame_data, status)
                 if results:
+                    # Send automatic LoRa transmission if enabled and fruits detected
+                    if self.auto_lora_enabled and results.detections:
+                        self._send_auto_lora_transmission(results)
+                    
                     self._put_results(results)
                 
                 self.inference_queue.task_done()
@@ -361,11 +370,48 @@ class InferenceService:
             'frames_processed': self.frames_processed,
             'confidence_threshold': self.confidence_threshold,
             'nms_threshold': self.nms_threshold,
+            'auto_lora_enabled': self.auto_lora_enabled,
             'queue_sizes': {
                 'inference': self.inference_queue.qsize(),
                 'results': self.results_queue.qsize()
             }
         }
+    
+    def _send_auto_lora_transmission(self, results: AnalysisResults) -> None:
+        """Send automatic LoRa transmission for detected fruits"""
+        try:
+            # Send data for each detection
+            for i, detection in enumerate(results.detections):
+                if detection.fst_data and detection.color_data:
+                    try:
+                        # Generate a unique image ID for each detection
+                        timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+                        image_id = f"AUTO_{timestamp}_{i:02d}"
+                        
+                        # Use the existing send_detection_over_lora function
+                        success = send_detection_over_lora(detection, image_id)
+                        
+                        if success:
+                            self.logger.info(f"✅ Auto LoRa sent for {detection.class_name} (ID: {image_id})")
+                        else:
+                            self.logger.warning(f"⚠️ Auto LoRa transmission may have failed for {detection.class_name} (ID: {image_id})")
+                            
+                    except Exception as transmission_error:
+                        self.logger.error(f"❌ Error sending auto LoRa for {detection.class_name}: {transmission_error}")
+                        
+                    time.sleep(1.0)  # Delay between transmissions to avoid overwhelming the network
+                    
+        except Exception as e:
+            self.logger.error(f"Error in automatic LoRa transmission: {e}")
+    
+    def set_auto_lora(self, enabled: bool) -> None:
+        """Enable or disable automatic LoRa transmission"""
+        self.auto_lora_enabled = enabled
+        self.logger.info(f"Automatic LoRa transmission {'enabled' if enabled else 'disabled'}")
+    
+    def get_auto_lora_status(self) -> bool:
+        """Get current automatic LoRa transmission status"""
+        return self.auto_lora_enabled
     
     def stop(self) -> None:
         """Stop inference service"""

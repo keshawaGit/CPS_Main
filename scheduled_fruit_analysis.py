@@ -200,6 +200,9 @@ class ScheduledFruitAnalyzer:
             self.logger.error("❌ Web control panel initialization failed")
             return False
         
+        # Connect inference service to web panel for auto LoRa functionality
+        self.web_panel.set_inference_service(self.inference_service)
+        
         # Setup web panel callbacks
         self._setup_web_callbacks()
         

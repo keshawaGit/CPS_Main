@@ -62,6 +62,9 @@ class EnhancedWebControlPanel:
         # LoRa test service
         self.lora_test_service = None
         
+        # Inference service (for auto LoRa)
+        self.inference_service = None
+        
         # Setup Flask routes
         self._setup_routes()
     
@@ -81,6 +84,19 @@ class EnhancedWebControlPanel:
         except Exception as e:
             self.logger.error(f"Failed to initialize enhanced web control panel: {e}")
             return False
+    
+    def set_inference_service(self, inference_service):
+        """Set the inference service for auto LoRa functionality"""
+        self.inference_service = inference_service
+        self.logger.info(f"✓ Inference service connected to web panel: {inference_service is not None}")
+        
+        # Test the connection
+        if inference_service:
+            try:
+                current_status = inference_service.get_auto_lora_status()
+                self.logger.info(f"✓ Auto LoRa initial status: {current_status}")
+            except Exception as e:
+                self.logger.error(f"❌ Error testing inference service connection: {e}")
     
     def start(self) -> None:
         """Start the web server in a separate thread"""
@@ -186,9 +202,17 @@ class EnhancedWebControlPanel:
             action = data.get('action')
             params = data.get('params', {})
             
-            # Handle LoRa test actions
-            if action.startswith('lora_'):
-                return self._handle_lora_action(action, params)
+            self.logger.info(f"Control action received: {action} with params: {params}")
+            
+            # Handle LoRa test actions and auto LoRa actions
+            if action.startswith('lora_') or action.startswith('auto_lora'):
+                try:
+                    result = self._handle_lora_action(action, params)
+                    self.logger.info(f"LoRa action result: {result}")
+                    return jsonify(result)
+                except Exception as e:
+                    self.logger.error(f"Error in LoRa action: {e}")
+                    return jsonify({'success': False, 'error': str(e)})
             
             if action in self.control_callbacks:
                 try:
@@ -242,6 +266,15 @@ class EnhancedWebControlPanel:
                 return jsonify({'success': True, 'details': details})
             
             return jsonify({'success': False, 'error': 'Detection not found'})
+        
+        @self.app.route('/api/debug_inference_service')
+        def debug_inference_service():
+            """Debug endpoint to check inference service connection"""
+            return jsonify({
+                'inference_service_connected': self.inference_service is not None,
+                'inference_service_type': str(type(self.inference_service)) if self.inference_service else None,
+                'auto_lora_status': self.inference_service.get_auto_lora_status() if self.inference_service else None
+            })
     
     def _get_current_display_frame(self) -> Optional[np.ndarray]:
         """Get current frame for display based on view settings"""
@@ -455,6 +488,57 @@ class EnhancedWebControlPanel:
             elif action == 'lora_send_detection':
                 detection_data = params.get('detection_data', {})
                 return self.lora_test_service.send_detection_data_manual(detection_data)
+            elif action == 'auto_lora_toggle':
+                enabled = params.get('enabled', False)
+                self.logger.info(f"Auto LoRa toggle request: enabled={enabled}, inference_service={self.inference_service is not None}")
+                
+                if self.inference_service:
+                    try:
+                        self.inference_service.set_auto_lora(enabled)
+                        return {
+                            'success': True,
+                            'message': f'Auto LoRa transmission {"enabled" if enabled else "disabled"}',
+                            'enabled': enabled
+                        }
+                    except Exception as e:
+                        self.logger.error(f"Error setting auto LoRa: {e}")
+                        return {
+                            'success': False,
+                            'message': f'Error setting auto LoRa: {str(e)}',
+                            'status': 'error'
+                        }
+                else:
+                    self.logger.warning("Inference service not available for auto LoRa toggle")
+                    return {
+                        'success': False,
+                        'message': 'Inference service not available',
+                        'status': 'error'
+                    }
+            elif action == 'auto_lora_status':
+                self.logger.info(f"Auto LoRa status request: inference_service={self.inference_service is not None}")
+                
+                if self.inference_service:
+                    try:
+                        enabled = self.inference_service.get_auto_lora_status()
+                        return {
+                            'success': True,
+                            'enabled': enabled,
+                            'message': f'Auto LoRa is {"enabled" if enabled else "disabled"}'
+                        }
+                    except Exception as e:
+                        self.logger.error(f"Error getting auto LoRa status: {e}")
+                        return {
+                            'success': False,
+                            'message': f'Error getting auto LoRa status: {str(e)}',
+                            'status': 'error'
+                        }
+                else:
+                    self.logger.warning("Inference service not available for auto LoRa status")
+                    return {
+                        'success': False,
+                        'message': 'Inference service not available',
+                        'status': 'error'
+                    }
             else:
                 return {
                     'success': False,
@@ -1091,6 +1175,22 @@ class EnhancedWebControlPanel:
                     <button class="btn btn-primary" onclick="sendManualDetectionData()" style="width: 100%; font-size: 0.8em; padding: 6px;">📡 Send Manual Data</button>
                 </div>
                 
+                <!-- Automatic LoRa Transmission -->
+                <div style="margin-bottom: 15px; border-top: 1px solid #e0e0e0; padding-top: 15px;">
+                    <h4 style="margin-bottom: 8px; font-size: 0.9em; color: #2c3e50;">🤖 Automatic Transmission</h4>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                        <span style="font-size: 0.8em;">Auto LoRa:</span>
+                        <label class="switch">
+                            <input type="checkbox" id="autoLoraToggle" onchange="toggleAutoLora()">
+                            <span class="switch-slider"></span>
+                        </label>
+                        <span id="autoLoraStatus" style="font-size: 0.8em; color: #7f8c8d;">Disabled</span>
+                    </div>
+                    <div style="font-size: 0.7em; color: #6c757d; line-height: 1.3;">
+                        When enabled, LoRa transmission will automatically send FST and color data for each detected fruit during live detection.
+                    </div>
+                </div>
+                
                 <!-- Custom Data -->
                 <div style="margin-bottom: 15px;">
                     <h4 style="margin-bottom: 8px; font-size: 0.9em; color: #2c3e50;">Custom Payload</h4>
@@ -1533,6 +1633,51 @@ class EnhancedWebControlPanel:
             });
         }
         
+        // Auto LoRa Functions
+        function toggleAutoLora() {
+            const toggle = document.getElementById('autoLoraToggle');
+            const enabled = toggle.checked;
+            
+            addLoRaTestResult(`${enabled ? 'Enabling' : 'Disabling'} automatic LoRa transmission...`, 'info');
+            
+            const params = { enabled: enabled };
+            controlAction('auto_lora_toggle', params).then(data => {
+                if (data.success) {
+                    updateAutoLoRaStatus(data.enabled);
+                    addLoRaTestResult(`✅ Auto LoRa: ${data.message}`, 'success');
+                } else {
+                    // Revert toggle if failed
+                    toggle.checked = !enabled;
+                    addLoRaTestResult(`❌ Auto LoRa: ${data.message}`, 'error');
+                }
+            }).catch(err => {
+                // Revert toggle if failed
+                toggle.checked = !enabled;
+                addLoRaTestResult(`❌ Auto LoRa toggle failed: ${err}`, 'error');
+            });
+        }
+        
+        function updateAutoLoRaStatus(enabled) {
+            const statusElement = document.getElementById('autoLoraStatus');
+            const toggle = document.getElementById('autoLoraToggle');
+            
+            toggle.checked = enabled;
+            statusElement.textContent = enabled ? 'Enabled' : 'Disabled';
+            statusElement.style.color = enabled ? '#27ae60' : '#7f8c8d';
+        }
+        
+        function checkAutoLoRaStatus() {
+            controlAction('auto_lora_status').then(data => {
+                if (data.success) {
+                    updateAutoLoRaStatus(data.enabled);
+                } else {
+                    console.log('Could not get auto LoRa status:', data.message);
+                }
+            }).catch(err => {
+                console.log('Auto LoRa status check failed:', err);
+            });
+        }
+        
         function addLoRaTestResult(message, type) {
             const resultsDiv = document.getElementById('loraTestResults');
             const timestamp = new Date().toLocaleTimeString();
@@ -1583,6 +1728,8 @@ class EnhancedWebControlPanel:
         // Initialize interface
         document.addEventListener('DOMContentLoaded', function() {
             updateFeedToggleButton();
+            // Check auto LoRa status on page load
+            checkAutoLoRaStatus();
         });
     </script>
 </body>
