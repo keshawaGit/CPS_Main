@@ -1,0 +1,911 @@
+2025-08-14 00:08:33,837 - __main__ - INFO - ✓ Loaded configuration from config/scheduled_analysis.json
+2025-08-14 00:08:33,837 - __main__ - INFO - ============================================================
+2025-08-14 00:08:33,837 - __main__ - INFO - 🍎 SCHEDULED FRUIT ANALYSIS WITH WEB CONTROL
+2025-08-14 00:08:33,838 - __main__ - INFO - ============================================================
+2025-08-14 00:08:33,838 - __main__ - INFO - Session ID: 20250814_000833
+2025-08-14 00:08:33,838 - __main__ - INFO - ✓ Using YOLO model: ML_models/best.pt
+2025-08-14 00:08:47,181 - __main__ - INFO - ✓ Connected to Oak Thermal device at 169.254.1.222
+2025-08-14 00:08:47,182 - __main__ - INFO - Detecting cameras...
+2025-08-14 00:08:47,187 - __main__ - INFO -   - IMX462 on socket CAM_A
+2025-08-14 00:08:47,187 - __main__ - INFO -   - TINY1C on socket CAM_E
+2025-08-14 00:08:47,187 - __main__ - INFO -     ✓ Thermal camera found: 256x192
+2025-08-14 00:08:47,210 - __main__ - INFO - ✓ Camera calibration loaded
+2025-08-14 00:08:47,211 - __main__ - INFO - ✓ Pipeline created
+2025-08-14 00:08:47,637 - __main__ - INFO - ✓ Pipeline started
+2025-08-14 00:08:49,407 - __main__ - INFO - ✓ YOLO model loaded: ML_models/best.pt
+2025-08-14 00:08:49,407 - __main__ - INFO - Model classes: {0: 'apple', 1: 'grape'}
+2025-08-14 00:08:49,407 - __main__ - INFO - ✓ Starting inference worker thread
+2025-08-14 00:08:49,407 - __main__ - INFO - ✓ Inference service started
+2025-08-14 00:08:49,408 - __main__ - INFO - ✓ Data directories created: data/exports/session_20250814_000833
+2025-08-14 00:08:49,408 - __main__ - INFO - ✓ CSV file initialized: data/exports/session_20250814_000833/fruit_analysis_log.csv
+2025-08-14 00:08:49,408 - __main__ - INFO - ✓ DataLogger initialized - saving to: data/exports/session_20250814_000833
+2025-08-14 00:08:49,412 - __main__ - INFO - ✓ Enhanced web control panel initialized
+2025-08-14 00:08:49,412 - __main__ - INFO - ✓ Enhanced web control panel started at http://localhost:5000
+2025-08-14 00:08:49,412 - __main__ - INFO - ✓ All components initialized successfully
+2025-08-14 00:08:49,412 - __main__ - INFO - ✓ Web Control Panel: http://localhost:5000
+2025-08-14 00:08:49,412 - __main__ - INFO - Starting enhanced web server...
+2025-08-14 00:08:49,413 - __main__ - INFO - Local access: http://localhost:5000
+2025-08-14 00:08:49,413 - __main__ - INFO - Remote access: http://127.0.1.1:5000
+2025-08-14 00:08:49,413 - __main__ - INFO - ✓ Live monitoring thread started
+2025-08-14 00:08:49,413 - __main__ - INFO - 🌐 System ready - use web control panel to start analysis
+2025-08-14 00:08:49,413 - __main__ - INFO -    Web Panel: http://localhost:5000
+2025-08-14 00:08:49,414 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.169.222.126:5000
+2025-08-14 00:08:49,414 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-14 00:09:30,738 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:30] "GET / HTTP/1.1" 200 -
+2025-08-14 00:09:30,819 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:30] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:09:31,151 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:31] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-08-14 00:09:32,878 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:32] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:09:34,837 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:34] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:09:36,864 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:36] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:09:38,835 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:38] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:09:40,833 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:40] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:09:42,872 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:42] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:09:44,839 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:44] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:09:46,846 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:46] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:09:48,839 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:48] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:09:50,847 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:50] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:09:52,840 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:52] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:09:54,868 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:54] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:09:56,848 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:56] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:09:58,837 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:09:58] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:00,837 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:00] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:01,251 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:01] "POST /api/toggle_feed HTTP/1.1" 200 -
+2025-08-14 00:10:01,314 - __main__ - INFO - Processing frame 1 for fruit detection...
+2025-08-14 00:10:01,550 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:01] "GET /api/video_feed HTTP/1.1" 200 -
+2025-08-14 00:10:02,866 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:02] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:04,861 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:04] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:05,958 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-08-14 00:10:06,159 - __main__ - INFO - Processing frame 2 for fruit detection...
+2025-08-14 00:10:06,846 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:06] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:07,416 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-08-14 00:10:07,617 - __main__ - INFO - Processing frame 3 for fruit detection...
+2025-08-14 00:10:08,897 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:08] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:08,901 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-08-14 00:10:10,853 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:10] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:12,836 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:12] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:13,527 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:13] "POST /api/update_view HTTP/1.1" 200 -
+2025-08-14 00:10:14,874 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:14] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:16,862 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:16] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:17,851 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:17] "POST /api/update_view HTTP/1.1" 200 -
+2025-08-14 00:10:18,835 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:18] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:19,689 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:19] "POST /api/update_view HTTP/1.1" 200 -
+2025-08-14 00:10:20,832 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:20] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:22,347 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:22] "POST /api/update_view HTTP/1.1" 200 -
+2025-08-14 00:10:22,876 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:22] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:24,866 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:24] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:26,849 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:26] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:28,848 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:28] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:30,835 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:30] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:31,565 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:31] "POST /api/update_view HTTP/1.1" 200 -
+2025-08-14 00:10:32,878 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:32] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:34,860 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:34] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:36,850 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:36] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:38,829 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:38] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:40,837 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:40] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:42,867 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:42] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:44,847 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:44] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:46,837 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:46] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:48,271 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:48] "POST /api/update_view HTTP/1.1" 200 -
+2025-08-14 00:10:48,838 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:48] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:49,440 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:49] "POST /api/update_view HTTP/1.1" 200 -
+2025-08-14 00:10:50,870 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:50] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:52,866 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:52] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:54,846 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:54] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:56,865 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:56] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:10:58,840 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:10:58] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:00,871 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:00] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:02,865 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:02] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:04,857 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:04] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:06,833 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:06] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:07,164 - __main__ - INFO - FST: 22.998302459716797, Range: 20.53125-23.59375
+2025-08-14 00:11:07,169 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:11:08,680 - __main__ - INFO - FST: 23.014663696289062, Range: 20.71875-23.59375
+2025-08-14 00:11:08,682 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:11:08,841 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:08] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:10,872 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:10] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:12,857 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:12] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:14,845 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:14] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:16,842 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:16] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:18,878 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:18] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:20,860 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:20] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:22,840 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:22] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:24,840 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:24] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:26,842 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:26] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:28,868 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:28] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:30,856 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:30] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:32,832 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:32] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:34,849 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:34] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:36,833 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:36] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:38,865 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:38] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:39,773 - __main__ - INFO - FST: 22.86443328857422, Range: 20.28125-23.40625
+2025-08-14 00:11:39,775 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:11:40,842 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:40] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:41,251 - __main__ - INFO - FST: 22.827131271362305, Range: 20.28125-23.34375
+2025-08-14 00:11:41,253 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:11:42,752 - __main__ - INFO - FST: 22.87800407409668, Range: 20.28125-23.40625
+2025-08-14 00:11:42,754 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:11:42,845 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:42] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:44,228 - __main__ - INFO - FST: 22.936620712280273, Range: 20.40625-23.46875
+2025-08-14 00:11:44,230 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:11:44,835 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:44] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:45,704 - __main__ - INFO - FST: 22.929279327392578, Range: 20.40625-23.46875
+2025-08-14 00:11:45,706 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:11:46,865 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:46] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:47,172 - __main__ - INFO - FST: 22.912696838378906, Range: 20.34375-23.46875
+2025-08-14 00:11:47,174 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:11:48,650 - __main__ - INFO - FST: 22.895292282104492, Range: 20.34375-23.46875
+2025-08-14 00:11:48,652 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:11:48,848 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:48] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:50,124 - __main__ - INFO - FST: 22.868947982788086, Range: 20.28125-23.46875
+2025-08-14 00:11:50,126 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:11:50,838 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:50] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:51,595 - __main__ - INFO - FST: 22.8171443939209, Range: 20.21875-23.40625
+2025-08-14 00:11:51,597 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:11:52,840 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:52] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:53,068 - __main__ - INFO - FST: 22.782819747924805, Range: 20.21875-23.34375
+2025-08-14 00:11:53,069 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:11:54,552 - __main__ - INFO - FST: 22.750545501708984, Range: 20.15625-23.28125
+2025-08-14 00:11:54,554 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:11:54,877 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:54] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:56,066 - __main__ - INFO - FST: 22.67881965637207, Range: 20.09375-23.28125
+2025-08-14 00:11:56,068 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:11:56,891 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:56] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:11:57,599 - __main__ - INFO - FST: 22.619176864624023, Range: 20.09375-22.96484375
+2025-08-14 00:11:57,601 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:11:58,872 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:11:58] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:00,854 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:00] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:02,840 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:02] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:04,840 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:04] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:06,881 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:06] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:08,873 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:08] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:10,845 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:10] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:12,848 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:12] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:14,832 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:14] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:16,883 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:16] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:18,859 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:18] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:20,840 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:20] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:22,633 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:22] "POST /api/update_view HTTP/1.1" 200 -
+2025-08-14 00:12:22,834 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:22] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:24,878 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:24] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:24,901 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:24] "POST /api/update_view HTTP/1.1" 200 -
+2025-08-14 00:12:26,869 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:26] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:28,402 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:28] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-08-14 00:12:28,848 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:28] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:30,628 - __main__ - INFO - FST: 22.716650009155273, Range: 20.03125-23.28125
+2025-08-14 00:12:30,630 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:12:30,850 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:30] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:32,109 - __main__ - INFO - FST: 22.66766929626465, Range: 20.03125-23.21875
+2025-08-14 00:12:32,110 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:12:32,839 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:32] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:33,584 - __main__ - INFO - FST: 22.617706298828125, Range: 19.90625-23.125
+2025-08-14 00:12:33,586 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:12:33,984 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:33] "POST /api/update_view HTTP/1.1" 200 -
+2025-08-14 00:12:34,884 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:34] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:35,055 - __main__ - INFO - FST: 22.612770080566406, Range: 19.90625-23.15625
+2025-08-14 00:12:35,057 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:12:36,529 - __main__ - INFO - FST: 22.526897430419922, Range: 19.90625-22.78125
+2025-08-14 00:12:36,531 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:12:36,858 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:36] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:38,839 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:38] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:40,845 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:40] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:42,647 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:42] "POST /api/update_view HTTP/1.1" 200 -
+2025-08-14 00:12:42,874 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:42] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:44,867 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:44] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:46,846 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:46] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:48,847 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:48] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:50,835 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:50] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:52,874 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:52] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:54,862 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:54] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:56,846 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:56] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:12:58,836 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:12:58] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:00,891 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:00] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:02,599 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:02] "GET / HTTP/1.1" 200 -
+2025-08-14 00:13:02,690 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:02] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:04,678 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:04] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:06,706 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:06] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:08,672 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:08] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:10,669 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:10] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:12,670 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:12] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:14,674 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:14] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:15,529 - __main__ - INFO - 📸 Starting scheduled analysis:
+2025-08-14 00:13:15,529 - __main__ - INFO - ✓ Scheduled analysis started
+2025-08-14 00:13:15,531 - __main__ - INFO -    Total captures: 5
+2025-08-14 00:13:15,532 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:15] "POST /api/control_action HTTP/1.1" 200 -
+2025-08-14 00:13:15,532 - __main__ - INFO -    Interval: 60 seconds
+2025-08-14 00:13:15,532 - __main__ - INFO - ⏳ Warming up for 10 seconds...
+2025-08-14 00:13:16,705 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:16] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:18,669 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:18] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:20,680 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:20] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:22,676 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:22] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:24,669 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:24] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:25,532 - __main__ - INFO - 
+📸 === CAPTURE 1/5 ===
+2025-08-14 00:13:25,550 - __main__ - INFO - Handled 10479 NaN values in thermal data
+2025-08-14 00:13:25,552 - __main__ - INFO -    Detected: 0 apples, 0 grapes
+2025-08-14 00:13:25,553 - __main__ - INFO -    Inference time: 1254.0ms
+2025-08-14 00:13:25,553 - __main__ - INFO - ✓ Capture 1 completed in 0.0s
+2025-08-14 00:13:25,553 - __main__ - INFO - ⏳ Waiting 60s for next capture...
+2025-08-14 00:13:26,681 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:26] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:26,828 - __main__ - INFO - FST: 22.542850494384766, Range: 19.90625-23.09375
+2025-08-14 00:13:26,830 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:13:28,621 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:28] "POST /api/control_action HTTP/1.1" 200 -
+2025-08-14 00:13:28,709 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:28] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:29,789 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:29] "POST /api/control_action HTTP/1.1" 200 -
+2025-08-14 00:13:30,692 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:30] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:32,678 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:32] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:34,678 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:34] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:36,680 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:36] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:38,668 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:38] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:41,445 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:41] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:43,374 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:45,334 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:45] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:47,289 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:47] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:49,301 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:49] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:51,277 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:51] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:53,314 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:53] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:55,277 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:55] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:57,279 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:57] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:13:59,272 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:13:59] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:01,308 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:01] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:03,302 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:03] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:05,272 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:05] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:07,281 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:07] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:09,305 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:09] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:11,269 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:11] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:13,289 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:13] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:15,313 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:15] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:17,288 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:17] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:19,266 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:19] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:21,276 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:21] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:23,268 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:23] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:25,282 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:25] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:25,557 - __main__ - INFO - 
+📸 === CAPTURE 2/5 ===
+2025-08-14 00:14:25,576 - __main__ - INFO - Handled 10479 NaN values in thermal data
+2025-08-14 00:14:25,578 - __main__ - INFO -    Detected: 1 apples, 0 grapes
+2025-08-14 00:14:25,579 - __main__ - INFO -    Inference time: 1273.1ms
+2025-08-14 00:14:25,590 - __main__ - INFO - ✓ Logged 1 fruit detections
+2025-08-14 00:14:25,590 - __main__ - INFO -    Saved 1 fruit images
+2025-08-14 00:14:25,590 - __main__ - INFO - ✓ Capture 2 completed in 0.0s
+2025-08-14 00:14:25,590 - __main__ - INFO - ⏳ Waiting 60s for next capture...
+2025-08-14 00:14:27,265 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:27] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:29,270 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:29] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:31,311 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:31] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:33,300 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:33] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:35,276 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:35] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:37,278 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:37] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:39,279 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:39] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:14:43,493 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:14:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:15:25,594 - __main__ - INFO - 
+📸 === CAPTURE 3/5 ===
+2025-08-14 00:15:25,615 - __main__ - INFO - Handled 10479 NaN values in thermal data
+2025-08-14 00:15:25,618 - __main__ - INFO -    Detected: 0 apples, 0 grapes
+2025-08-14 00:15:25,621 - __main__ - INFO -    Inference time: 1309.1ms
+2025-08-14 00:15:25,623 - __main__ - INFO - ✓ Capture 3 completed in 0.0s
+2025-08-14 00:15:25,624 - __main__ - INFO - ⏳ Waiting 60s for next capture...
+2025-08-14 00:15:43,483 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:15:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:22,214 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:22] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:22,670 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:22] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:24,681 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:24] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:25,630 - __main__ - INFO - 
+📸 === CAPTURE 4/5 ===
+2025-08-14 00:16:25,648 - __main__ - INFO - Handled 10479 NaN values in thermal data
+2025-08-14 00:16:25,650 - __main__ - INFO -    Detected: 0 apples, 0 grapes
+2025-08-14 00:16:25,653 - __main__ - INFO -    Inference time: 1295.2ms
+2025-08-14 00:16:25,653 - __main__ - INFO - ✓ Capture 4 completed in 0.0s
+2025-08-14 00:16:25,655 - __main__ - INFO - ⏳ Waiting 60s for next capture...
+2025-08-14 00:16:27,274 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:27] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:29,292 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:29] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:31,309 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:31] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:33,272 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:33] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:35,274 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:35] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:37,309 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:37] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:39,311 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:39] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:41,281 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:41] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:43,266 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:45,286 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:45] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:47,283 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:47] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:49,283 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:49] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:51,310 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:51] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:53,318 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:53] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:55,271 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:55] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:57,279 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:57] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:16:59,276 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:16:59] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:17:01,307 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:17:01] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:17:03,282 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:17:03] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:17:05,294 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:17:05] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:17:07,282 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:17:07] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:17:09,280 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:17:09] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:17:11,269 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:17:11] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:17:13,271 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:17:13] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:17:15,278 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:17:15] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:17:17,276 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:17:17] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:17:19,282 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:17:19] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:17:21,314 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:17:21] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:17:23,299 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:17:23] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:17:25,659 - __main__ - INFO - 
+📸 === CAPTURE 5/5 ===
+2025-08-14 00:17:25,679 - __main__ - INFO - Handled 10479 NaN values in thermal data
+2025-08-14 00:17:25,681 - __main__ - INFO -    Detected: 0 apples, 0 grapes
+2025-08-14 00:17:25,682 - __main__ - INFO -    Inference time: 1301.0ms
+2025-08-14 00:17:25,684 - __main__ - INFO - ✓ Capture 5 completed in 0.0s
+2025-08-14 00:17:25,689 - __main__ - INFO - ✓ Session report saved: data/exports/session_20250814_000833/session_report_20250814_000833.json
+2025-08-14 00:17:25,690 - __main__ - INFO - ✓ Text summary saved: data/exports/session_20250814_000833/summary_20250814_000833.txt
+2025-08-14 00:17:25,690 - __main__ - INFO - 
+🎉 SESSION COMPLETE: 5/5 successful captures
+2025-08-14 00:17:40,252 - __main__ - INFO - FST: 22.800304412841797, Range: 21.09375-22.96875
+2025-08-14 00:17:40,254 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:17:41,721 - __main__ - INFO - FST: 22.878625869750977, Range: 21.21875-23.46875
+2025-08-14 00:17:41,723 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:17:43,311 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:17:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:18:19,681 - __main__ - INFO - FST: 22.718502044677734, Range: 20.71875-23.34375
+2025-08-14 00:18:19,683 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:18:21,161 - __main__ - INFO - FST: 22.72232437133789, Range: 20.65625-23.34375
+2025-08-14 00:18:21,163 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:18:22,628 - __main__ - INFO - FST: 22.6929874420166, Range: 20.65625-23.28125
+2025-08-14 00:18:22,630 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:18:24,089 - __main__ - INFO - FST: 22.647939682006836, Range: 20.59375-23.21875
+2025-08-14 00:18:24,090 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:18:25,565 - __main__ - INFO - FST: 22.591039657592773, Range: 20.53125-23.09375
+2025-08-14 00:18:25,567 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:18:27,029 - __main__ - INFO - FST: 22.4805965423584, Range: 20.53125-22.78125
+2025-08-14 00:18:27,031 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:18:43,290 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:18:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:05,041 - __main__ - INFO - FST: 22.150224685668945, Range: 19.84375-22.46875
+2025-08-14 00:19:05,043 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:09,487 - __main__ - INFO - FST: 22.33201789855957, Range: 19.90625-22.59375
+2025-08-14 00:19:09,489 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:10,962 - __main__ - INFO - FST: 22.330585479736328, Range: 19.90625-22.53125
+2025-08-14 00:19:10,964 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:12,432 - __main__ - INFO - FST: 22.320825576782227, Range: 19.96875-22.53125
+2025-08-14 00:19:12,433 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:13,895 - __main__ - INFO - FST: 22.29465675354004, Range: 19.90625-22.53125
+2025-08-14 00:19:13,897 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:15,367 - __main__ - INFO - FST: 22.285730361938477, Range: 19.90625-22.53125
+2025-08-14 00:19:15,369 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:15,831 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:15] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:16,735 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:16] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:16,830 - __main__ - INFO - FST: 22.300621032714844, Range: 19.90625-22.53125
+2025-08-14 00:19:16,832 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:18,302 - __main__ - INFO - FST: 22.29754638671875, Range: 19.875-22.53125
+2025-08-14 00:19:18,304 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:18,688 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:18] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:19,769 - __main__ - INFO - FST: 22.2750186920166, Range: 19.8125-22.46875
+2025-08-14 00:19:19,771 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:20,679 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:20] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:21,235 - __main__ - INFO - FST: 22.273521423339844, Range: 19.78125-22.53125
+2025-08-14 00:19:21,237 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:22,285 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:22] "POST /api/toggle_feed HTTP/1.1" 200 -
+2025-08-14 00:19:22,701 - __main__ - INFO - FST: 22.2945499420166, Range: 19.78125-22.53125
+2025-08-14 00:19:22,702 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:22,717 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:22] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:24,154 - __main__ - INFO - FST: 22.30556297302246, Range: 19.71875-22.59375
+2025-08-14 00:19:24,156 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:24,679 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:24] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:26,709 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:26] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:28,692 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:28] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:28,838 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:28] "POST /api/toggle_feed HTTP/1.1" 200 -
+2025-08-14 00:19:28,952 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:28] "GET /api/video_feed HTTP/1.1" 200 -
+2025-08-14 00:19:30,217 - __main__ - INFO - FST: 22.304656982421875, Range: 19.65625-22.96875
+2025-08-14 00:19:30,219 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:30,669 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:30] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:31,787 - __main__ - INFO - FST: 22.302064895629883, Range: 19.65625-22.96875
+2025-08-14 00:19:31,789 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:32,715 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:32] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:33,294 - __main__ - INFO - FST: 22.264873504638672, Range: 19.59375-22.96875
+2025-08-14 00:19:33,296 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:34,687 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:34] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:34,839 - __main__ - INFO - FST: 22.271333694458008, Range: 19.59375-22.84375
+2025-08-14 00:19:34,841 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:36,330 - __main__ - INFO - FST: 22.310359954833984, Range: 19.65625-22.84375
+2025-08-14 00:19:36,331 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:19:36,669 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:36] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:38,685 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:38] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:40,720 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:40] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:42,693 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:42] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:44,686 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:44] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:46,671 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:46] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:48,672 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:48] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:50,715 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:50] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:52,687 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:52] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:54,255 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:54] "POST /api/update_view HTTP/1.1" 200 -
+2025-08-14 00:19:54,679 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:54] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:55,961 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:55] "POST /api/update_view HTTP/1.1" 200 -
+2025-08-14 00:19:56,685 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:56] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:19:58,712 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:19:58] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:00,708 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:00] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:01,876 - __main__ - INFO - FST: 21.97881507873535, Range: 19.34375-22.28125
+2025-08-14 00:20:01,878 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:20:02,676 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:02] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:03,347 - __main__ - INFO - FST: 22.07635498046875, Range: 19.40625-22.28125
+2025-08-14 00:20:03,348 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:20:04,696 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:04] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:04,823 - __main__ - INFO - FST: 22.10984992980957, Range: 19.28125-22.65625
+2025-08-14 00:20:04,825 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:20:06,300 - __main__ - INFO - FST: 22.141420364379883, Range: 19.40625-22.65625
+2025-08-14 00:20:06,301 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:20:06,673 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:06] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:07,773 - __main__ - INFO - FST: 22.12823486328125, Range: 19.46875-22.65625
+2025-08-14 00:20:07,775 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:20:08,710 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:08] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:09,246 - __main__ - INFO - FST: 22.164649963378906, Range: 19.53125-22.65625
+2025-08-14 00:20:09,247 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:20:10,695 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:10] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:10,745 - __main__ - INFO - FST: 22.15224266052246, Range: 19.55078125-22.65625
+2025-08-14 00:20:10,747 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:20:12,672 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:12] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:14,678 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:14] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:16,713 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:16] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:18,702 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:18] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:20,684 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:20] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:22,677 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:22] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:24,716 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:24] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:25,741 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:25] "GET / HTTP/1.1" 200 -
+2025-08-14 00:20:25,813 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:25] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:27,863 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:27] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:29,823 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:29] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:32,320 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:32] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:34,290 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:34] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:36,281 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:36] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:38,285 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:38] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:40,272 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:40] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:42,313 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:42] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:44,275 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:44] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:46,312 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:46] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:48,316 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:48] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:50,327 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:50] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:52,285 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:52] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:54,321 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:54] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:56,279 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:56] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:20:58,274 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:20:58] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:00,304 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:00] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:02,324 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:02] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:04,302 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:04] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:06,292 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:06] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:08,293 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:08] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:10,293 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:10] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:12,311 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:12] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:14,318 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:14] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:16,274 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:16] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:18,320 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:18] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:20,281 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:20] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:22,287 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:22] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:24,315 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:24] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:26,282 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:26] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:28,304 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:28] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:30,272 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:30] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:43,316 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:21:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:21:49,285 - __main__ - INFO - FST: 22.010026931762695, Range: 19.46875-22.21875
+2025-08-14 00:21:49,287 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:21:50,773 - __main__ - INFO - FST: 22.06260108947754, Range: 19.46875-22.59375
+2025-08-14 00:21:50,775 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:21:52,277 - __main__ - INFO - FST: 22.078895568847656, Range: 19.59375-22.59375
+2025-08-14 00:21:52,279 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:21:55,254 - __main__ - INFO - FST: 22.129026412963867, Range: 19.71484375-22.59375
+2025-08-14 00:21:55,256 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:22:43,447 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:22:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:23:18,664 - __main__ - INFO - FST: 22.195463180541992, Range: 20.09375-22.46875
+2025-08-14 00:23:18,666 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:23:20,132 - __main__ - INFO - FST: 22.244611740112305, Range: 20.09375-22.46875
+2025-08-14 00:23:20,134 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:23:21,596 - __main__ - INFO - FST: 22.414304733276367, Range: 20.15625-22.96875
+2025-08-14 00:23:21,598 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:23:23,059 - __main__ - INFO - FST: 22.43815040588379, Range: 20.21875-22.96875
+2025-08-14 00:23:23,061 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:23:27,461 - __main__ - INFO - FST: 22.37175750732422, Range: 20.21875-22.90625
+2025-08-14 00:23:27,462 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:23:28,926 - __main__ - INFO - FST: 22.390920639038086, Range: 20.15625-22.96875
+2025-08-14 00:23:28,928 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:23:30,391 - __main__ - INFO - FST: 22.39701271057129, Range: 20.21875-22.96875
+2025-08-14 00:23:30,393 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:23:31,866 - __main__ - INFO - FST: 22.397653579711914, Range: 20.15625-22.96875
+2025-08-14 00:23:31,868 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:23:33,337 - __main__ - INFO - FST: 22.39323616027832, Range: 20.15625-22.96875
+2025-08-14 00:23:33,338 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:23:34,803 - __main__ - INFO - FST: 22.37677001953125, Range: 20.15625-22.96875
+2025-08-14 00:23:34,805 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:23:36,333 - __main__ - INFO - FST: 22.355615615844727, Range: 20.15625-22.81640625
+2025-08-14 00:23:36,335 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:23:37,800 - __main__ - INFO - FST: 22.292896270751953, Range: 20.15625-22.53125
+2025-08-14 00:23:37,802 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:23:43,432 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:23:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:24:43,521 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:24:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:24:57,564 - __main__ - INFO - FST: 22.60022735595703, Range: 20.96875-23.09375
+2025-08-14 00:24:57,566 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:24:59,047 - __main__ - INFO - FST: 22.59556770324707, Range: 20.90625-23.09375
+2025-08-14 00:24:59,048 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:25:00,528 - __main__ - INFO - FST: 22.59415054321289, Range: 20.90625-23.09375
+2025-08-14 00:25:00,530 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:25:02,014 - __main__ - INFO - FST: 22.557952880859375, Range: 20.84375-23.0625
+2025-08-14 00:25:02,016 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:25:03,549 - __main__ - INFO - FST: 22.3848876953125, Range: 20.84375-22.65625
+2025-08-14 00:25:03,551 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:25:39,096 - __main__ - INFO - FST: 22.500164031982422, Range: 20.78125-22.9453125
+2025-08-14 00:25:39,098 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:25:40,579 - __main__ - INFO - FST: 22.531038284301758, Range: 20.65625-23.03125
+2025-08-14 00:25:40,581 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:25:43,449 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:25:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:26:10,436 - __main__ - INFO - FST: 22.34114646911621, Range: 20.40625-22.53125
+2025-08-14 00:26:10,438 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:11,942 - __main__ - INFO - FST: 22.388391494750977, Range: 20.34375-22.96875
+2025-08-14 00:26:11,944 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:13,429 - __main__ - INFO - FST: 22.36638832092285, Range: 20.34375-22.84375
+2025-08-14 00:26:13,431 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:17,858 - __main__ - INFO - FST: 22.320528030395508, Range: 20.46875-22.78125
+2025-08-14 00:26:17,860 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:19,344 - __main__ - INFO - FST: 22.310138702392578, Range: 20.46875-22.78125
+2025-08-14 00:26:19,345 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:20,830 - __main__ - INFO - FST: 22.312246322631836, Range: 20.46875-22.84375
+2025-08-14 00:26:20,832 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:22,312 - __main__ - INFO - FST: 22.332111358642578, Range: 20.34375-22.84375
+2025-08-14 00:26:22,314 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:23,802 - __main__ - INFO - FST: 22.309053421020508, Range: 20.34375-22.84375
+2025-08-14 00:26:23,803 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:25,281 - __main__ - INFO - FST: 22.265417098999023, Range: 20.28125-22.78125
+2025-08-14 00:26:25,283 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:26,774 - __main__ - INFO - FST: 22.258468627929688, Range: 20.09375-22.78125
+2025-08-14 00:26:26,775 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:28,260 - __main__ - INFO - FST: 22.259225845336914, Range: 20.09375-22.78125
+2025-08-14 00:26:28,262 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:29,743 - __main__ - INFO - FST: 22.226398468017578, Range: 20.09375-22.78125
+2025-08-14 00:26:29,745 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:31,230 - __main__ - INFO - FST: 22.19407081604004, Range: 20.09375-22.78125
+2025-08-14 00:26:31,231 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:32,714 - __main__ - INFO - FST: 22.147510528564453, Range: 19.96875-22.59375
+2025-08-14 00:26:32,716 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:34,201 - __main__ - INFO - FST: 22.099863052368164, Range: 19.96875-22.33984375
+2025-08-14 00:26:34,202 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:35,690 - __main__ - INFO - FST: 22.0362548828125, Range: 19.96875-22.28125
+2025-08-14 00:26:35,692 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:37,170 - __main__ - INFO - FST: 22.00278663635254, Range: 19.96875-22.28125
+2025-08-14 00:26:37,172 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:26:43,309 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:26:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:27:43,469 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:27:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:27:48,158 - __main__ - INFO - FST: 21.961931228637695, Range: 19.46875-22.21875
+2025-08-14 00:27:48,160 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:27:49,648 - __main__ - INFO - FST: 22.01326560974121, Range: 19.53125-22.21875
+2025-08-14 00:27:49,650 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:27:51,132 - __main__ - INFO - FST: 22.049467086791992, Range: 19.53125-22.59375
+2025-08-14 00:27:51,134 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:27:52,613 - __main__ - INFO - FST: 22.03540802001953, Range: 19.46875-22.59375
+2025-08-14 00:27:52,615 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:27:55,617 - __main__ - INFO - FST: 22.088592529296875, Range: 19.67578125-22.53125
+2025-08-14 00:27:55,619 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:28:43,294 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:28:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:29:43,294 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:29:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:30:28,304 - __main__ - INFO - FST: 22.09739112854004, Range: 19.78125-22.53125
+2025-08-14 00:30:28,306 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:30:29,788 - __main__ - INFO - FST: 22.087066650390625, Range: 19.71875-22.59375
+2025-08-14 00:30:29,790 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:30:31,270 - __main__ - INFO - FST: 22.086231231689453, Range: 19.71875-22.59375
+2025-08-14 00:30:31,272 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:30:32,759 - __main__ - INFO - FST: 22.06446075439453, Range: 19.78125-22.59375
+2025-08-14 00:30:32,761 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:30:34,257 - __main__ - INFO - FST: 22.027957916259766, Range: 19.78125-22.53125
+2025-08-14 00:30:34,258 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:30:35,774 - __main__ - INFO - FST: 21.980920791625977, Range: 19.78125-22.21875
+2025-08-14 00:30:35,776 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:30:43,335 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:30:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:31:25,035 - __main__ - INFO - FST: 22.145658493041992, Range: 20.03125-22.71875
+2025-08-14 00:31:25,037 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:31:26,529 - __main__ - INFO - FST: 22.146589279174805, Range: 20.03125-22.71875
+2025-08-14 00:31:26,531 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:31:28,014 - __main__ - INFO - FST: 22.11300277709961, Range: 20.03125-22.65625
+2025-08-14 00:31:28,016 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:31:43,402 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:31:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:32:15,941 - __main__ - INFO - FST: 22.25620460510254, Range: 20.34375-22.71875
+2025-08-14 00:32:15,943 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:32:17,427 - __main__ - INFO - FST: 22.23651123046875, Range: 20.34375-22.78125
+2025-08-14 00:32:17,428 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:32:43,372 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:32:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:32:49,990 - __main__ - INFO - FST: 22.373950958251953, Range: 20.59375-22.84375
+2025-08-14 00:32:49,992 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:32:51,471 - __main__ - INFO - FST: 22.34663963317871, Range: 20.59375-22.84375
+2025-08-14 00:32:51,473 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:32:52,954 - __main__ - INFO - FST: 22.333127975463867, Range: 20.65625-22.84375
+2025-08-14 00:32:52,956 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:32:54,440 - __main__ - INFO - FST: 22.339624404907227, Range: 20.65625-22.84375
+2025-08-14 00:32:54,442 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:32:55,941 - __main__ - INFO - FST: 22.30876350402832, Range: 20.59375-22.78125
+2025-08-14 00:32:55,943 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:32:57,421 - __main__ - INFO - FST: 22.224958419799805, Range: 20.65625-22.53125
+2025-08-14 00:32:57,423 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:33:19,558 - __main__ - INFO - FST: 22.386613845825195, Range: 20.84375-22.84375
+2025-08-14 00:33:19,560 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:33:21,043 - __main__ - INFO - FST: 22.356460571289062, Range: 20.84375-22.84375
+2025-08-14 00:33:21,045 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:33:22,531 - __main__ - INFO - FST: 22.238479614257812, Range: 20.71875-22.46875
+2025-08-14 00:33:22,532 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:33:43,297 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:33:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:33:46,278 - __main__ - INFO - FST: 22.301130294799805, Range: 20.53125-22.78125
+2025-08-14 00:33:46,280 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:33:47,785 - __main__ - INFO - FST: 22.20690155029297, Range: 20.53125-22.46875
+2025-08-14 00:33:47,787 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:33:49,273 - __main__ - INFO - FST: 22.05043601989746, Range: 20.34375-22.34375
+2025-08-14 00:33:49,275 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:34:43,293 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:34:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:34:48,568 - __main__ - INFO - FST: 22.091781616210938, Range: 19.71875-22.59375
+2025-08-14 00:34:48,570 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:34:50,053 - __main__ - INFO - FST: 22.048208236694336, Range: 19.65625-22.5625
+2025-08-14 00:34:50,055 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:34:51,538 - __main__ - INFO - FST: 22.0208797454834, Range: 19.59375-22.5625
+2025-08-14 00:34:51,540 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:34:53,025 - __main__ - INFO - FST: 21.991661071777344, Range: 19.59375-22.53125
+2025-08-14 00:34:53,026 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:34:54,509 - __main__ - INFO - FST: 21.85797119140625, Range: 19.59375-22.09375
+2025-08-14 00:34:54,511 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:35:43,327 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:35:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:35:52,337 - __main__ - INFO - FST: 21.591840744018555, Range: 18.84375-22.09375
+2025-08-14 00:35:52,339 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:35:53,821 - __main__ - INFO - FST: 21.557222366333008, Range: 18.71875-22.09375
+2025-08-14 00:35:53,823 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:35:55,309 - __main__ - INFO - FST: 21.52623176574707, Range: 18.71875-22.09375
+2025-08-14 00:35:55,311 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:35:56,792 - __main__ - INFO - FST: 21.628572463989258, Range: 18.84375-22.21875
+2025-08-14 00:35:56,794 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:35:58,308 - __main__ - INFO - FST: 21.527488708496094, Range: 18.78125-22.09375
+2025-08-14 00:35:58,311 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:35:59,837 - __main__ - INFO - FST: 21.51344108581543, Range: 18.71875-22.09375
+2025-08-14 00:35:59,838 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:01,366 - __main__ - INFO - FST: 21.589757919311523, Range: 18.84375-22.21875
+2025-08-14 00:36:01,368 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:02,896 - __main__ - INFO - FST: 21.579036712646484, Range: 18.78125-22.15625
+2025-08-14 00:36:02,898 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:04,403 - __main__ - INFO - FST: 21.599088668823242, Range: 18.8125-22.15625
+2025-08-14 00:36:04,405 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:05,917 - __main__ - INFO - FST: 21.592029571533203, Range: 18.78125-22.21875
+2025-08-14 00:36:05,919 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:07,434 - __main__ - INFO - FST: 21.58298683166504, Range: 18.71875-22.21875
+2025-08-14 00:36:07,437 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:08,957 - __main__ - INFO - FST: 21.43087387084961, Range: 18.59375-22.09375
+2025-08-14 00:36:08,959 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:10,493 - __main__ - INFO - FST: 21.51111602783203, Range: 18.65625-22.09375
+2025-08-14 00:36:10,495 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:12,009 - __main__ - INFO - FST: 21.608169555664062, Range: 18.84375-22.21875
+2025-08-14 00:36:12,011 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:13,496 - __main__ - INFO - FST: 21.600086212158203, Range: 18.78125-22.21875
+2025-08-14 00:36:13,497 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:14,978 - __main__ - INFO - FST: 21.606746673583984, Range: 18.71875-22.15625
+2025-08-14 00:36:14,980 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:16,475 - __main__ - INFO - FST: 21.572660446166992, Range: 18.65625-22.15625
+2025-08-14 00:36:16,477 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:17,966 - __main__ - INFO - FST: 21.57118034362793, Range: 18.71875-22.15625
+2025-08-14 00:36:17,968 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:19,447 - __main__ - INFO - FST: 21.541547775268555, Range: 18.65625-22.15625
+2025-08-14 00:36:19,449 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:22,425 - __main__ - INFO - FST: 21.48887825012207, Range: 18.59375-22.15625
+2025-08-14 00:36:22,426 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:23,909 - __main__ - INFO - FST: 21.475374221801758, Range: 18.59375-22.09375
+2025-08-14 00:36:23,911 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:25,392 - __main__ - INFO - FST: 21.479736328125, Range: 18.59375-22.03125
+2025-08-14 00:36:25,394 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:26,879 - __main__ - INFO - FST: 21.465730667114258, Range: 18.59375-22.03125
+2025-08-14 00:36:26,881 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:28,369 - __main__ - INFO - FST: 21.46466064453125, Range: 18.53125-22.0625
+2025-08-14 00:36:28,371 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:29,860 - __main__ - INFO - FST: 21.459821701049805, Range: 18.53125-22.03125
+2025-08-14 00:36:29,861 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:31,346 - __main__ - INFO - FST: 21.441287994384766, Range: 18.46875-22.03125
+2025-08-14 00:36:31,348 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:32,826 - __main__ - INFO - FST: 21.410268783569336, Range: 18.46875-22.03125
+2025-08-14 00:36:32,828 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:36:34,314 - __main__ - INFO - FST: 21.321544647216797, Range: 18.46875-21.59375
+2025-08-14 00:36:34,316 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.01%, Green: 0.00%
+2025-08-14 00:36:43,397 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:36:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:37:20,254 - __main__ - INFO - FST: 21.46637725830078, Range: 18.84375-22.03125
+2025-08-14 00:37:20,257 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:37:21,786 - __main__ - INFO - FST: 21.462472915649414, Range: 18.84375-22.03125
+2025-08-14 00:37:21,788 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:37:23,300 - __main__ - INFO - FST: 21.321741104125977, Range: 18.90625-21.65625
+2025-08-14 00:37:23,302 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:37:24,784 - __main__ - INFO - FST: 21.133533477783203, Range: 18.84375-21.46875
+2025-08-14 00:37:24,786 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:37:43,560 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:37:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:37:51,581 - __main__ - WARNING - ⚠ System overloaded! CPU:5.0% Mem:31.8% Temp:70.5°C
+2025-08-14 00:37:56,448 - __main__ - INFO - FST: 21.7963809967041, Range: 19.34375-22.40625
+2025-08-14 00:37:56,449 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:37:57,932 - __main__ - INFO - FST: 21.786922454833984, Range: 19.34375-22.40625
+2025-08-14 00:37:57,934 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:37:59,416 - __main__ - INFO - FST: 21.588726043701172, Range: 19.34375-21.96875
+2025-08-14 00:37:59,418 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:38:43,316 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:38:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:39:10,442 - __main__ - INFO - FST: 21.845827102661133, Range: 19.71875-22.34375
+2025-08-14 00:39:10,443 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:39:11,934 - __main__ - INFO - FST: 21.89959716796875, Range: 19.78125-22.40625
+2025-08-14 00:39:11,936 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:39:13,422 - __main__ - INFO - FST: 22.017440795898438, Range: 19.90625-22.53125
+2025-08-14 00:39:13,424 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:39:14,908 - __main__ - INFO - FST: 22.007936477661133, Range: 19.90625-22.53125
+2025-08-14 00:39:14,910 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:39:16,392 - __main__ - INFO - FST: 21.984079360961914, Range: 19.84375-22.53125
+2025-08-14 00:39:16,394 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:39:17,889 - __main__ - INFO - FST: 21.90083885192871, Range: 19.84375-22.21875
+2025-08-14 00:39:17,890 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:39:19,380 - __main__ - INFO - FST: 21.775049209594727, Range: 19.84375-22.03125
+2025-08-14 00:39:19,381 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:39:43,388 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:39:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:39:49,308 - __main__ - WARNING - ⚠ System overloaded! CPU:2.5% Mem:31.9% Temp:70.5°C
+2025-08-14 00:40:07,484 - __main__ - INFO - FST: 21.88650894165039, Range: 19.96875-22.40625
+2025-08-14 00:40:07,486 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:40:08,988 - __main__ - INFO - FST: 21.872180938720703, Range: 19.96875-22.40625
+2025-08-14 00:40:08,990 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:40:10,478 - __main__ - INFO - FST: 21.86446762084961, Range: 19.96875-22.375
+2025-08-14 00:40:10,480 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:40:11,982 - __main__ - INFO - FST: 21.834884643554688, Range: 19.96875-22.34375
+2025-08-14 00:40:11,985 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:40:43,331 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:40:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:40:59,306 - __main__ - INFO - FST: 22.00087547302246, Range: 20.28125-22.53125
+2025-08-14 00:40:59,308 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:41:00,788 - __main__ - INFO - FST: 22.012577056884766, Range: 20.28125-22.53125
+2025-08-14 00:41:00,789 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:41:02,280 - __main__ - INFO - FST: 22.00818634033203, Range: 20.28125-22.53125
+2025-08-14 00:41:02,281 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:41:03,785 - __main__ - INFO - FST: 21.990636825561523, Range: 20.21875-22.53125
+2025-08-14 00:41:03,787 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:41:05,271 - __main__ - INFO - FST: 21.924787521362305, Range: 20.21875-22.21875
+2025-08-14 00:41:05,273 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:41:06,754 - __main__ - INFO - FST: 21.786476135253906, Range: 20.09375-22.03125
+2025-08-14 00:41:06,755 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:41:43,429 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:41:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:41:55,439 - __main__ - INFO - FST: 21.87428092956543, Range: 19.65625-22.46875
+2025-08-14 00:41:55,441 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:41:56,922 - __main__ - INFO - FST: 21.880672454833984, Range: 19.65625-22.46875
+2025-08-14 00:41:56,924 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:41:58,412 - __main__ - INFO - FST: 21.881385803222656, Range: 19.65625-22.46875
+2025-08-14 00:41:58,414 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:41:59,898 - __main__ - INFO - FST: 21.861400604248047, Range: 19.59375-22.40625
+2025-08-14 00:41:59,900 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:42:00,101 - __main__ - WARNING - ⚠ System overloaded! CPU:0.0% Mem:31.9% Temp:70.5°C
+2025-08-14 00:42:03,490 - __main__ - INFO - FST: 21.84297752380371, Range: 19.59375-22.40625
+2025-08-14 00:42:03,492 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:42:04,986 - __main__ - INFO - FST: 21.752689361572266, Range: 19.59375-22.34375
+2025-08-14 00:42:04,988 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:42:06,468 - __main__ - INFO - FST: 21.59696388244629, Range: 19.53125-22.03125
+2025-08-14 00:42:06,470 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:42:14,201 - __main__ - WARNING - ⚠ System overloaded! CPU:7.3% Mem:31.9% Temp:70.5°C
+2025-08-14 00:42:41,524 - __main__ - WARNING - ⚠ System overloaded! CPU:2.6% Mem:31.8% Temp:70.5°C
+2025-08-14 00:42:43,364 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:42:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:42:44,910 - __main__ - INFO - FST: 21.620269775390625, Range: 19.435546875-22.15625
+2025-08-14 00:42:44,912 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:42:47,884 - __main__ - INFO - FST: 21.544679641723633, Range: 19.03125-22.15625
+2025-08-14 00:42:47,886 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:42:49,375 - __main__ - INFO - FST: 21.540626525878906, Range: 18.96875-22.15625
+2025-08-14 00:42:49,377 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:42:50,866 - __main__ - INFO - FST: 21.520753860473633, Range: 18.90625-22.15625
+2025-08-14 00:42:50,868 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:42:52,358 - __main__ - INFO - FST: 21.5054988861084, Range: 18.90625-22.15625
+2025-08-14 00:42:52,359 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:42:53,850 - __main__ - INFO - FST: 21.4116268157959, Range: 18.90625-21.65625
+2025-08-14 00:42:53,852 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:43:19,048 - __main__ - INFO - FST: 21.40433692932129, Range: 18.59375-22.03125
+2025-08-14 00:43:19,050 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:43:20,529 - __main__ - INFO - FST: 21.380319595336914, Range: 18.59375-22.03125
+2025-08-14 00:43:20,531 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:43:22,011 - __main__ - INFO - FST: 21.366487503051758, Range: 18.59375-22.03125
+2025-08-14 00:43:22,013 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:43:23,499 - __main__ - INFO - FST: 21.28554916381836, Range: 18.59375-21.625
+2025-08-14 00:43:23,500 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:43:43,513 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:43:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:44:13,818 - __main__ - INFO - FST: 21.3817138671875, Range: 18.40625-21.96875
+2025-08-14 00:44:13,820 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:44:15,306 - __main__ - INFO - FST: 21.347755432128906, Range: 18.40625-22.03125
+2025-08-14 00:44:15,307 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:44:16,830 - __main__ - INFO - FST: 21.318273544311523, Range: 18.375-21.96875
+2025-08-14 00:44:16,832 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:44:18,349 - __main__ - INFO - FST: 21.234127044677734, Range: 18.375-21.90625
+2025-08-14 00:44:18,351 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:44:21,576 - __main__ - WARNING - ⚠ System overloaded! CPU:2.5% Mem:31.8% Temp:70.5°C
+2025-08-14 00:44:37,068 - __main__ - WARNING - ⚠ System overloaded! CPU:5.0% Mem:31.8% Temp:70.5°C
+2025-08-14 00:44:43,609 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:44:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:44:46,553 - __main__ - WARNING - ⚠ System overloaded! CPU:2.5% Mem:31.8% Temp:70.5°C
+2025-08-14 00:45:21,014 - __main__ - INFO - FST: 21.524160385131836, Range: 18.90625-22.15625
+2025-08-14 00:45:21,016 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:45:22,501 - __main__ - INFO - FST: 21.50971031188965, Range: 18.90625-22.15625
+2025-08-14 00:45:22,503 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:45:23,989 - __main__ - INFO - FST: 21.495521545410156, Range: 18.90625-22.09375
+2025-08-14 00:45:23,991 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:45:25,478 - __main__ - INFO - FST: 21.478801727294922, Range: 18.90625-22.15625
+2025-08-14 00:45:25,479 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:45:26,961 - __main__ - INFO - FST: 21.43062973022461, Range: 18.90625-21.78125
+2025-08-14 00:45:26,963 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:45:28,447 - __main__ - INFO - FST: 21.303150177001953, Range: 18.90625-21.65625
+2025-08-14 00:45:28,449 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:45:43,494 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:45:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:46:07,285 - __main__ - WARNING - ⚠ System overloaded! CPU:2.6% Mem:31.8% Temp:70.5°C
+2025-08-14 00:46:16,797 - __main__ - WARNING - ⚠ System overloaded! CPU:5.0% Mem:31.8% Temp:70.5°C
+2025-08-14 00:46:32,055 - __main__ - INFO - FST: 21.594947814941406, Range: 19.46875-22.15625
+2025-08-14 00:46:32,057 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:46:35,226 - __main__ - WARNING - ⚠ System overloaded! CPU:2.4% Mem:31.8% Temp:70.5°C
+2025-08-14 00:46:38,605 - __main__ - INFO - FST: 21.561803817749023, Range: 19.15625-22.15625
+2025-08-14 00:46:38,607 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:46:40,149 - __main__ - INFO - FST: 21.526607513427734, Range: 19.09375-22.09375
+2025-08-14 00:46:40,151 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:46:41,632 - __main__ - INFO - FST: 21.693065643310547, Range: 19.65625-21.96875
+2025-08-14 00:46:41,634 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:46:43,329 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:46:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:46:58,097 - __main__ - WARNING - ⚠ System overloaded! CPU:5.0% Mem:31.7% Temp:70.5°C
+2025-08-14 00:47:04,650 - __main__ - WARNING - ⚠ System overloaded! CPU:5.0% Mem:31.9% Temp:70.5°C
+2025-08-14 00:47:08,035 - __main__ - INFO - FST: 21.760026931762695, Range: 19.59375-22.34375
+2025-08-14 00:47:08,037 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:47:09,558 - __main__ - INFO - FST: 21.715435028076172, Range: 19.65625-22.28125
+2025-08-14 00:47:09,560 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:47:20,100 - __main__ - WARNING - ⚠ System overloaded! CPU:2.6% Mem:31.8% Temp:70.5°C
+2025-08-14 00:47:41,232 - __main__ - INFO - FST: 21.77212905883789, Range: 19.84375-22.34375
+2025-08-14 00:47:41,234 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:47:42,713 - __main__ - INFO - FST: 21.881301879882812, Range: 19.96875-22.40625
+2025-08-14 00:47:42,715 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:47:43,324 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:47:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:47:44,197 - __main__ - INFO - FST: 21.841083526611328, Range: 19.90625-22.40625
+2025-08-14 00:47:44,199 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:47:44,400 - __main__ - WARNING - ⚠ System overloaded! CPU:5.1% Mem:31.8% Temp:70.5°C
+2025-08-14 00:48:04,054 - __main__ - INFO - FST: 21.95925521850586, Range: 20.03125-22.53125
+2025-08-14 00:48:04,056 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:48:05,533 - __main__ - INFO - FST: 21.95283317565918, Range: 20.09375-22.53125
+2025-08-14 00:48:05,535 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:48:35,305 - __main__ - INFO - FST: 22.051830291748047, Range: 20.28125-22.5625
+2025-08-14 00:48:35,308 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:48:36,802 - __main__ - INFO - FST: 22.04975128173828, Range: 20.28125-22.59375
+2025-08-14 00:48:36,804 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:48:38,289 - __main__ - INFO - FST: 22.04421615600586, Range: 20.34375-22.65625
+2025-08-14 00:48:38,291 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:48:39,775 - __main__ - INFO - FST: 21.934669494628906, Range: 20.28125-22.15625
+2025-08-14 00:48:39,777 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:48:43,429 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:48:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:48:54,738 - __main__ - WARNING - ⚠ System overloaded! CPU:2.6% Mem:31.8% Temp:70.5°C
+2025-08-14 00:49:14,400 - __main__ - INFO - FST: 21.962739944458008, Range: 19.96875-22.53125
+2025-08-14 00:49:14,402 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:49:15,891 - __main__ - INFO - FST: 21.959972381591797, Range: 19.96875-22.53125
+2025-08-14 00:49:15,893 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:49:17,379 - __main__ - INFO - FST: 21.947574615478516, Range: 19.90625-22.53125
+2025-08-14 00:49:17,381 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:49:18,865 - __main__ - INFO - FST: 21.93956756591797, Range: 19.90625-22.53125
+2025-08-14 00:49:18,867 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:49:19,068 - __main__ - WARNING - ⚠ System overloaded! CPU:5.0% Mem:31.8% Temp:70.5°C
+2025-08-14 00:49:22,452 - __main__ - INFO - FST: 21.917972564697266, Range: 19.90625-22.53125
+2025-08-14 00:49:22,454 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:49:43,477 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:49:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:49:47,818 - __main__ - WARNING - ⚠ System overloaded! CPU:0.0% Mem:31.8% Temp:70.5°C
+2025-08-14 00:49:58,863 - __main__ - WARNING - ⚠ System overloaded! CPU:0.0% Mem:31.8% Temp:71.0°C
+2025-08-14 00:50:17,042 - __main__ - INFO - FST: 21.519372940063477, Range: 19.03125-22.15625
+2025-08-14 00:50:17,044 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:50:18,532 - __main__ - INFO - FST: 21.497636795043945, Range: 19.03125-22.15625
+2025-08-14 00:50:18,534 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:50:20,021 - __main__ - INFO - FST: 21.456981658935547, Range: 18.96875-22.09375
+2025-08-14 00:50:20,023 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:50:27,587 - __main__ - WARNING - ⚠ System overloaded! CPU:0.0% Mem:31.8% Temp:70.5°C
+2025-08-14 00:50:43,440 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:50:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:51:05,033 - __main__ - INFO - FST: 21.323694229125977, Range: 18.78125-21.84375
+2025-08-14 00:51:05,035 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:51:12,592 - __main__ - INFO - FST: 21.34123992919922, Range: 18.46875-22.03125
+2025-08-14 00:51:12,594 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:51:14,107 - __main__ - INFO - FST: 21.418176651000977, Range: 18.59375-22.03125
+2025-08-14 00:51:14,109 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:51:15,646 - __main__ - INFO - FST: 21.404531478881836, Range: 18.65625-22.03125
+2025-08-14 00:51:15,648 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:51:17,153 - __main__ - INFO - FST: 21.31593132019043, Range: 18.59375-22.03125
+2025-08-14 00:51:17,155 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:51:21,785 - __main__ - WARNING - ⚠ System overloaded! CPU:0.0% Mem:31.9% Temp:70.5°C
+2025-08-14 00:51:29,825 - __main__ - WARNING - ⚠ System overloaded! CPU:2.6% Mem:31.8% Temp:70.5°C
+2025-08-14 00:51:39,123 - __main__ - INFO - FST: 21.390575408935547, Range: 18.67578125-21.90625
+2025-08-14 00:51:39,125 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:51:43,449 - werkzeug - INFO - 10.169.222.39 - - [14/Aug/2025 00:51:43] "GET /api/status HTTP/1.1" 200 -
+2025-08-14 00:51:43,599 - __main__ - INFO - FST: 21.31687355041504, Range: 18.3125-21.84375
+2025-08-14 00:51:43,601 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:51:45,135 - __main__ - INFO - FST: 21.296993255615234, Range: 18.21875-21.90625
+2025-08-14 00:51:45,137 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:51:46,639 - __main__ - INFO - FST: 21.284269332885742, Range: 18.3125-21.84375
+2025-08-14 00:51:46,641 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:51:48,124 - __main__ - INFO - FST: 21.243783950805664, Range: 18.25-21.90625
+2025-08-14 00:51:48,126 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:51:48,327 - __main__ - WARNING - ⚠ System overloaded! CPU:0.0% Mem:31.8% Temp:70.5°C
+2025-08-14 00:51:51,724 - __main__ - INFO - FST: 21.130069732666016, Range: 18.28125-21.40625
+2025-08-14 00:51:51,726 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:52:05,256 - __main__ - WARNING - ⚠ System overloaded! CPU:7.3% Mem:31.9% Temp:70.5°C
+2025-08-14 00:52:14,815 - __main__ - WARNING - ⚠ System overloaded! CPU:0.0% Mem:31.8% Temp:70.5°C
+2025-08-14 00:52:19,673 - __main__ - INFO - FST: 21.2207088470459, Range: 18.28125-21.78125
+2025-08-14 00:52:19,674 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 0.00%
+2025-08-14 00:52:23,782 - __main__ - INFO - Received interrupt signal
+2025-08-14 00:52:24,217 - __main__ - INFO - ✓ Inference worker thread stopped

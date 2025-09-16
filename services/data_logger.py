@@ -217,21 +217,35 @@ class EnhancedDataLogger:
             rgb_filename = f"{image_id}_rgb_original.jpg"
             rgb_path = os.path.join(self.rgb_dir, rgb_filename)
             
+            # Make a clean copy to avoid any reference issues
+            rgb_clean = rgb_frame.copy()
+            
             # Ensure RGB is in correct format for OpenCV
-            if len(rgb_frame.shape) == 3:
-                if rgb_frame.shape[2] == 3:
-                    # Convert RGB to BGR for OpenCV saving
-                    rgb_bgr = cv2.cvtColor(rgb_frame, cv2.COLOR_RGB2BGR)
+            if len(rgb_clean.shape) == 3:
+                height, width, channels = rgb_clean.shape
+                self.logger.debug(f"RGB frame shape: {height}x{width}x{channels}")
+                
+                if channels == 3:
+                    # Check if it's RGB or BGR based on the camera service
+                    # DepthAI usually outputs RGB, but OpenCV expects BGR for saving
+                    # We need to convert RGB to BGR for proper color saving
+                    rgb_bgr = cv2.cvtColor(rgb_clean, cv2.COLOR_RGB2BGR)
+                    self.logger.debug("Converted RGB to BGR for saving")
+                elif channels == 4:
+                    # RGBA to BGR
+                    rgb_bgr = cv2.cvtColor(rgb_clean, cv2.COLOR_RGBA2BGR)
+                    self.logger.debug("Converted RGBA to BGR for saving")
                 else:
-                    rgb_bgr = rgb_frame
+                    rgb_bgr = rgb_clean
             else:
-                self.logger.error("Invalid RGB frame format")
+                self.logger.error(f"Invalid RGB frame format: {rgb_clean.shape}")
                 return {}
                 
+            # Save with high quality
             success = cv2.imwrite(rgb_path, rgb_bgr, [cv2.IMWRITE_JPEG_QUALITY, 95])
             if success:
                 image_paths['rgb_original'] = rgb_path
-                self.logger.debug(f"✓ Saved RGB: {rgb_path}")
+                self.logger.debug(f"✓ Saved RGB: {rgb_path} (shape: {rgb_bgr.shape})")
             else:
                 self.logger.error(f"Failed to save RGB image: {rgb_path}")
                 return {}
@@ -296,23 +310,93 @@ class EnhancedDataLogger:
         """Create thermal visualization from full thermal frame"""
         try:
             # Handle NaN values
-            thermal_clean = thermal_frame.copy()
+            thermal_clean = thermal_frame.copy().astype(np.float32)
+            
+            # Replace NaN with interpolated values
             mask = np.isnan(thermal_clean)
             if np.any(mask):
-                thermal_clean[mask] = np.nanmean(thermal_clean)
+                valid_mean = np.nanmean(thermal_clean)
+                if np.isnan(valid_mean):
+                    # If all values are NaN, use a default temperature
+                    thermal_clean.fill(20.0)  # 20°C default
+                    self.logger.warning("All thermal values were NaN, using 20°C default")
+                else:
+                    thermal_clean[mask] = valid_mean
+                    self.logger.info(f"Replaced {np.sum(mask)} NaN values with mean: {valid_mean:.2f}°C")
             
-            # Normalize for visualization (full frame)
-            thermal_norm = cv2.normalize(thermal_clean, None, 0, 255, cv2.NORM_MINMAX, cv2.CV_8U)
+            # Log thermal data range for debugging
+            min_temp = np.min(thermal_clean)
+            max_temp = np.max(thermal_clean)
+            mean_temp = np.mean(thermal_clean)
+            temp_range = max_temp - min_temp
             
-            # Apply colormap for better visualization
-            thermal_colored = cv2.applyColorMap(thermal_norm, cv2.COLORMAP_MAGMA)
+            self.logger.info(f"Thermal data: {min_temp:.2f} to {max_temp:.2f}°C (range: {temp_range:.2f}°C, mean: {mean_temp:.2f}°C)")
+            
+            # Ensure we have a reasonable temperature range for visualization
+            if temp_range < 0.1:  # Very small temperature range
+                self.logger.warning(f"Very small thermal range: {temp_range:.3f}°C - enhancing contrast")
+                # Create artificial contrast for better visualization
+                center_temp = mean_temp
+                thermal_enhanced = thermal_clean.copy()
+                
+                # Add some artificial variation based on spatial gradients
+                if thermal_enhanced.shape[0] > 1 and thermal_enhanced.shape[1] > 1:
+                    # Create small variations for better visualization
+                    y_gradient = np.linspace(-1, 1, thermal_enhanced.shape[0])[:, np.newaxis]
+                    x_gradient = np.linspace(-1, 1, thermal_enhanced.shape[1])[np.newaxis, :]
+                    variation = (y_gradient + x_gradient) * 0.5  # Small temperature variation
+                    thermal_enhanced = thermal_enhanced + variation
+                    
+                min_temp = np.min(thermal_enhanced)
+                max_temp = np.max(thermal_enhanced)
+                temp_range = max_temp - min_temp
+                thermal_clean = thermal_enhanced
+                self.logger.info(f"Enhanced thermal range: {min_temp:.2f} to {max_temp:.2f}°C")
+            
+            # Normalize to 0-255 range with proper scaling
+            if temp_range > 0:
+                thermal_norm = ((thermal_clean - min_temp) / temp_range * 255.0).astype(np.uint8)
+            else:
+                # Fallback for completely uniform temperatures
+                thermal_norm = np.full_like(thermal_clean, 128, dtype=np.uint8)  # Mid-gray
+            
+            # Apply colormap - try different colormaps based on temperature range
+            if temp_range > 5.0:  # Good range, use INFERNO for better contrast
+                thermal_colored = cv2.applyColorMap(thermal_norm, cv2.COLORMAP_INFERNO)
+            elif temp_range > 1.0:  # Medium range, use JET
+                thermal_colored = cv2.applyColorMap(thermal_norm, cv2.COLORMAP_JET)
+            else:  # Small range, use VIRIDIS for subtle gradients
+                thermal_colored = cv2.applyColorMap(thermal_norm, cv2.COLORMAP_VIRIDIS)
+            
+            # Add temperature scale info as text overlay
+            height, width = thermal_colored.shape[:2]
+            font_scale = max(0.4, min(0.8, width / 400.0))  # Scale font with image size
+            thickness = max(1, int(font_scale * 2))
+            
+            # Add background rectangles for text readability
+            overlay = thermal_colored.copy()
+            cv2.rectangle(overlay, (5, height-75), (width//2, height-5), (0, 0, 0), -1)
+            thermal_colored = cv2.addWeighted(thermal_colored, 0.7, overlay, 0.3, 0)
+            
+            # Add temperature info
+            cv2.putText(thermal_colored, f"Min: {min_temp:.1f}C", (10, height-55), 
+                       cv2.FONT_HERSHEY_SIMPLEX, font_scale, (255, 255, 255), thickness)
+            cv2.putText(thermal_colored, f"Max: {max_temp:.1f}C", (10, height-35), 
+                       cv2.FONT_HERSHEY_SIMPLEX, font_scale, (255, 255, 255), thickness)
+            cv2.putText(thermal_colored, f"Range: {temp_range:.1f}C", (10, height-15), 
+                       cv2.FONT_HERSHEY_SIMPLEX, font_scale, (255, 255, 255), thickness)
             
             return thermal_colored
             
         except Exception as e:
             self.logger.error(f"Failed to create thermal visualization: {e}")
-            # Return a black image as fallback
-            return np.zeros((thermal_frame.shape[0], thermal_frame.shape[1], 3), dtype=np.uint8)
+            import traceback
+            self.logger.error(traceback.format_exc())
+            # Return a colorful fallback image instead of black
+            fallback = np.zeros((thermal_frame.shape[0], thermal_frame.shape[1], 3), dtype=np.uint8)
+            fallback[:, :, 1] = 128  # Green channel for visibility
+            cv2.putText(fallback, "Thermal Error", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
+            return fallback
     
     def _create_detection_visualization(self, rgb_frame: np.ndarray, detections: List[FruitDetection], 
                                       frame_width: int, frame_height: int) -> np.ndarray:

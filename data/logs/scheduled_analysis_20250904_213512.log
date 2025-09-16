@@ -1,0 +1,41 @@
+2025-09-04 21:35:12,888 - __main__ - INFO - ✓ Loaded configuration from config/scheduled_analysis.json
+2025-09-04 21:35:12,888 - __main__ - INFO - ============================================================
+2025-09-04 21:35:12,888 - __main__ - INFO - 🍎 SCHEDULED FRUIT ANALYSIS WITH WEB CONTROL
+2025-09-04 21:35:12,888 - __main__ - INFO - ============================================================
+2025-09-04 21:35:12,888 - __main__ - INFO - Session ID: 20250904_213512
+2025-09-04 21:35:12,890 - __main__ - INFO - ✓ Using YOLO model: ML_models/best.pt
+2025-09-04 21:35:25,050 - __main__ - INFO - ✓ Connected to Oak Thermal device at 169.254.1.222
+2025-09-04 21:35:25,050 - __main__ - INFO - Detecting cameras...
+2025-09-04 21:35:25,055 - __main__ - INFO -   - IMX462 on socket CAM_A
+2025-09-04 21:35:25,055 - __main__ - INFO -   - TINY1C on socket CAM_E
+2025-09-04 21:35:25,055 - __main__ - INFO -     ✓ Thermal camera found: 256x192
+2025-09-04 21:35:25,079 - __main__ - INFO - ✓ Camera calibration loaded
+2025-09-04 21:35:25,088 - __main__ - INFO - ✓ Pipeline created
+2025-09-04 21:35:25,513 - __main__ - INFO - ✓ Pipeline started
+2025-09-04 21:35:30,128 - __main__ - INFO - ✓ YOLO model loaded: ML_models/best.pt
+2025-09-04 21:35:30,129 - __main__ - INFO - Model classes: {0: 'apple', 1: 'grape'}
+2025-09-04 21:35:30,129 - __main__ - INFO - ✓ Starting inference worker thread
+2025-09-04 21:35:30,129 - __main__ - INFO - ✓ Inference service started
+2025-09-04 21:35:30,130 - __main__ - INFO - ✓ All data directories created
+2025-09-04 21:35:30,130 - __main__ - INFO - ✓ CSV file initialized: data/exports/session_20250904_213512/fruit_analysis_log.csv
+2025-09-04 21:35:30,130 - __main__ - INFO - ✓ Enhanced DataLogger initialized - saving to: data/exports/session_20250904_213512
+2025-09-04 21:35:30,134 - __main__ - INFO - ✓ Enhanced web control panel initialized
+2025-09-04 21:35:30,135 - __main__ - INFO - ✓ Enhanced web control panel started at http://localhost:5000
+2025-09-04 21:35:30,135 - __main__ - INFO - ✓ All components initialized successfully
+2025-09-04 21:35:30,135 - __main__ - INFO - Starting enhanced web server...
+2025-09-04 21:35:30,135 - __main__ - INFO - ✓ Web Control Panel: http://localhost:5000
+2025-09-04 21:35:30,135 - __main__ - INFO - Local access: http://localhost:5000
+2025-09-04 21:35:30,135 - __main__ - INFO - Remote access: http://127.0.1.1:5000
+2025-09-04 21:35:30,135 - __main__ - INFO - ✓ Live monitoring thread started
+2025-09-04 21:35:30,135 - __main__ - INFO - 🌐 System ready - use web control panel to start analysis
+2025-09-04 21:35:30,136 - __main__ - INFO -    Web Panel: http://localhost:5000
+2025-09-04 21:35:30,137 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.27.119.127:5000
+2025-09-04 21:35:30,137 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-04 21:35:46,165 - __main__ - INFO - Received interrupt signal
+2025-09-04 21:35:46,935 - __main__ - INFO - ✓ Inference worker thread stopped
+2025-09-04 21:35:46,935 - __main__ - INFO - ✓ Inference service stopped
+2025-09-04 21:35:49,041 - __main__ - INFO - ✓ Camera service closed
+2025-09-04 21:35:49,041 - __main__ - INFO - ✓ Cleanup completed

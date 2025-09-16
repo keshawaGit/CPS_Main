@@ -1,0 +1,109 @@
+2025-09-05 03:05:46,948 - __main__ - INFO - === Starting Scheduled Analysis Session: session_20250905_030546 ===
+2025-09-05 03:05:46,948 - __main__ - INFO - ✓ Configuration loaded from config/scheduled_analysis.json
+2025-09-05 03:05:46,948 - __main__ - INFO - Configuration validated - will capture 3 images
+2025-09-05 03:05:46,948 - __main__ - INFO - 🔧 Initializing services...
+2025-09-05 03:05:46,949 - __main__ - INFO - Initializing camera service...
+2025-09-05 03:06:00,346 - __main__ - INFO - ✓ Connected to Oak Thermal device at 169.254.1.222
+2025-09-05 03:06:00,346 - __main__ - INFO - Detecting cameras...
+2025-09-05 03:06:00,351 - __main__ - INFO -   - IMX462 on socket CAM_A
+2025-09-05 03:06:00,351 - __main__ - INFO -   - TINY1C on socket CAM_E
+2025-09-05 03:06:00,351 - __main__ - INFO -     ✓ Thermal camera found: 256x192
+2025-09-05 03:06:00,374 - __main__ - INFO - ✓ Camera calibration loaded
+2025-09-05 03:06:00,374 - __main__ - INFO - ✓ Pipeline created
+2025-09-05 03:06:00,810 - __main__ - INFO - ✓ Pipeline started
+2025-09-05 03:06:00,810 - __main__ - INFO - Applying saved camera control settings...
+2025-09-05 03:06:00,811 - __main__ - INFO - Auto exposure enabled
+2025-09-05 03:06:00,811 - __main__ - INFO - ✅ Camera control sent: auto_exposure = True
+2025-09-05 03:06:00,811 - __main__ - INFO -   auto_exposure: True
+2025-09-05 03:06:00,811 - __main__ - INFO - Manual exposure: 8000µs, ISO 400
+2025-09-05 03:06:00,811 - __main__ - INFO - ✅ Camera control sent: exposure_time = 8000
+2025-09-05 03:06:00,811 - __main__ - INFO -   exposure_time: 8000
+2025-09-05 03:06:00,811 - __main__ - INFO - Manual exposure: 8000µs, ISO 400
+2025-09-05 03:06:00,811 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 400
+2025-09-05 03:06:00,811 - __main__ - INFO -   iso_sensitivity: 400
+2025-09-05 03:06:00,812 - __main__ - INFO - Auto focus enabled
+2025-09-05 03:06:00,812 - __main__ - INFO - ✅ Camera control sent: auto_focus = True
+2025-09-05 03:06:00,812 - __main__ - INFO -   auto_focus: True
+2025-09-05 03:06:00,812 - __main__ - INFO - Manual focus: position 130
+2025-09-05 03:06:00,812 - __main__ - INFO - ✅ Camera control sent: focus_position = 130
+2025-09-05 03:06:00,812 - __main__ - INFO -   focus_position: 130
+2025-09-05 03:06:00,812 - __main__ - INFO - Auto white balance enabled
+2025-09-05 03:06:00,813 - __main__ - INFO - ✅ Camera control sent: auto_white_balance = True
+2025-09-05 03:06:00,813 - __main__ - INFO -   auto_white_balance: True
+2025-09-05 03:06:00,813 - __main__ - INFO - Manual white balance: 4000K
+2025-09-05 03:06:00,813 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 4000
+2025-09-05 03:06:00,813 - __main__ - INFO -   white_balance_temperature: 4000
+2025-09-05 03:06:00,813 - __main__ - INFO - Brightness: 0
+2025-09-05 03:06:00,813 - __main__ - INFO - ✅ Camera control sent: brightness = 0
+2025-09-05 03:06:00,814 - __main__ - INFO -   brightness: 0
+2025-09-05 03:06:00,814 - __main__ - INFO - Contrast: 0
+2025-09-05 03:06:00,814 - __main__ - INFO - ✅ Camera control sent: contrast = 0
+2025-09-05 03:06:00,814 - __main__ - INFO -   contrast: 0
+2025-09-05 03:06:00,814 - __main__ - INFO - Saturation: 0
+2025-09-05 03:06:00,814 - __main__ - INFO - ✅ Camera control sent: saturation = 0
+2025-09-05 03:06:00,814 - __main__ - INFO -   saturation: 0
+2025-09-05 03:06:00,815 - __main__ - INFO - Sharpness: 0
+2025-09-05 03:06:00,815 - __main__ - INFO - ✅ Camera control sent: sharpness = 0
+2025-09-05 03:06:00,815 - __main__ - INFO -   sharpness: 0
+2025-09-05 03:06:00,815 - __main__ - INFO - Anti-banding: 60Hz
+2025-09-05 03:06:00,815 - __main__ - INFO - ✅ Camera control sent: anti_banding_mode = 60Hz
+2025-09-05 03:06:00,815 - __main__ - INFO -   anti_banding_mode: 60Hz
+2025-09-05 03:06:00,815 - __main__ - INFO - Depth plane set to: 823
+2025-09-05 03:06:00,816 - __main__ - INFO - Initializing inference service...
+2025-09-05 03:06:00,816 - __main__ - INFO - ✓ Found model: /home/thermalcam/CPS_Main2/ML_models/best.pt
+2025-09-05 03:06:02,670 - __main__ - INFO - ✓ YOLO model loaded: /home/thermalcam/CPS_Main2/ML_models/best.pt
+2025-09-05 03:06:02,670 - __main__ - INFO - Model classes: {0: 'apple', 1: 'grape'}
+2025-09-05 03:06:02,671 - __main__ - INFO - ✓ Starting inference worker thread
+2025-09-05 03:06:02,671 - __main__ - INFO - ✓ Inference service started
+2025-09-05 03:06:02,671 - __main__ - INFO - Confidence threshold set to: 0.7
+2025-09-05 03:06:02,671 - __main__ - INFO - Initializing data logger...
+2025-09-05 03:06:02,671 - __main__ - INFO - ✓ All data directories created
+2025-09-05 03:06:02,671 - __main__ - INFO - ✓ CSV file initialized: data/exports/session_20250905_030546/fruit_analysis_log.csv
+2025-09-05 03:06:02,672 - __main__ - INFO - ✓ Enhanced DataLogger initialized - saving to: data/exports/session_20250905_030546
+2025-09-05 03:06:02,672 - __main__ - INFO - ✓ All services initialized successfully
+2025-09-05 03:06:02,672 - __main__ - INFO - 📸 Running capture session...
+2025-09-05 03:06:02,672 - __main__ - INFO - 🚀 Starting capture session: 3 captures, 5s intervals
+2025-09-05 03:06:02,672 - __main__ - INFO - ⏱️  Warmup period: 2 seconds...
+2025-09-05 03:06:04,672 - __main__ - INFO - 
+--- Capture 1/3 ---
+2025-09-05 03:06:04,773 - __main__ - INFO - 📸 Capturing frame 1...
+2025-09-05 03:06:04,786 - __main__ - INFO - 🔍 Running inference...
+2025-09-05 03:06:04,872 - __main__ - INFO - Processing frame 1 for fruit detection...
+2025-09-05 03:06:08,071 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-09-05 03:06:08,092 - __main__ - INFO - ✓ Inference completed - found 0 detections
+2025-09-05 03:06:08,092 - __main__ - WARNING - No detections provided - nothing to log
+2025-09-05 03:06:08,092 - __main__ - INFO - No detections found - skipping LoRa transmission
+2025-09-05 03:06:08,092 - __main__ - INFO - ✓ Capture 1 completed successfully
+2025-09-05 03:06:08,092 - __main__ - INFO - ⏱️  Waiting 5 seconds until next capture...
+2025-09-05 03:06:13,093 - __main__ - INFO - 
+--- Capture 2/3 ---
+2025-09-05 03:06:13,193 - __main__ - INFO - 📸 Capturing frame 2...
+2025-09-05 03:06:13,214 - __main__ - INFO - 🔍 Running inference...
+2025-09-05 03:06:13,214 - __main__ - INFO - Processing frame 2 for fruit detection...
+2025-09-05 03:06:14,508 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-09-05 03:06:14,520 - __main__ - INFO - ✓ Inference completed - found 0 detections
+2025-09-05 03:06:14,521 - __main__ - WARNING - No detections provided - nothing to log
+2025-09-05 03:06:14,521 - __main__ - INFO - No detections found - skipping LoRa transmission
+2025-09-05 03:06:14,521 - __main__ - INFO - ✓ Capture 2 completed successfully
+2025-09-05 03:06:14,521 - __main__ - INFO - ⏱️  Waiting 5 seconds until next capture...
+2025-09-05 03:06:19,521 - __main__ - INFO - 
+--- Capture 3/3 ---
+2025-09-05 03:06:19,622 - __main__ - INFO - 📸 Capturing frame 3...
+2025-09-05 03:06:19,642 - __main__ - INFO - 🔍 Running inference...
+2025-09-05 03:06:19,642 - __main__ - INFO - Processing frame 3 for fruit detection...
+2025-09-05 03:06:20,912 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-09-05 03:06:20,944 - __main__ - INFO - ✓ Inference completed - found 0 detections
+2025-09-05 03:06:20,944 - __main__ - WARNING - No detections provided - nothing to log
+2025-09-05 03:06:20,944 - __main__ - INFO - No detections found - skipping LoRa transmission
+2025-09-05 03:06:20,944 - __main__ - INFO - ✓ Capture 3 completed successfully
+2025-09-05 03:06:20,944 - __main__ - INFO - 🧹 Cleaning up services...
+2025-09-05 03:06:21,012 - __main__ - INFO - ✓ Inference worker thread stopped
+2025-09-05 03:06:21,013 - __main__ - INFO - ✓ Inference service stopped
+2025-09-05 03:06:24,334 - __main__ - INFO - ✓ Camera service closed
+2025-09-05 03:06:24,335 - __main__ - INFO - 📊 Session Summary:
+2025-09-05 03:06:24,335 - __main__ - INFO -    Duration: 37.4s
+2025-09-05 03:06:24,335 - __main__ - INFO -    Captures: 3
+2025-09-05 03:06:24,335 - __main__ - INFO -    LoRa Success: 0
+2025-09-05 03:06:24,335 - __main__ - INFO -    LoRa Failed: 0
+2025-09-05 03:06:24,335 - __main__ - INFO -    Summary saved: data/exports/session_20250905_030546/session_summary_session_20250905_030546.json
+2025-09-05 03:06:24,335 - __main__ - INFO - === Session Complete: session_20250905_030546 ===

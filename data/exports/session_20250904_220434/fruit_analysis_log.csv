@@ -1,0 +1,1 @@
+DateTime,ImageID,FruitType,Confidence,ThermalMin_C,ThermalAvg_C,ThermalMax_C,ThermalStd_C,FST_C,RedPercent,YellowPercent,GreenPercent,DominantColor,BoundingBox_X1,BoundingBox_Y1,BoundingBox_X2,BoundingBox_Y2,RGB_OriginalPath,Thermal_RawPath,Thermal_VizPath,Detection_AnnotatedPath,FrameSize_WxH,Notes

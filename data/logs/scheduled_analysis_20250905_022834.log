@@ -1,0 +1,1552 @@
+2025-09-05 02:28:34,124 - __main__ - INFO - ✓ Loaded configuration from config/scheduled_analysis.json
+2025-09-05 02:28:34,125 - __main__ - INFO - ============================================================
+2025-09-05 02:28:34,125 - __main__ - INFO - 🍎 SCHEDULED FRUIT ANALYSIS WITH WEB CONTROL
+2025-09-05 02:28:34,125 - __main__ - INFO - ============================================================
+2025-09-05 02:28:34,125 - __main__ - INFO - Session ID: 20250905_022834
+2025-09-05 02:28:34,125 - __main__ - INFO - ✓ Using YOLO model: ML_models/best.pt
+2025-09-05 02:28:46,930 - __main__ - INFO - ✓ Connected to Oak Thermal device at 169.254.1.222
+2025-09-05 02:28:46,931 - __main__ - INFO - Detecting cameras...
+2025-09-05 02:28:46,935 - __main__ - INFO -   - IMX462 on socket CAM_A
+2025-09-05 02:28:46,936 - __main__ - INFO -   - TINY1C on socket CAM_E
+2025-09-05 02:28:46,936 - __main__ - INFO -     ✓ Thermal camera found: 256x192
+2025-09-05 02:28:46,959 - __main__ - INFO - ✓ Camera calibration loaded
+2025-09-05 02:28:46,959 - __main__ - INFO - ✓ Pipeline created
+2025-09-05 02:28:47,395 - __main__ - INFO - ✓ Pipeline started
+2025-09-05 02:28:49,189 - __main__ - INFO - ✓ YOLO model loaded: ML_models/best.pt
+2025-09-05 02:28:49,189 - __main__ - INFO - Model classes: {0: 'apple', 1: 'grape'}
+2025-09-05 02:28:49,189 - __main__ - INFO - ✓ Starting inference worker thread
+2025-09-05 02:28:49,189 - __main__ - INFO - ✓ Inference service started
+2025-09-05 02:28:49,190 - __main__ - INFO - ✓ All data directories created
+2025-09-05 02:28:49,190 - __main__ - INFO - ✓ CSV file initialized: data/exports/session_20250905_022834/fruit_analysis_log.csv
+2025-09-05 02:28:49,190 - __main__ - INFO - ✓ Enhanced DataLogger initialized - saving to: data/exports/session_20250905_022834
+2025-09-05 02:28:49,195 - __main__ - INFO - ✓ Enhanced web control panel initialized
+2025-09-05 02:28:49,195 - __main__ - INFO - ✓ Inference service connected to web panel: True
+2025-09-05 02:28:49,195 - __main__ - INFO - ✓ Auto LoRa initial status: False
+2025-09-05 02:28:49,196 - __main__ - INFO - ✓ Enhanced web control panel started at http://localhost:5000
+2025-09-05 02:28:49,196 - __main__ - INFO - ✓ All components initialized successfully
+2025-09-05 02:28:49,196 - __main__ - INFO - ✓ Web Control Panel: http://localhost:5000
+2025-09-05 02:28:49,196 - __main__ - INFO - Starting enhanced web server...
+2025-09-05 02:28:49,196 - __main__ - INFO - ✓ Live monitoring thread started
+2025-09-05 02:28:49,196 - __main__ - INFO - Local access: http://localhost:5000
+2025-09-05 02:28:49,196 - __main__ - INFO - 🌐 System ready - use web control panel to start analysis
+2025-09-05 02:28:49,196 - __main__ - INFO - Remote access: http://127.0.1.1:5000
+2025-09-05 02:28:49,196 - __main__ - INFO -    Web Panel: http://localhost:5000
+2025-09-05 02:28:49,198 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.27.119.126:5000
+2025-09-05 02:28:49,198 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-05 02:28:49,956 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:28:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:28:51,229 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:28:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:28:53,225 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:28:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:28:53,430 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:28:53] "GET / HTTP/1.1" 200 -
+2025-09-05 02:28:53,553 - __main__ - INFO - Control action received: auto_lora_status with params: {}
+2025-09-05 02:28:53,554 - __main__ - INFO - Auto LoRa status request: inference_service=True
+2025-09-05 02:28:53,554 - __main__ - INFO - LoRa action result: {'success': True, 'enabled': False, 'message': 'Auto LoRa is disabled'}
+2025-09-05 02:28:53,554 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:28:53] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-05 02:28:53,564 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:28:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:28:55,565 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:28:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:28:56,319 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:28:56] "POST /api/toggle_feed HTTP/1.1" 200 -
+2025-09-05 02:28:56,422 - __main__ - INFO - Processing frame 1 for fruit detection...
+2025-09-05 02:28:56,560 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:28:56] "GET /api/video_feed?t=1757064603384 HTTP/1.1" 200 -
+2025-09-05 02:28:57,634 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:28:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:28:58,926 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:28:58] "POST /api/update_view HTTP/1.1" 200 -
+2025-09-05 02:28:59,581 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:28:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:28:59,825 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-09-05 02:29:00,026 - __main__ - INFO - Processing frame 2 for fruit detection...
+2025-09-05 02:29:01,348 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-09-05 02:29:01,549 - __main__ - INFO - Processing frame 3 for fruit detection...
+2025-09-05 02:29:01,571 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:02,896 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-09-05 02:29:03,585 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:05,564 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:07,565 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:09,568 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:10,461 - __main__ - INFO - Manual exposure: 19412µs, ISO 400
+2025-09-05 02:29:10,461 - __main__ - INFO - ✅ Camera control sent: exposure_time = 19412
+2025-09-05 02:29:10,461 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 19412
+2025-09-05 02:29:10,461 - __main__ - INFO - Manual exposure: 19412µs, ISO 400
+2025-09-05 02:29:10,461 - __main__ - INFO - ✅ Camera control sent: exposure_time = 19412
+2025-09-05 02:29:10,461 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 19412
+2025-09-05 02:29:10,462 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:10] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:10,470 - __main__ - INFO - Manual exposure: 19263µs, ISO 400
+2025-09-05 02:29:10,470 - __main__ - INFO - ✅ Camera control sent: exposure_time = 19263
+2025-09-05 02:29:10,470 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 19263
+2025-09-05 02:29:10,470 - __main__ - INFO - Manual exposure: 19263µs, ISO 400
+2025-09-05 02:29:10,470 - __main__ - INFO - ✅ Camera control sent: exposure_time = 19263
+2025-09-05 02:29:10,470 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 19263
+2025-09-05 02:29:10,470 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:10] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:10,490 - __main__ - INFO - Manual exposure: 19114µs, ISO 400
+2025-09-05 02:29:10,490 - __main__ - INFO - ✅ Camera control sent: exposure_time = 19114
+2025-09-05 02:29:10,490 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 19114
+2025-09-05 02:29:10,490 - __main__ - INFO - Manual exposure: 19114µs, ISO 400
+2025-09-05 02:29:10,490 - __main__ - INFO - ✅ Camera control sent: exposure_time = 19114
+2025-09-05 02:29:10,490 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 19114
+2025-09-05 02:29:10,491 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:10] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:10,497 - __main__ - INFO - Manual exposure: 18964µs, ISO 400
+2025-09-05 02:29:10,497 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18964
+2025-09-05 02:29:10,497 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 18964
+2025-09-05 02:29:10,497 - __main__ - INFO - Manual exposure: 18964µs, ISO 400
+2025-09-05 02:29:10,497 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18964
+2025-09-05 02:29:10,497 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 18964
+2025-09-05 02:29:10,497 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:10] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:10,532 - __main__ - INFO - Manual exposure: 18815µs, ISO 400
+2025-09-05 02:29:10,532 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18815
+2025-09-05 02:29:10,532 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 18815
+2025-09-05 02:29:10,532 - __main__ - INFO - Manual exposure: 18815µs, ISO 400
+2025-09-05 02:29:10,532 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18815
+2025-09-05 02:29:10,532 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 18815
+2025-09-05 02:29:10,533 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:10] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:10,565 - __main__ - INFO - Manual exposure: 18666µs, ISO 400
+2025-09-05 02:29:10,565 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18666
+2025-09-05 02:29:10,565 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 18666
+2025-09-05 02:29:10,565 - __main__ - INFO - Manual exposure: 18666µs, ISO 400
+2025-09-05 02:29:10,565 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18666
+2025-09-05 02:29:10,565 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 18666
+2025-09-05 02:29:10,566 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:10] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:10,631 - __main__ - INFO - Manual exposure: 18516µs, ISO 400
+2025-09-05 02:29:10,631 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18516
+2025-09-05 02:29:10,631 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 18516
+2025-09-05 02:29:10,631 - __main__ - INFO - Manual exposure: 18516µs, ISO 400
+2025-09-05 02:29:10,632 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18516
+2025-09-05 02:29:10,632 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 18516
+2025-09-05 02:29:10,632 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:10] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:10,662 - __main__ - INFO - Manual exposure: 18367µs, ISO 400
+2025-09-05 02:29:10,662 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18367
+2025-09-05 02:29:10,662 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 18367
+2025-09-05 02:29:10,662 - __main__ - INFO - Manual exposure: 18367µs, ISO 400
+2025-09-05 02:29:10,662 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18367
+2025-09-05 02:29:10,662 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 18367
+2025-09-05 02:29:10,663 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:10] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:10,799 - __main__ - INFO - Manual exposure: 18218µs, ISO 400
+2025-09-05 02:29:10,799 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18218
+2025-09-05 02:29:10,799 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 18218
+2025-09-05 02:29:10,799 - __main__ - INFO - Manual exposure: 18218µs, ISO 400
+2025-09-05 02:29:10,799 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18218
+2025-09-05 02:29:10,799 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 18218
+2025-09-05 02:29:10,800 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:10] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:10,921 - __main__ - INFO - Manual exposure: 18068µs, ISO 400
+2025-09-05 02:29:10,921 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18068
+2025-09-05 02:29:10,921 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 18068
+2025-09-05 02:29:10,921 - __main__ - INFO - Manual exposure: 18068µs, ISO 400
+2025-09-05 02:29:10,921 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18068
+2025-09-05 02:29:10,921 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 18068
+2025-09-05 02:29:10,922 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:10] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:11,222 - __main__ - INFO - Manual exposure: 17919µs, ISO 400
+2025-09-05 02:29:11,223 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17919
+2025-09-05 02:29:11,223 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 17919
+2025-09-05 02:29:11,223 - __main__ - INFO - Manual exposure: 17919µs, ISO 400
+2025-09-05 02:29:11,223 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17919
+2025-09-05 02:29:11,224 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 17919
+2025-09-05 02:29:11,224 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:11] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:11,263 - __main__ - INFO - Manual exposure: 17770µs, ISO 400
+2025-09-05 02:29:11,263 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17770
+2025-09-05 02:29:11,264 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 17770
+2025-09-05 02:29:11,264 - __main__ - INFO - Manual exposure: 17770µs, ISO 400
+2025-09-05 02:29:11,264 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17770
+2025-09-05 02:29:11,264 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 17770
+2025-09-05 02:29:11,264 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:11] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:11,574 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:11,892 - __main__ - INFO - Manual exposure: 17620µs, ISO 400
+2025-09-05 02:29:11,893 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17620
+2025-09-05 02:29:11,893 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 17620
+2025-09-05 02:29:11,893 - __main__ - INFO - Manual exposure: 17620µs, ISO 400
+2025-09-05 02:29:11,893 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17620
+2025-09-05 02:29:11,893 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 17620
+2025-09-05 02:29:11,893 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:11] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:11,930 - __main__ - INFO - Manual exposure: 17471µs, ISO 400
+2025-09-05 02:29:11,931 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17471
+2025-09-05 02:29:11,931 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 17471
+2025-09-05 02:29:11,931 - __main__ - INFO - Manual exposure: 17471µs, ISO 400
+2025-09-05 02:29:11,931 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17471
+2025-09-05 02:29:11,931 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 17471
+2025-09-05 02:29:11,931 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:11] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:12,012 - __main__ - INFO - Manual exposure: 17322µs, ISO 400
+2025-09-05 02:29:12,013 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17322
+2025-09-05 02:29:12,013 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 17322
+2025-09-05 02:29:12,013 - __main__ - INFO - Manual exposure: 17322µs, ISO 400
+2025-09-05 02:29:12,013 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17322
+2025-09-05 02:29:12,013 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 17322
+2025-09-05 02:29:12,013 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:12] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:12,024 - __main__ - INFO - Manual exposure: 17023µs, ISO 400
+2025-09-05 02:29:12,024 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17023
+2025-09-05 02:29:12,025 - __main__ - INFO - Manual exposure: 17172µs, ISO 400
+2025-09-05 02:29:12,025 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 17023
+2025-09-05 02:29:12,025 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17172
+2025-09-05 02:29:12,025 - __main__ - INFO - Manual exposure: 17023µs, ISO 400
+2025-09-05 02:29:12,025 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 17172
+2025-09-05 02:29:12,025 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17023
+2025-09-05 02:29:12,025 - __main__ - INFO - Manual exposure: 17172µs, ISO 400
+2025-09-05 02:29:12,025 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 17023
+2025-09-05 02:29:12,025 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17172
+2025-09-05 02:29:12,026 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:12] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:12,026 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 17172
+2025-09-05 02:29:12,026 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:12] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:12,056 - __main__ - INFO - Manual exposure: 16874µs, ISO 400
+2025-09-05 02:29:12,056 - __main__ - INFO - ✅ Camera control sent: exposure_time = 16874
+2025-09-05 02:29:12,056 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 16874
+2025-09-05 02:29:12,056 - __main__ - INFO - Manual exposure: 16874µs, ISO 400
+2025-09-05 02:29:12,056 - __main__ - INFO - ✅ Camera control sent: exposure_time = 16874
+2025-09-05 02:29:12,056 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 16874
+2025-09-05 02:29:12,056 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:12] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:12,132 - __main__ - INFO - Manual exposure: 16724µs, ISO 400
+2025-09-05 02:29:12,132 - __main__ - INFO - ✅ Camera control sent: exposure_time = 16724
+2025-09-05 02:29:12,132 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 16724
+2025-09-05 02:29:12,132 - __main__ - INFO - Manual exposure: 16724µs, ISO 400
+2025-09-05 02:29:12,132 - __main__ - INFO - ✅ Camera control sent: exposure_time = 16724
+2025-09-05 02:29:12,132 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 16724
+2025-09-05 02:29:12,132 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:12] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:12,188 - __main__ - INFO - Manual exposure: 16575µs, ISO 400
+2025-09-05 02:29:12,189 - __main__ - INFO - ✅ Camera control sent: exposure_time = 16575
+2025-09-05 02:29:12,189 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 16575
+2025-09-05 02:29:12,189 - __main__ - INFO - Manual exposure: 16575µs, ISO 400
+2025-09-05 02:29:12,189 - __main__ - INFO - ✅ Camera control sent: exposure_time = 16575
+2025-09-05 02:29:12,189 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 16575
+2025-09-05 02:29:12,189 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:12] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:12,234 - __main__ - INFO - Manual exposure: 16426µs, ISO 400
+2025-09-05 02:29:12,234 - __main__ - INFO - ✅ Camera control sent: exposure_time = 16426
+2025-09-05 02:29:12,234 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 16426
+2025-09-05 02:29:12,235 - __main__ - INFO - Manual exposure: 16426µs, ISO 400
+2025-09-05 02:29:12,235 - __main__ - INFO - ✅ Camera control sent: exposure_time = 16426
+2025-09-05 02:29:12,235 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 16426
+2025-09-05 02:29:12,235 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:12] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:12,322 - __main__ - INFO - Manual exposure: 16277µs, ISO 400
+2025-09-05 02:29:12,322 - __main__ - INFO - ✅ Camera control sent: exposure_time = 16277
+2025-09-05 02:29:12,322 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 16277
+2025-09-05 02:29:12,322 - __main__ - INFO - Manual exposure: 16277µs, ISO 400
+2025-09-05 02:29:12,323 - __main__ - INFO - ✅ Camera control sent: exposure_time = 16277
+2025-09-05 02:29:12,323 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 16277
+2025-09-05 02:29:12,323 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:12] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:13,572 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:15,577 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:17,573 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:18,650 - __main__ - INFO - Manual exposure: 16874µs, ISO 400
+2025-09-05 02:29:18,651 - __main__ - INFO - ✅ Camera control sent: exposure_time = 16874
+2025-09-05 02:29:18,652 - __main__ - INFO - Manual exposure: 16724µs, ISO 400
+2025-09-05 02:29:18,652 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 16874
+2025-09-05 02:29:18,653 - __main__ - INFO - Manual exposure: 17322µs, ISO 400
+2025-09-05 02:29:18,653 - __main__ - INFO - ✅ Camera control sent: exposure_time = 16724
+2025-09-05 02:29:18,654 - __main__ - INFO - Manual exposure: 17172µs, ISO 400
+2025-09-05 02:29:18,654 - __main__ - INFO - Manual exposure: 16874µs, ISO 400
+2025-09-05 02:29:18,655 - __main__ - INFO - Manual exposure: 17023µs, ISO 400
+2025-09-05 02:29:18,655 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17322
+2025-09-05 02:29:18,655 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 16724
+2025-09-05 02:29:18,655 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17172
+2025-09-05 02:29:18,655 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17023
+2025-09-05 02:29:18,655 - __main__ - INFO - ✅ Camera control sent: exposure_time = 16874
+2025-09-05 02:29:18,656 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 17322
+2025-09-05 02:29:18,656 - __main__ - INFO - Manual exposure: 16724µs, ISO 400
+2025-09-05 02:29:18,656 - __main__ - INFO - ✅ Camera control sent: exposure_time = 16724
+2025-09-05 02:29:18,656 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 16874
+2025-09-05 02:29:18,656 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,656 - __main__ - INFO - Manual exposure: 17322µs, ISO 400
+2025-09-05 02:29:18,657 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 17172
+2025-09-05 02:29:18,657 - __main__ - INFO - Manual exposure: 17172µs, ISO 400
+2025-09-05 02:29:18,657 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 17023
+2025-09-05 02:29:18,657 - __main__ - INFO - Manual exposure: 17023µs, ISO 400
+2025-09-05 02:29:18,657 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17322
+2025-09-05 02:29:18,657 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 16724
+2025-09-05 02:29:18,658 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,658 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17023
+2025-09-05 02:29:18,658 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 17322
+2025-09-05 02:29:18,658 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17172
+2025-09-05 02:29:18,658 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 17172
+2025-09-05 02:29:18,658 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 17023
+2025-09-05 02:29:18,659 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,659 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,659 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,693 - __main__ - INFO - Manual exposure: 17471µs, ISO 400
+2025-09-05 02:29:18,693 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17471
+2025-09-05 02:29:18,693 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 17471
+2025-09-05 02:29:18,693 - __main__ - INFO - Manual exposure: 17471µs, ISO 400
+2025-09-05 02:29:18,693 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17471
+2025-09-05 02:29:18,693 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 17471
+2025-09-05 02:29:18,693 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,733 - __main__ - INFO - Manual exposure: 17620µs, ISO 400
+2025-09-05 02:29:18,733 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17620
+2025-09-05 02:29:18,733 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 17620
+2025-09-05 02:29:18,734 - __main__ - INFO - Manual exposure: 17620µs, ISO 400
+2025-09-05 02:29:18,734 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17620
+2025-09-05 02:29:18,734 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 17620
+2025-09-05 02:29:18,734 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,774 - __main__ - INFO - Manual exposure: 17770µs, ISO 400
+2025-09-05 02:29:18,774 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17770
+2025-09-05 02:29:18,774 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 17770
+2025-09-05 02:29:18,774 - __main__ - INFO - Manual exposure: 17770µs, ISO 400
+2025-09-05 02:29:18,774 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17770
+2025-09-05 02:29:18,774 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 17770
+2025-09-05 02:29:18,775 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,803 - __main__ - INFO - Manual exposure: 17919µs, ISO 400
+2025-09-05 02:29:18,803 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17919
+2025-09-05 02:29:18,804 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 17919
+2025-09-05 02:29:18,804 - __main__ - INFO - Manual exposure: 17919µs, ISO 400
+2025-09-05 02:29:18,804 - __main__ - INFO - ✅ Camera control sent: exposure_time = 17919
+2025-09-05 02:29:18,804 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 17919
+2025-09-05 02:29:18,804 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,823 - __main__ - INFO - Manual exposure: 18068µs, ISO 400
+2025-09-05 02:29:18,823 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18068
+2025-09-05 02:29:18,823 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 18068
+2025-09-05 02:29:18,823 - __main__ - INFO - Manual exposure: 18068µs, ISO 400
+2025-09-05 02:29:18,823 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18068
+2025-09-05 02:29:18,823 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 18068
+2025-09-05 02:29:18,823 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,906 - __main__ - INFO - Manual exposure: 18367µs, ISO 400
+2025-09-05 02:29:18,907 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18367
+2025-09-05 02:29:18,907 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 18367
+2025-09-05 02:29:18,907 - __main__ - INFO - Manual exposure: 18367µs, ISO 400
+2025-09-05 02:29:18,907 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18367
+2025-09-05 02:29:18,907 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 18367
+2025-09-05 02:29:18,908 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,908 - __main__ - INFO - Manual exposure: 18516µs, ISO 400
+2025-09-05 02:29:18,909 - __main__ - INFO - Manual exposure: 18218µs, ISO 400
+2025-09-05 02:29:18,909 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18516
+2025-09-05 02:29:18,909 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18218
+2025-09-05 02:29:18,909 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 18516
+2025-09-05 02:29:18,909 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 18218
+2025-09-05 02:29:18,909 - __main__ - INFO - Manual exposure: 18516µs, ISO 400
+2025-09-05 02:29:18,910 - __main__ - INFO - Manual exposure: 18218µs, ISO 400
+2025-09-05 02:29:18,910 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18516
+2025-09-05 02:29:18,910 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18218
+2025-09-05 02:29:18,910 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 18516
+2025-09-05 02:29:18,911 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 18218
+2025-09-05 02:29:18,912 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,912 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,916 - __main__ - INFO - Manual exposure: 18666µs, ISO 400
+2025-09-05 02:29:18,916 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18666
+2025-09-05 02:29:18,916 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 18666
+2025-09-05 02:29:18,916 - __main__ - INFO - Manual exposure: 18666µs, ISO 400
+2025-09-05 02:29:18,916 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18666
+2025-09-05 02:29:18,916 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 18666
+2025-09-05 02:29:18,917 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,944 - __main__ - INFO - Manual exposure: 18815µs, ISO 400
+2025-09-05 02:29:18,944 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18815
+2025-09-05 02:29:18,944 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 18815
+2025-09-05 02:29:18,945 - __main__ - INFO - Manual exposure: 18815µs, ISO 400
+2025-09-05 02:29:18,945 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18815
+2025-09-05 02:29:18,945 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 18815
+2025-09-05 02:29:18,945 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,959 - __main__ - INFO - Manual exposure: 18964µs, ISO 400
+2025-09-05 02:29:18,959 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18964
+2025-09-05 02:29:18,959 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 18964
+2025-09-05 02:29:18,959 - __main__ - INFO - Manual exposure: 18964µs, ISO 400
+2025-09-05 02:29:18,959 - __main__ - INFO - ✅ Camera control sent: exposure_time = 18964
+2025-09-05 02:29:18,959 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 18964
+2025-09-05 02:29:18,960 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,981 - __main__ - INFO - Manual exposure: 19114µs, ISO 400
+2025-09-05 02:29:18,981 - __main__ - INFO - ✅ Camera control sent: exposure_time = 19114
+2025-09-05 02:29:18,981 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 19114
+2025-09-05 02:29:18,981 - __main__ - INFO - Manual exposure: 19114µs, ISO 400
+2025-09-05 02:29:18,981 - __main__ - INFO - ✅ Camera control sent: exposure_time = 19114
+2025-09-05 02:29:18,982 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 19114
+2025-09-05 02:29:18,982 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:18,998 - __main__ - INFO - Manual exposure: 19263µs, ISO 400
+2025-09-05 02:29:18,998 - __main__ - INFO - ✅ Camera control sent: exposure_time = 19263
+2025-09-05 02:29:18,999 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 19263
+2025-09-05 02:29:18,999 - __main__ - INFO - Manual exposure: 19263µs, ISO 400
+2025-09-05 02:29:18,999 - __main__ - INFO - ✅ Camera control sent: exposure_time = 19263
+2025-09-05 02:29:18,999 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 19263
+2025-09-05 02:29:18,999 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:19,045 - __main__ - INFO - Manual exposure: 19412µs, ISO 400
+2025-09-05 02:29:19,046 - __main__ - INFO - ✅ Camera control sent: exposure_time = 19412
+2025-09-05 02:29:19,046 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 19412
+2025-09-05 02:29:19,046 - __main__ - INFO - Manual exposure: 19412µs, ISO 400
+2025-09-05 02:29:19,046 - __main__ - INFO - ✅ Camera control sent: exposure_time = 19412
+2025-09-05 02:29:19,046 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 19412
+2025-09-05 02:29:19,047 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:19] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:19,158 - __main__ - INFO - Manual exposure: 19561µs, ISO 400
+2025-09-05 02:29:19,158 - __main__ - INFO - ✅ Camera control sent: exposure_time = 19561
+2025-09-05 02:29:19,158 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 19561
+2025-09-05 02:29:19,158 - __main__ - INFO - Manual exposure: 19561µs, ISO 400
+2025-09-05 02:29:19,158 - __main__ - INFO - ✅ Camera control sent: exposure_time = 19561
+2025-09-05 02:29:19,159 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 19561
+2025-09-05 02:29:19,159 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:19] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:19,565 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:21,622 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:23,564 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:25,464 - __main__ - INFO - 🔄 Resetting camera to hardware defaults...
+2025-09-05 02:29:25,465 - __main__ - INFO - ✅ Camera reset to hardware defaults (auto modes enabled)
+2025-09-05 02:29:25,465 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:25] "POST /api/reset_camera_defaults HTTP/1.1" 200 -
+2025-09-05 02:29:25,599 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:27,570 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:29,617 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:31,560 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:33,565 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:35,575 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:37,205 - __main__ - INFO - Brightness: 1
+2025-09-05 02:29:37,205 - __main__ - INFO - ✅ Camera control sent: brightness = 1
+2025-09-05 02:29:37,205 - __main__ - INFO - ✅ Camera parameter updated: brightness = 1
+2025-09-05 02:29:37,205 - __main__ - INFO - Brightness: 1
+2025-09-05 02:29:37,205 - __main__ - INFO - ✅ Camera control sent: brightness = 1
+2025-09-05 02:29:37,205 - __main__ - INFO - ✓ Camera parameter updated: brightness = 1
+2025-09-05 02:29:37,206 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:37] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:37,366 - __main__ - INFO - Brightness: 2
+2025-09-05 02:29:37,367 - __main__ - INFO - ✅ Camera control sent: brightness = 2
+2025-09-05 02:29:37,367 - __main__ - INFO - ✅ Camera parameter updated: brightness = 2
+2025-09-05 02:29:37,367 - __main__ - INFO - Brightness: 2
+2025-09-05 02:29:37,367 - __main__ - INFO - ✅ Camera control sent: brightness = 2
+2025-09-05 02:29:37,367 - __main__ - INFO - ✓ Camera parameter updated: brightness = 2
+2025-09-05 02:29:37,367 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:37] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:37,415 - __main__ - INFO - Brightness: 3
+2025-09-05 02:29:37,415 - __main__ - INFO - ✅ Camera control sent: brightness = 3
+2025-09-05 02:29:37,415 - __main__ - INFO - ✅ Camera parameter updated: brightness = 3
+2025-09-05 02:29:37,415 - __main__ - INFO - Brightness: 3
+2025-09-05 02:29:37,415 - __main__ - INFO - ✅ Camera control sent: brightness = 3
+2025-09-05 02:29:37,415 - __main__ - INFO - ✓ Camera parameter updated: brightness = 3
+2025-09-05 02:29:37,415 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:37] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:37,585 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:37,890 - __main__ - INFO - Brightness: 2
+2025-09-05 02:29:37,890 - __main__ - INFO - ✅ Camera control sent: brightness = 2
+2025-09-05 02:29:37,890 - __main__ - INFO - ✅ Camera parameter updated: brightness = 2
+2025-09-05 02:29:37,890 - __main__ - INFO - Brightness: 2
+2025-09-05 02:29:37,890 - __main__ - INFO - ✅ Camera control sent: brightness = 2
+2025-09-05 02:29:37,890 - __main__ - INFO - ✓ Camera parameter updated: brightness = 2
+2025-09-05 02:29:37,891 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:37] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:37,985 - __main__ - INFO - Brightness: 1
+2025-09-05 02:29:37,985 - __main__ - INFO - ✅ Camera control sent: brightness = 1
+2025-09-05 02:29:37,986 - __main__ - INFO - ✅ Camera parameter updated: brightness = 1
+2025-09-05 02:29:37,986 - __main__ - INFO - Brightness: 1
+2025-09-05 02:29:37,986 - __main__ - INFO - ✅ Camera control sent: brightness = 1
+2025-09-05 02:29:37,986 - __main__ - INFO - ✓ Camera parameter updated: brightness = 1
+2025-09-05 02:29:37,987 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:37] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:38,036 - __main__ - INFO - Brightness: 0
+2025-09-05 02:29:38,036 - __main__ - INFO - ✅ Camera control sent: brightness = 0
+2025-09-05 02:29:38,036 - __main__ - INFO - ✅ Camera parameter updated: brightness = 0
+2025-09-05 02:29:38,036 - __main__ - INFO - Brightness: 0
+2025-09-05 02:29:38,037 - __main__ - INFO - ✅ Camera control sent: brightness = 0
+2025-09-05 02:29:38,037 - __main__ - INFO - ✓ Camera parameter updated: brightness = 0
+2025-09-05 02:29:38,037 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:38] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:39,573 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:41,571 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:42,158 - __main__ - INFO - Manual exposure: 8000µs, ISO 365
+2025-09-05 02:29:42,158 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 365
+2025-09-05 02:29:42,158 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 365
+2025-09-05 02:29:42,158 - __main__ - INFO - Manual exposure: 8000µs, ISO 365
+2025-09-05 02:29:42,158 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 365
+2025-09-05 02:29:42,158 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 365
+2025-09-05 02:29:42,159 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,173 - __main__ - INFO - Manual exposure: 8000µs, ISO 351
+2025-09-05 02:29:42,174 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 351
+2025-09-05 02:29:42,174 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 351
+2025-09-05 02:29:42,174 - __main__ - INFO - Manual exposure: 8000µs, ISO 351
+2025-09-05 02:29:42,174 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 351
+2025-09-05 02:29:42,174 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 351
+2025-09-05 02:29:42,175 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,191 - __main__ - INFO - Manual exposure: 8000µs, ISO 344
+2025-09-05 02:29:42,191 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 344
+2025-09-05 02:29:42,192 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 344
+2025-09-05 02:29:42,192 - __main__ - INFO - Manual exposure: 8000µs, ISO 344
+2025-09-05 02:29:42,192 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 344
+2025-09-05 02:29:42,192 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 344
+2025-09-05 02:29:42,193 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,205 - __main__ - INFO - Manual exposure: 8000µs, ISO 338
+2025-09-05 02:29:42,206 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 338
+2025-09-05 02:29:42,206 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 338
+2025-09-05 02:29:42,206 - __main__ - INFO - Manual exposure: 8000µs, ISO 338
+2025-09-05 02:29:42,206 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 338
+2025-09-05 02:29:42,207 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 338
+2025-09-05 02:29:42,207 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,214 - __main__ - INFO - Manual exposure: 8000µs, ISO 331
+2025-09-05 02:29:42,218 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 331
+2025-09-05 02:29:42,218 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 331
+2025-09-05 02:29:42,219 - __main__ - INFO - Manual exposure: 8000µs, ISO 331
+2025-09-05 02:29:42,219 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 331
+2025-09-05 02:29:42,219 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 331
+2025-09-05 02:29:42,220 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,233 - __main__ - INFO - Manual exposure: 8000µs, ISO 324
+2025-09-05 02:29:42,234 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 324
+2025-09-05 02:29:42,234 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 324
+2025-09-05 02:29:42,234 - __main__ - INFO - Manual exposure: 8000µs, ISO 324
+2025-09-05 02:29:42,234 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 324
+2025-09-05 02:29:42,234 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 324
+2025-09-05 02:29:42,235 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,240 - __main__ - INFO - Manual exposure: 8000µs, ISO 317
+2025-09-05 02:29:42,240 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 317
+2025-09-05 02:29:42,240 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 317
+2025-09-05 02:29:42,240 - __main__ - INFO - Manual exposure: 8000µs, ISO 317
+2025-09-05 02:29:42,240 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 317
+2025-09-05 02:29:42,240 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 317
+2025-09-05 02:29:42,241 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,296 - __main__ - INFO - Manual exposure: 8000µs, ISO 310
+2025-09-05 02:29:42,296 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 310
+2025-09-05 02:29:42,297 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 310
+2025-09-05 02:29:42,297 - __main__ - INFO - Manual exposure: 8000µs, ISO 310
+2025-09-05 02:29:42,297 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 310
+2025-09-05 02:29:42,297 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 310
+2025-09-05 02:29:42,297 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,308 - __main__ - INFO - Manual exposure: 8000µs, ISO 304
+2025-09-05 02:29:42,309 - __main__ - INFO - Manual exposure: 8000µs, ISO 297
+2025-09-05 02:29:42,309 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 297
+2025-09-05 02:29:42,309 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 297
+2025-09-05 02:29:42,309 - __main__ - INFO - Manual exposure: 8000µs, ISO 297
+2025-09-05 02:29:42,309 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 297
+2025-09-05 02:29:42,309 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 297
+2025-09-05 02:29:42,309 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 304
+2025-09-05 02:29:42,310 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,310 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 304
+2025-09-05 02:29:42,310 - __main__ - INFO - Manual exposure: 8000µs, ISO 304
+2025-09-05 02:29:42,310 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 304
+2025-09-05 02:29:42,310 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 304
+2025-09-05 02:29:42,311 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,344 - __main__ - INFO - Manual exposure: 8000µs, ISO 290
+2025-09-05 02:29:42,344 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 290
+2025-09-05 02:29:42,344 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 290
+2025-09-05 02:29:42,344 - __main__ - INFO - Manual exposure: 8000µs, ISO 290
+2025-09-05 02:29:42,345 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 290
+2025-09-05 02:29:42,345 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 290
+2025-09-05 02:29:42,345 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,356 - __main__ - INFO - Manual exposure: 8000µs, ISO 283
+2025-09-05 02:29:42,361 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 283
+2025-09-05 02:29:42,361 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 283
+2025-09-05 02:29:42,362 - __main__ - INFO - Manual exposure: 8000µs, ISO 283
+2025-09-05 02:29:42,362 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 283
+2025-09-05 02:29:42,362 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 283
+2025-09-05 02:29:42,362 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,389 - __main__ - INFO - Manual exposure: 8000µs, ISO 276
+2025-09-05 02:29:42,390 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 276
+2025-09-05 02:29:42,390 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 276
+2025-09-05 02:29:42,390 - __main__ - INFO - Manual exposure: 8000µs, ISO 276
+2025-09-05 02:29:42,390 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 276
+2025-09-05 02:29:42,390 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 276
+2025-09-05 02:29:42,390 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,448 - __main__ - INFO - Manual exposure: 8000µs, ISO 270
+2025-09-05 02:29:42,448 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 270
+2025-09-05 02:29:42,448 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 270
+2025-09-05 02:29:42,448 - __main__ - INFO - Manual exposure: 8000µs, ISO 270
+2025-09-05 02:29:42,448 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 270
+2025-09-05 02:29:42,448 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 270
+2025-09-05 02:29:42,449 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,486 - __main__ - INFO - Manual exposure: 8000µs, ISO 263
+2025-09-05 02:29:42,486 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 263
+2025-09-05 02:29:42,486 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 263
+2025-09-05 02:29:42,487 - __main__ - INFO - Manual exposure: 8000µs, ISO 263
+2025-09-05 02:29:42,487 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 263
+2025-09-05 02:29:42,487 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 263
+2025-09-05 02:29:42,487 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,532 - __main__ - INFO - Manual exposure: 8000µs, ISO 256
+2025-09-05 02:29:42,533 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 256
+2025-09-05 02:29:42,533 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 256
+2025-09-05 02:29:42,533 - __main__ - INFO - Manual exposure: 8000µs, ISO 256
+2025-09-05 02:29:42,533 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 256
+2025-09-05 02:29:42,533 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 256
+2025-09-05 02:29:42,533 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,636 - __main__ - INFO - Manual exposure: 8000µs, ISO 249
+2025-09-05 02:29:42,636 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 249
+2025-09-05 02:29:42,636 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 249
+2025-09-05 02:29:42,636 - __main__ - INFO - Manual exposure: 8000µs, ISO 249
+2025-09-05 02:29:42,636 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 249
+2025-09-05 02:29:42,636 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 249
+2025-09-05 02:29:42,636 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,783 - __main__ - INFO - Manual exposure: 8000µs, ISO 243
+2025-09-05 02:29:42,783 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 243
+2025-09-05 02:29:42,783 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 243
+2025-09-05 02:29:42,784 - __main__ - INFO - Manual exposure: 8000µs, ISO 243
+2025-09-05 02:29:42,784 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 243
+2025-09-05 02:29:42,784 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 243
+2025-09-05 02:29:42,784 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,822 - __main__ - INFO - Manual exposure: 8000µs, ISO 236
+2025-09-05 02:29:42,822 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 236
+2025-09-05 02:29:42,823 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 236
+2025-09-05 02:29:42,824 - __main__ - INFO - Manual exposure: 8000µs, ISO 236
+2025-09-05 02:29:42,824 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 236
+2025-09-05 02:29:42,824 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 236
+2025-09-05 02:29:42,825 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,927 - __main__ - INFO - Manual exposure: 8000µs, ISO 229
+2025-09-05 02:29:42,928 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 229
+2025-09-05 02:29:42,928 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 229
+2025-09-05 02:29:42,928 - __main__ - INFO - Manual exposure: 8000µs, ISO 229
+2025-09-05 02:29:42,930 - __main__ - INFO - Manual exposure: 8000µs, ISO 222
+2025-09-05 02:29:42,931 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 222
+2025-09-05 02:29:42,931 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 229
+2025-09-05 02:29:42,931 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 222
+2025-09-05 02:29:42,931 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 229
+2025-09-05 02:29:42,931 - __main__ - INFO - Manual exposure: 8000µs, ISO 222
+2025-09-05 02:29:42,931 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:42,932 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 222
+2025-09-05 02:29:42,932 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 222
+2025-09-05 02:29:42,932 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:43,586 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:45,564 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:47,589 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:49,580 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:51,577 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:53,567 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:55,571 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:56,492 - __main__ - INFO - Manual exposure: 8000µs, ISO 195
+2025-09-05 02:29:56,492 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 195
+2025-09-05 02:29:56,492 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 195
+2025-09-05 02:29:56,493 - __main__ - INFO - Manual exposure: 8000µs, ISO 195
+2025-09-05 02:29:56,493 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 195
+2025-09-05 02:29:56,493 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 195
+2025-09-05 02:29:56,493 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:56] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:56,573 - __main__ - INFO - Manual exposure: 8000µs, ISO 188
+2025-09-05 02:29:56,573 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 188
+2025-09-05 02:29:56,573 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 188
+2025-09-05 02:29:56,574 - __main__ - INFO - Manual exposure: 8000µs, ISO 188
+2025-09-05 02:29:56,574 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 188
+2025-09-05 02:29:56,574 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 188
+2025-09-05 02:29:56,574 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:56] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:56,624 - __main__ - INFO - Manual exposure: 8000µs, ISO 181
+2025-09-05 02:29:56,625 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 181
+2025-09-05 02:29:56,625 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 181
+2025-09-05 02:29:56,625 - __main__ - INFO - Manual exposure: 8000µs, ISO 181
+2025-09-05 02:29:56,625 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 181
+2025-09-05 02:29:56,626 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 181
+2025-09-05 02:29:56,626 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:56] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:56,693 - __main__ - INFO - Manual exposure: 8000µs, ISO 175
+2025-09-05 02:29:56,693 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 175
+2025-09-05 02:29:56,693 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 175
+2025-09-05 02:29:56,693 - __main__ - INFO - Manual exposure: 8000µs, ISO 175
+2025-09-05 02:29:56,694 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 175
+2025-09-05 02:29:56,694 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 175
+2025-09-05 02:29:56,694 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:56] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:56,707 - __main__ - INFO - Manual exposure: 8000µs, ISO 161
+2025-09-05 02:29:56,708 - __main__ - INFO - Manual exposure: 8000µs, ISO 168
+2025-09-05 02:29:56,708 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 161
+2025-09-05 02:29:56,708 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 168
+2025-09-05 02:29:56,708 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 161
+2025-09-05 02:29:56,709 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 168
+2025-09-05 02:29:56,709 - __main__ - INFO - Manual exposure: 8000µs, ISO 161
+2025-09-05 02:29:56,709 - __main__ - INFO - Manual exposure: 8000µs, ISO 168
+2025-09-05 02:29:56,709 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 161
+2025-09-05 02:29:56,709 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 168
+2025-09-05 02:29:56,709 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 161
+2025-09-05 02:29:56,709 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:56] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:56,710 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 168
+2025-09-05 02:29:56,710 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:56] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:56,741 - __main__ - INFO - Manual exposure: 8000µs, ISO 154
+2025-09-05 02:29:56,741 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 154
+2025-09-05 02:29:56,741 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 154
+2025-09-05 02:29:56,741 - __main__ - INFO - Manual exposure: 8000µs, ISO 154
+2025-09-05 02:29:56,741 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 154
+2025-09-05 02:29:56,742 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 154
+2025-09-05 02:29:56,742 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:56] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:56,783 - __main__ - INFO - Manual exposure: 8000µs, ISO 148
+2025-09-05 02:29:56,783 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 148
+2025-09-05 02:29:56,783 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 148
+2025-09-05 02:29:56,783 - __main__ - INFO - Manual exposure: 8000µs, ISO 148
+2025-09-05 02:29:56,784 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 148
+2025-09-05 02:29:56,784 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 148
+2025-09-05 02:29:56,784 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:56] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:56,822 - __main__ - INFO - Manual exposure: 8000µs, ISO 141
+2025-09-05 02:29:56,822 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 141
+2025-09-05 02:29:56,822 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 141
+2025-09-05 02:29:56,822 - __main__ - INFO - Manual exposure: 8000µs, ISO 141
+2025-09-05 02:29:56,822 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 141
+2025-09-05 02:29:56,822 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 141
+2025-09-05 02:29:56,823 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:56] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:56,872 - __main__ - INFO - Manual exposure: 8000µs, ISO 134
+2025-09-05 02:29:56,872 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 134
+2025-09-05 02:29:56,872 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 134
+2025-09-05 02:29:56,872 - __main__ - INFO - Manual exposure: 8000µs, ISO 134
+2025-09-05 02:29:56,873 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 134
+2025-09-05 02:29:56,873 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 134
+2025-09-05 02:29:56,873 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:56] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:56,980 - __main__ - INFO - Manual exposure: 8000µs, ISO 127
+2025-09-05 02:29:56,980 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 127
+2025-09-05 02:29:56,980 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 127
+2025-09-05 02:29:56,980 - __main__ - INFO - Manual exposure: 8000µs, ISO 127
+2025-09-05 02:29:56,980 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 127
+2025-09-05 02:29:56,980 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 127
+2025-09-05 02:29:56,981 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:56] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:29:57,573 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:29:59,572 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:29:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:01,579 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:03,587 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:05,573 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:06,931 - __main__ - INFO - Manual exposure: 7168µs, ISO 127
+2025-09-05 02:30:06,931 - __main__ - INFO - ✅ Camera control sent: exposure_time = 7168
+2025-09-05 02:30:06,931 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 7168
+2025-09-05 02:30:06,931 - __main__ - INFO - Manual exposure: 7168µs, ISO 127
+2025-09-05 02:30:06,932 - __main__ - INFO - ✅ Camera control sent: exposure_time = 7168
+2025-09-05 02:30:06,932 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 7168
+2025-09-05 02:30:06,932 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:06,933 - __main__ - INFO - Manual exposure: 6571µs, ISO 127
+2025-09-05 02:30:06,933 - __main__ - INFO - ✅ Camera control sent: exposure_time = 6571
+2025-09-05 02:30:06,933 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 6571
+2025-09-05 02:30:06,933 - __main__ - INFO - Manual exposure: 6571µs, ISO 127
+2025-09-05 02:30:06,933 - __main__ - INFO - ✅ Camera control sent: exposure_time = 6571
+2025-09-05 02:30:06,933 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 6571
+2025-09-05 02:30:06,934 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:06,966 - __main__ - INFO - Manual exposure: 6272µs, ISO 127
+2025-09-05 02:30:06,966 - __main__ - INFO - ✅ Camera control sent: exposure_time = 6272
+2025-09-05 02:30:06,967 - __main__ - INFO - Manual exposure: 6123µs, ISO 127
+2025-09-05 02:30:06,967 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 6272
+2025-09-05 02:30:06,967 - __main__ - INFO - ✅ Camera control sent: exposure_time = 6123
+2025-09-05 02:30:06,967 - __main__ - INFO - Manual exposure: 6272µs, ISO 127
+2025-09-05 02:30:06,967 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 6123
+2025-09-05 02:30:06,967 - __main__ - INFO - ✅ Camera control sent: exposure_time = 6272
+2025-09-05 02:30:06,967 - __main__ - INFO - Manual exposure: 6123µs, ISO 127
+2025-09-05 02:30:06,968 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 6272
+2025-09-05 02:30:06,968 - __main__ - INFO - ✅ Camera control sent: exposure_time = 6123
+2025-09-05 02:30:06,968 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:06,968 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 6123
+2025-09-05 02:30:06,969 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:06,972 - __main__ - INFO - Manual exposure: 5974µs, ISO 127
+2025-09-05 02:30:06,973 - __main__ - INFO - ✅ Camera control sent: exposure_time = 5974
+2025-09-05 02:30:06,973 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 5974
+2025-09-05 02:30:06,973 - __main__ - INFO - Manual exposure: 5974µs, ISO 127
+2025-09-05 02:30:06,973 - __main__ - INFO - ✅ Camera control sent: exposure_time = 5974
+2025-09-05 02:30:06,973 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 5974
+2025-09-05 02:30:06,973 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:06,980 - __main__ - INFO - Manual exposure: 5824µs, ISO 127
+2025-09-05 02:30:06,980 - __main__ - INFO - ✅ Camera control sent: exposure_time = 5824
+2025-09-05 02:30:06,980 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 5824
+2025-09-05 02:30:06,981 - __main__ - INFO - Manual exposure: 5824µs, ISO 127
+2025-09-05 02:30:06,981 - __main__ - INFO - ✅ Camera control sent: exposure_time = 5824
+2025-09-05 02:30:06,981 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 5824
+2025-09-05 02:30:06,981 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,018 - __main__ - INFO - Manual exposure: 5675µs, ISO 127
+2025-09-05 02:30:07,019 - __main__ - INFO - ✅ Camera control sent: exposure_time = 5675
+2025-09-05 02:30:07,019 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 5675
+2025-09-05 02:30:07,019 - __main__ - INFO - Manual exposure: 5675µs, ISO 127
+2025-09-05 02:30:07,019 - __main__ - INFO - ✅ Camera control sent: exposure_time = 5675
+2025-09-05 02:30:07,019 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 5675
+2025-09-05 02:30:07,019 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,134 - __main__ - INFO - Manual exposure: 5526µs, ISO 127
+2025-09-05 02:30:07,134 - __main__ - INFO - ✅ Camera control sent: exposure_time = 5526
+2025-09-05 02:30:07,134 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 5526
+2025-09-05 02:30:07,134 - __main__ - INFO - Manual exposure: 5526µs, ISO 127
+2025-09-05 02:30:07,134 - __main__ - INFO - ✅ Camera control sent: exposure_time = 5526
+2025-09-05 02:30:07,134 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 5526
+2025-09-05 02:30:07,135 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,242 - __main__ - INFO - Manual exposure: 5376µs, ISO 127
+2025-09-05 02:30:07,242 - __main__ - INFO - ✅ Camera control sent: exposure_time = 5376
+2025-09-05 02:30:07,242 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 5376
+2025-09-05 02:30:07,243 - __main__ - INFO - Manual exposure: 5376µs, ISO 127
+2025-09-05 02:30:07,243 - __main__ - INFO - ✅ Camera control sent: exposure_time = 5376
+2025-09-05 02:30:07,243 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 5376
+2025-09-05 02:30:07,243 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,247 - __main__ - INFO - Manual exposure: 5227µs, ISO 127
+2025-09-05 02:30:07,247 - __main__ - INFO - ✅ Camera control sent: exposure_time = 5227
+2025-09-05 02:30:07,247 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 5227
+2025-09-05 02:30:07,247 - __main__ - INFO - Manual exposure: 5227µs, ISO 127
+2025-09-05 02:30:07,247 - __main__ - INFO - ✅ Camera control sent: exposure_time = 5227
+2025-09-05 02:30:07,247 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 5227
+2025-09-05 02:30:07,247 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,281 - __main__ - INFO - Manual exposure: 5078µs, ISO 127
+2025-09-05 02:30:07,281 - __main__ - INFO - ✅ Camera control sent: exposure_time = 5078
+2025-09-05 02:30:07,281 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 5078
+2025-09-05 02:30:07,281 - __main__ - INFO - Manual exposure: 5078µs, ISO 127
+2025-09-05 02:30:07,281 - __main__ - INFO - ✅ Camera control sent: exposure_time = 5078
+2025-09-05 02:30:07,281 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 5078
+2025-09-05 02:30:07,282 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,317 - __main__ - INFO - Manual exposure: 4928µs, ISO 127
+2025-09-05 02:30:07,317 - __main__ - INFO - ✅ Camera control sent: exposure_time = 4928
+2025-09-05 02:30:07,317 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 4928
+2025-09-05 02:30:07,317 - __main__ - INFO - Manual exposure: 4928µs, ISO 127
+2025-09-05 02:30:07,317 - __main__ - INFO - ✅ Camera control sent: exposure_time = 4928
+2025-09-05 02:30:07,317 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 4928
+2025-09-05 02:30:07,317 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,352 - __main__ - INFO - Manual exposure: 4779µs, ISO 127
+2025-09-05 02:30:07,352 - __main__ - INFO - ✅ Camera control sent: exposure_time = 4779
+2025-09-05 02:30:07,352 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 4779
+2025-09-05 02:30:07,352 - __main__ - INFO - Manual exposure: 4779µs, ISO 127
+2025-09-05 02:30:07,352 - __main__ - INFO - ✅ Camera control sent: exposure_time = 4779
+2025-09-05 02:30:07,352 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 4779
+2025-09-05 02:30:07,352 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,437 - __main__ - INFO - Manual exposure: 4630µs, ISO 127
+2025-09-05 02:30:07,438 - __main__ - INFO - ✅ Camera control sent: exposure_time = 4630
+2025-09-05 02:30:07,438 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 4630
+2025-09-05 02:30:07,439 - __main__ - INFO - Manual exposure: 4630µs, ISO 127
+2025-09-05 02:30:07,440 - __main__ - INFO - ✅ Camera control sent: exposure_time = 4630
+2025-09-05 02:30:07,441 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 4630
+2025-09-05 02:30:07,441 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,443 - __main__ - INFO - Manual exposure: 4481µs, ISO 127
+2025-09-05 02:30:07,444 - __main__ - INFO - ✅ Camera control sent: exposure_time = 4481
+2025-09-05 02:30:07,444 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 4481
+2025-09-05 02:30:07,445 - __main__ - INFO - Manual exposure: 4481µs, ISO 127
+2025-09-05 02:30:07,445 - __main__ - INFO - ✅ Camera control sent: exposure_time = 4481
+2025-09-05 02:30:07,445 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 4481
+2025-09-05 02:30:07,446 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,481 - __main__ - INFO - Manual exposure: 4331µs, ISO 127
+2025-09-05 02:30:07,481 - __main__ - INFO - ✅ Camera control sent: exposure_time = 4331
+2025-09-05 02:30:07,482 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 4331
+2025-09-05 02:30:07,482 - __main__ - INFO - Manual exposure: 4331µs, ISO 127
+2025-09-05 02:30:07,482 - __main__ - INFO - ✅ Camera control sent: exposure_time = 4331
+2025-09-05 02:30:07,482 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 4331
+2025-09-05 02:30:07,482 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,500 - __main__ - INFO - Manual exposure: 4182µs, ISO 127
+2025-09-05 02:30:07,500 - __main__ - INFO - ✅ Camera control sent: exposure_time = 4182
+2025-09-05 02:30:07,500 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 4182
+2025-09-05 02:30:07,501 - __main__ - INFO - Manual exposure: 4182µs, ISO 127
+2025-09-05 02:30:07,501 - __main__ - INFO - ✅ Camera control sent: exposure_time = 4182
+2025-09-05 02:30:07,501 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 4182
+2025-09-05 02:30:07,501 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,534 - __main__ - INFO - Manual exposure: 4033µs, ISO 127
+2025-09-05 02:30:07,534 - __main__ - INFO - ✅ Camera control sent: exposure_time = 4033
+2025-09-05 02:30:07,534 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 4033
+2025-09-05 02:30:07,534 - __main__ - INFO - Manual exposure: 4033µs, ISO 127
+2025-09-05 02:30:07,535 - __main__ - INFO - ✅ Camera control sent: exposure_time = 4033
+2025-09-05 02:30:07,535 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 4033
+2025-09-05 02:30:07,535 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,555 - __main__ - INFO - Manual exposure: 3883µs, ISO 127
+2025-09-05 02:30:07,555 - __main__ - INFO - ✅ Camera control sent: exposure_time = 3883
+2025-09-05 02:30:07,556 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 3883
+2025-09-05 02:30:07,556 - __main__ - INFO - Manual exposure: 3883µs, ISO 127
+2025-09-05 02:30:07,556 - __main__ - INFO - ✅ Camera control sent: exposure_time = 3883
+2025-09-05 02:30:07,556 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 3883
+2025-09-05 02:30:07,556 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,565 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:07,601 - __main__ - INFO - Manual exposure: 3734µs, ISO 127
+2025-09-05 02:30:07,601 - __main__ - INFO - ✅ Camera control sent: exposure_time = 3734
+2025-09-05 02:30:07,601 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 3734
+2025-09-05 02:30:07,601 - __main__ - INFO - Manual exposure: 3734µs, ISO 127
+2025-09-05 02:30:07,602 - __main__ - INFO - ✅ Camera control sent: exposure_time = 3734
+2025-09-05 02:30:07,602 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 3734
+2025-09-05 02:30:07,602 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,645 - __main__ - INFO - Manual exposure: 3585µs, ISO 127
+2025-09-05 02:30:07,646 - __main__ - INFO - ✅ Camera control sent: exposure_time = 3585
+2025-09-05 02:30:07,646 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 3585
+2025-09-05 02:30:07,646 - __main__ - INFO - Manual exposure: 3585µs, ISO 127
+2025-09-05 02:30:07,646 - __main__ - INFO - ✅ Camera control sent: exposure_time = 3585
+2025-09-05 02:30:07,646 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 3585
+2025-09-05 02:30:07,647 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,737 - __main__ - INFO - Manual exposure: 3435µs, ISO 127
+2025-09-05 02:30:07,737 - __main__ - INFO - ✅ Camera control sent: exposure_time = 3435
+2025-09-05 02:30:07,737 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 3435
+2025-09-05 02:30:07,737 - __main__ - INFO - Manual exposure: 3435µs, ISO 127
+2025-09-05 02:30:07,737 - __main__ - INFO - ✅ Camera control sent: exposure_time = 3435
+2025-09-05 02:30:07,738 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 3435
+2025-09-05 02:30:07,738 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:07,757 - __main__ - INFO - Manual exposure: 3286µs, ISO 127
+2025-09-05 02:30:07,758 - __main__ - INFO - ✅ Camera control sent: exposure_time = 3286
+2025-09-05 02:30:07,758 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 3286
+2025-09-05 02:30:07,758 - __main__ - INFO - Manual exposure: 3286µs, ISO 127
+2025-09-05 02:30:07,758 - __main__ - INFO - ✅ Camera control sent: exposure_time = 3286
+2025-09-05 02:30:07,758 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 3286
+2025-09-05 02:30:07,759 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:07] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:09,567 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:11,612 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:13,577 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:14,255 - __main__ - INFO - Manual exposure: 2689µs, ISO 127
+2025-09-05 02:30:14,255 - __main__ - INFO - ✅ Camera control sent: exposure_time = 2689
+2025-09-05 02:30:14,255 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 2689
+2025-09-05 02:30:14,255 - __main__ - INFO - Manual exposure: 2689µs, ISO 127
+2025-09-05 02:30:14,255 - __main__ - INFO - ✅ Camera control sent: exposure_time = 2689
+2025-09-05 02:30:14,255 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 2689
+2025-09-05 02:30:14,256 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:14] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:14,289 - __main__ - INFO - Manual exposure: 2390µs, ISO 127
+2025-09-05 02:30:14,290 - __main__ - INFO - ✅ Camera control sent: exposure_time = 2390
+2025-09-05 02:30:14,290 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 2390
+2025-09-05 02:30:14,290 - __main__ - INFO - Manual exposure: 2390µs, ISO 127
+2025-09-05 02:30:14,290 - __main__ - INFO - ✅ Camera control sent: exposure_time = 2390
+2025-09-05 02:30:14,290 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 2390
+2025-09-05 02:30:14,291 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:14] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:14,299 - __main__ - INFO - Manual exposure: 2091µs, ISO 127
+2025-09-05 02:30:14,299 - __main__ - INFO - ✅ Camera control sent: exposure_time = 2091
+2025-09-05 02:30:14,299 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 2091
+2025-09-05 02:30:14,299 - __main__ - INFO - Manual exposure: 2091µs, ISO 127
+2025-09-05 02:30:14,299 - __main__ - INFO - ✅ Camera control sent: exposure_time = 2091
+2025-09-05 02:30:14,299 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 2091
+2025-09-05 02:30:14,300 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:14] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:14,306 - __main__ - INFO - Manual exposure: 1942µs, ISO 127
+2025-09-05 02:30:14,306 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1942
+2025-09-05 02:30:14,307 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 1942
+2025-09-05 02:30:14,307 - __main__ - INFO - Manual exposure: 1942µs, ISO 127
+2025-09-05 02:30:14,307 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1942
+2025-09-05 02:30:14,307 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 1942
+2025-09-05 02:30:14,307 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:14] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:14,373 - __main__ - INFO - Manual exposure: 1793µs, ISO 127
+2025-09-05 02:30:14,373 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1793
+2025-09-05 02:30:14,373 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 1793
+2025-09-05 02:30:14,373 - __main__ - INFO - Manual exposure: 1793µs, ISO 127
+2025-09-05 02:30:14,373 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1793
+2025-09-05 02:30:14,373 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 1793
+2025-09-05 02:30:14,374 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:14] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:14,916 - __main__ - INFO - Manual exposure: 1643µs, ISO 127
+2025-09-05 02:30:14,917 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1643
+2025-09-05 02:30:14,917 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 1643
+2025-09-05 02:30:14,917 - __main__ - INFO - Manual exposure: 1643µs, ISO 127
+2025-09-05 02:30:14,917 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1643
+2025-09-05 02:30:14,917 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 1643
+2025-09-05 02:30:14,918 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:14] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:14,922 - __main__ - INFO - Manual exposure: 1494µs, ISO 127
+2025-09-05 02:30:14,923 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1494
+2025-09-05 02:30:14,923 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 1494
+2025-09-05 02:30:14,923 - __main__ - INFO - Manual exposure: 1494µs, ISO 127
+2025-09-05 02:30:14,923 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1494
+2025-09-05 02:30:14,923 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 1494
+2025-09-05 02:30:14,923 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:14] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:15,568 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:17,574 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:19,414 - __main__ - INFO - Manual exposure: 1046µs, ISO 127
+2025-09-05 02:30:19,414 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1046
+2025-09-05 02:30:19,414 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 1046
+2025-09-05 02:30:19,414 - __main__ - INFO - Manual exposure: 1046µs, ISO 127
+2025-09-05 02:30:19,414 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1046
+2025-09-05 02:30:19,414 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 1046
+2025-09-05 02:30:19,415 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:19] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:19,444 - __main__ - INFO - Manual exposure: 897µs, ISO 127
+2025-09-05 02:30:19,444 - __main__ - INFO - ✅ Camera control sent: exposure_time = 897
+2025-09-05 02:30:19,444 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 897
+2025-09-05 02:30:19,445 - __main__ - INFO - Manual exposure: 897µs, ISO 127
+2025-09-05 02:30:19,445 - __main__ - INFO - ✅ Camera control sent: exposure_time = 897
+2025-09-05 02:30:19,445 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 897
+2025-09-05 02:30:19,445 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:19] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:19,537 - __main__ - INFO - Manual exposure: 748µs, ISO 127
+2025-09-05 02:30:19,537 - __main__ - INFO - ✅ Camera control sent: exposure_time = 748
+2025-09-05 02:30:19,537 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 748
+2025-09-05 02:30:19,537 - __main__ - INFO - Manual exposure: 748µs, ISO 127
+2025-09-05 02:30:19,537 - __main__ - INFO - ✅ Camera control sent: exposure_time = 748
+2025-09-05 02:30:19,537 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 748
+2025-09-05 02:30:19,538 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:19] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:19,625 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:19,651 - __main__ - INFO - Manual exposure: 598µs, ISO 127
+2025-09-05 02:30:19,654 - __main__ - INFO - ✅ Camera control sent: exposure_time = 598
+2025-09-05 02:30:19,654 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 598
+2025-09-05 02:30:19,654 - __main__ - INFO - Manual exposure: 598µs, ISO 127
+2025-09-05 02:30:19,654 - __main__ - INFO - ✅ Camera control sent: exposure_time = 598
+2025-09-05 02:30:19,654 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 598
+2025-09-05 02:30:19,654 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:19] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:19,805 - __main__ - INFO - Manual exposure: 449µs, ISO 127
+2025-09-05 02:30:19,806 - __main__ - INFO - ✅ Camera control sent: exposure_time = 449
+2025-09-05 02:30:19,806 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 449
+2025-09-05 02:30:19,806 - __main__ - INFO - Manual exposure: 449µs, ISO 127
+2025-09-05 02:30:19,806 - __main__ - INFO - ✅ Camera control sent: exposure_time = 449
+2025-09-05 02:30:19,806 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 449
+2025-09-05 02:30:19,807 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:19] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:21,566 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:23,574 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:24,044 - __main__ - INFO - Manual exposure: 449µs, ISO 107
+2025-09-05 02:30:24,045 - __main__ - INFO - Manual exposure: 449µs, ISO 100
+2025-09-05 02:30:24,045 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 107
+2025-09-05 02:30:24,045 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 100
+2025-09-05 02:30:24,046 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 107
+2025-09-05 02:30:24,046 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 100
+2025-09-05 02:30:24,046 - __main__ - INFO - Manual exposure: 449µs, ISO 107
+2025-09-05 02:30:24,046 - __main__ - INFO - Manual exposure: 449µs, ISO 100
+2025-09-05 02:30:24,046 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 107
+2025-09-05 02:30:24,046 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 100
+2025-09-05 02:30:24,046 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 107
+2025-09-05 02:30:24,046 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 100
+2025-09-05 02:30:24,047 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:24] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:24,047 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:24] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:30:25,582 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:27,574 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:29,575 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:31,571 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:31,916 - __main__ - INFO - 🔄 Resetting camera to hardware defaults...
+2025-09-05 02:30:31,916 - __main__ - INFO - ✅ Camera reset to hardware defaults (auto modes enabled)
+2025-09-05 02:30:31,917 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:31] "POST /api/reset_camera_defaults HTTP/1.1" 200 -
+2025-09-05 02:30:33,566 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:35,586 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:37,569 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:39,558 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:41,577 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:43,611 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:45,644 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:47,571 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:49,569 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:51,575 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:53,583 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:55,570 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:57,574 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:30:59,566 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:30:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:01,604 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:03,588 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:05,567 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:05,824 - __main__ - INFO - Manual white balance: 4036K
+2025-09-05 02:31:05,825 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 4036
+2025-09-05 02:31:05,825 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 4036
+2025-09-05 02:31:05,825 - __main__ - INFO - Manual white balance: 4036K
+2025-09-05 02:31:05,825 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 4036
+2025-09-05 02:31:05,825 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 4036
+2025-09-05 02:31:05,826 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:05] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:05,844 - __main__ - INFO - Manual white balance: 4014K
+2025-09-05 02:31:05,844 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 4014
+2025-09-05 02:31:05,845 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 4014
+2025-09-05 02:31:05,845 - __main__ - INFO - Manual white balance: 4014K
+2025-09-05 02:31:05,845 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 4014
+2025-09-05 02:31:05,845 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 4014
+2025-09-05 02:31:05,845 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:05] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:05,870 - __main__ - INFO - Manual white balance: 3991K
+2025-09-05 02:31:05,870 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3991
+2025-09-05 02:31:05,871 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3991
+2025-09-05 02:31:05,871 - __main__ - INFO - Manual white balance: 3991K
+2025-09-05 02:31:05,871 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3991
+2025-09-05 02:31:05,871 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3991
+2025-09-05 02:31:05,871 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:05] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:05,887 - __main__ - INFO - Manual white balance: 3968K
+2025-09-05 02:31:05,887 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3968
+2025-09-05 02:31:05,887 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3968
+2025-09-05 02:31:05,887 - __main__ - INFO - Manual white balance: 3968K
+2025-09-05 02:31:05,887 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3968
+2025-09-05 02:31:05,888 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3968
+2025-09-05 02:31:05,889 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:05] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:05,902 - __main__ - INFO - Manual white balance: 3946K
+2025-09-05 02:31:05,903 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3946
+2025-09-05 02:31:05,903 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3946
+2025-09-05 02:31:05,903 - __main__ - INFO - Manual white balance: 3946K
+2025-09-05 02:31:05,903 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3946
+2025-09-05 02:31:05,904 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3946
+2025-09-05 02:31:05,904 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:05] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:05,939 - __main__ - INFO - Manual white balance: 3923K
+2025-09-05 02:31:05,940 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3923
+2025-09-05 02:31:05,940 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3923
+2025-09-05 02:31:05,940 - __main__ - INFO - Manual white balance: 3923K
+2025-09-05 02:31:05,941 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3923
+2025-09-05 02:31:05,941 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3923
+2025-09-05 02:31:05,941 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:05] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,008 - __main__ - INFO - Manual white balance: 3900K
+2025-09-05 02:31:06,009 - __main__ - INFO - Manual white balance: 3855K
+2025-09-05 02:31:06,010 - __main__ - INFO - Manual white balance: 3878K
+2025-09-05 02:31:06,010 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3900
+2025-09-05 02:31:06,010 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3855
+2025-09-05 02:31:06,010 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3878
+2025-09-05 02:31:06,010 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3900
+2025-09-05 02:31:06,010 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3855
+2025-09-05 02:31:06,010 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3878
+2025-09-05 02:31:06,011 - __main__ - INFO - Manual white balance: 3900K
+2025-09-05 02:31:06,011 - __main__ - INFO - Manual white balance: 3855K
+2025-09-05 02:31:06,011 - __main__ - INFO - Manual white balance: 3878K
+2025-09-05 02:31:06,011 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3900
+2025-09-05 02:31:06,011 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3878
+2025-09-05 02:31:06,011 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3855
+2025-09-05 02:31:06,012 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3900
+2025-09-05 02:31:06,012 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3878
+2025-09-05 02:31:06,012 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3855
+2025-09-05 02:31:06,013 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,014 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,014 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,015 - __main__ - INFO - Manual white balance: 3833K
+2025-09-05 02:31:06,016 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3833
+2025-09-05 02:31:06,016 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3833
+2025-09-05 02:31:06,016 - __main__ - INFO - Manual white balance: 3833K
+2025-09-05 02:31:06,016 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3833
+2025-09-05 02:31:06,016 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3833
+2025-09-05 02:31:06,016 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,023 - __main__ - INFO - Manual white balance: 3810K
+2025-09-05 02:31:06,023 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3810
+2025-09-05 02:31:06,023 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3810
+2025-09-05 02:31:06,023 - __main__ - INFO - Manual white balance: 3810K
+2025-09-05 02:31:06,023 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3810
+2025-09-05 02:31:06,023 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3810
+2025-09-05 02:31:06,023 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,049 - __main__ - INFO - Manual white balance: 3787K
+2025-09-05 02:31:06,049 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3787
+2025-09-05 02:31:06,052 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3787
+2025-09-05 02:31:06,052 - __main__ - INFO - Manual white balance: 3787K
+2025-09-05 02:31:06,052 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3787
+2025-09-05 02:31:06,052 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3787
+2025-09-05 02:31:06,053 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,070 - __main__ - INFO - Manual white balance: 3742K
+2025-09-05 02:31:06,070 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3742
+2025-09-05 02:31:06,071 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3742
+2025-09-05 02:31:06,071 - __main__ - INFO - Manual white balance: 3742K
+2025-09-05 02:31:06,071 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3742
+2025-09-05 02:31:06,072 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3742
+2025-09-05 02:31:06,072 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,113 - __main__ - INFO - Manual white balance: 3719K
+2025-09-05 02:31:06,114 - __main__ - INFO - Manual white balance: 3674K
+2025-09-05 02:31:06,114 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3719
+2025-09-05 02:31:06,115 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3719
+2025-09-05 02:31:06,115 - __main__ - INFO - Manual white balance: 3719K
+2025-09-05 02:31:06,115 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3719
+2025-09-05 02:31:06,115 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3719
+2025-09-05 02:31:06,115 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,116 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3674
+2025-09-05 02:31:06,116 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3674
+2025-09-05 02:31:06,116 - __main__ - INFO - Manual white balance: 3674K
+2025-09-05 02:31:06,116 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3674
+2025-09-05 02:31:06,116 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3674
+2025-09-05 02:31:06,117 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,125 - __main__ - INFO - Manual white balance: 3652K
+2025-09-05 02:31:06,125 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3652
+2025-09-05 02:31:06,125 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3652
+2025-09-05 02:31:06,125 - __main__ - INFO - Manual white balance: 3652K
+2025-09-05 02:31:06,125 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3652
+2025-09-05 02:31:06,125 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3652
+2025-09-05 02:31:06,126 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,126 - __main__ - INFO - Manual white balance: 3629K
+2025-09-05 02:31:06,127 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3629
+2025-09-05 02:31:06,127 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3629
+2025-09-05 02:31:06,127 - __main__ - INFO - Manual white balance: 3629K
+2025-09-05 02:31:06,128 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3629
+2025-09-05 02:31:06,128 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3629
+2025-09-05 02:31:06,128 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,137 - __main__ - INFO - Manual white balance: 3606K
+2025-09-05 02:31:06,138 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3606
+2025-09-05 02:31:06,138 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3606
+2025-09-05 02:31:06,138 - __main__ - INFO - Manual white balance: 3606K
+2025-09-05 02:31:06,138 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3606
+2025-09-05 02:31:06,138 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3606
+2025-09-05 02:31:06,139 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,154 - __main__ - INFO - Manual white balance: 3584K
+2025-09-05 02:31:06,154 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3584
+2025-09-05 02:31:06,155 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3584
+2025-09-05 02:31:06,156 - __main__ - INFO - Manual white balance: 3561K
+2025-09-05 02:31:06,156 - __main__ - INFO - Manual white balance: 3584K
+2025-09-05 02:31:06,158 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3561
+2025-09-05 02:31:06,162 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3584
+2025-09-05 02:31:06,163 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3561
+2025-09-05 02:31:06,163 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3584
+2025-09-05 02:31:06,163 - __main__ - INFO - Manual white balance: 3561K
+2025-09-05 02:31:06,164 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,164 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3561
+2025-09-05 02:31:06,165 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3561
+2025-09-05 02:31:06,165 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,167 - __main__ - INFO - Manual white balance: 3538K
+2025-09-05 02:31:06,168 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3538
+2025-09-05 02:31:06,168 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3538
+2025-09-05 02:31:06,168 - __main__ - INFO - Manual white balance: 3538K
+2025-09-05 02:31:06,168 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3538
+2025-09-05 02:31:06,168 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3538
+2025-09-05 02:31:06,169 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,171 - __main__ - INFO - Manual white balance: 3516K
+2025-09-05 02:31:06,171 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3516
+2025-09-05 02:31:06,171 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3516
+2025-09-05 02:31:06,171 - __main__ - INFO - Manual white balance: 3516K
+2025-09-05 02:31:06,171 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3516
+2025-09-05 02:31:06,172 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3516
+2025-09-05 02:31:06,172 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,191 - __main__ - INFO - Manual white balance: 3493K
+2025-09-05 02:31:06,191 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3493
+2025-09-05 02:31:06,192 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3493
+2025-09-05 02:31:06,192 - __main__ - INFO - Manual white balance: 3493K
+2025-09-05 02:31:06,192 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3493
+2025-09-05 02:31:06,192 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3493
+2025-09-05 02:31:06,192 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,205 - __main__ - INFO - Manual white balance: 3471K
+2025-09-05 02:31:06,206 - __main__ - INFO - Manual white balance: 3448K
+2025-09-05 02:31:06,206 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3471
+2025-09-05 02:31:06,206 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3448
+2025-09-05 02:31:06,206 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3471
+2025-09-05 02:31:06,206 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3448
+2025-09-05 02:31:06,206 - __main__ - INFO - Manual white balance: 3471K
+2025-09-05 02:31:06,206 - __main__ - INFO - Manual white balance: 3448K
+2025-09-05 02:31:06,206 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3471
+2025-09-05 02:31:06,206 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3448
+2025-09-05 02:31:06,206 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3471
+2025-09-05 02:31:06,207 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3448
+2025-09-05 02:31:06,207 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,207 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,214 - __main__ - INFO - Manual white balance: 3425K
+2025-09-05 02:31:06,215 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3425
+2025-09-05 02:31:06,215 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3425
+2025-09-05 02:31:06,215 - __main__ - INFO - Manual white balance: 3425K
+2025-09-05 02:31:06,215 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3425
+2025-09-05 02:31:06,215 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3425
+2025-09-05 02:31:06,215 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,230 - __main__ - INFO - Manual white balance: 3403K
+2025-09-05 02:31:06,230 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3403
+2025-09-05 02:31:06,231 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3403
+2025-09-05 02:31:06,231 - __main__ - INFO - Manual white balance: 3403K
+2025-09-05 02:31:06,231 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3403
+2025-09-05 02:31:06,231 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3403
+2025-09-05 02:31:06,231 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,239 - __main__ - INFO - Manual white balance: 3357K
+2025-09-05 02:31:06,240 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3357
+2025-09-05 02:31:06,240 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3357
+2025-09-05 02:31:06,240 - __main__ - INFO - Manual white balance: 3357K
+2025-09-05 02:31:06,240 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3357
+2025-09-05 02:31:06,241 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3357
+2025-09-05 02:31:06,241 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,319 - __main__ - INFO - Manual white balance: 3335K
+2025-09-05 02:31:06,320 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3335
+2025-09-05 02:31:06,320 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3335
+2025-09-05 02:31:06,320 - __main__ - INFO - Manual white balance: 3335K
+2025-09-05 02:31:06,320 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3335
+2025-09-05 02:31:06,320 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3335
+2025-09-05 02:31:06,320 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,337 - __main__ - INFO - Manual white balance: 3312K
+2025-09-05 02:31:06,338 - __main__ - INFO - Manual white balance: 3267K
+2025-09-05 02:31:06,338 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3312
+2025-09-05 02:31:06,338 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3267
+2025-09-05 02:31:06,338 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3312
+2025-09-05 02:31:06,339 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3267
+2025-09-05 02:31:06,339 - __main__ - INFO - Manual white balance: 3312K
+2025-09-05 02:31:06,339 - __main__ - INFO - Manual white balance: 3267K
+2025-09-05 02:31:06,339 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3312
+2025-09-05 02:31:06,339 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3267
+2025-09-05 02:31:06,339 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3312
+2025-09-05 02:31:06,339 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3267
+2025-09-05 02:31:06,340 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,340 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,347 - __main__ - INFO - Manual white balance: 3244K
+2025-09-05 02:31:06,347 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3244
+2025-09-05 02:31:06,347 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3244
+2025-09-05 02:31:06,347 - __main__ - INFO - Manual white balance: 3244K
+2025-09-05 02:31:06,347 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3244
+2025-09-05 02:31:06,348 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3244
+2025-09-05 02:31:06,348 - __main__ - INFO - Manual white balance: 3222K
+2025-09-05 02:31:06,349 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,349 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3222
+2025-09-05 02:31:06,349 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3222
+2025-09-05 02:31:06,349 - __main__ - INFO - Manual white balance: 3222K
+2025-09-05 02:31:06,349 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3222
+2025-09-05 02:31:06,350 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3222
+2025-09-05 02:31:06,350 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,357 - __main__ - INFO - Manual white balance: 3199K
+2025-09-05 02:31:06,357 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3199
+2025-09-05 02:31:06,357 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3199
+2025-09-05 02:31:06,357 - __main__ - INFO - Manual white balance: 3199K
+2025-09-05 02:31:06,358 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3199
+2025-09-05 02:31:06,358 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3199
+2025-09-05 02:31:06,358 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,366 - __main__ - INFO - Manual white balance: 3154K
+2025-09-05 02:31:06,367 - __main__ - INFO - Manual white balance: 3176K
+2025-09-05 02:31:06,367 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3154
+2025-09-05 02:31:06,367 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3176
+2025-09-05 02:31:06,367 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3154
+2025-09-05 02:31:06,368 - __main__ - INFO - Manual white balance: 3154K
+2025-09-05 02:31:06,368 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3176
+2025-09-05 02:31:06,368 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3154
+2025-09-05 02:31:06,368 - __main__ - INFO - Manual white balance: 3176K
+2025-09-05 02:31:06,368 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3154
+2025-09-05 02:31:06,369 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,369 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3176
+2025-09-05 02:31:06,369 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3176
+2025-09-05 02:31:06,370 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,387 - __main__ - INFO - Manual white balance: 3131K
+2025-09-05 02:31:06,388 - __main__ - INFO - Manual white balance: 3109K
+2025-09-05 02:31:06,388 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3131
+2025-09-05 02:31:06,388 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3109
+2025-09-05 02:31:06,388 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3131
+2025-09-05 02:31:06,388 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3109
+2025-09-05 02:31:06,389 - __main__ - INFO - Manual white balance: 3131K
+2025-09-05 02:31:06,389 - __main__ - INFO - Manual white balance: 3109K
+2025-09-05 02:31:06,389 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3131
+2025-09-05 02:31:06,389 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3109
+2025-09-05 02:31:06,389 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3131
+2025-09-05 02:31:06,389 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3109
+2025-09-05 02:31:06,390 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,390 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,398 - __main__ - INFO - Manual white balance: 3086K
+2025-09-05 02:31:06,399 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3086
+2025-09-05 02:31:06,399 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3086
+2025-09-05 02:31:06,399 - __main__ - INFO - Manual white balance: 3086K
+2025-09-05 02:31:06,400 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3086
+2025-09-05 02:31:06,400 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3086
+2025-09-05 02:31:06,401 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,410 - __main__ - INFO - Manual white balance: 3063K
+2025-09-05 02:31:06,410 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3063
+2025-09-05 02:31:06,411 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3063
+2025-09-05 02:31:06,411 - __main__ - INFO - Manual white balance: 3063K
+2025-09-05 02:31:06,411 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3063
+2025-09-05 02:31:06,411 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3063
+2025-09-05 02:31:06,411 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,441 - __main__ - INFO - Manual white balance: 3041K
+2025-09-05 02:31:06,441 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3041
+2025-09-05 02:31:06,441 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3041
+2025-09-05 02:31:06,441 - __main__ - INFO - Manual white balance: 3041K
+2025-09-05 02:31:06,442 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3041
+2025-09-05 02:31:06,442 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3041
+2025-09-05 02:31:06,442 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,459 - __main__ - INFO - Manual white balance: 3018K
+2025-09-05 02:31:06,459 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3018
+2025-09-05 02:31:06,460 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 3018
+2025-09-05 02:31:06,460 - __main__ - INFO - Manual white balance: 3018K
+2025-09-05 02:31:06,460 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 3018
+2025-09-05 02:31:06,460 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 3018
+2025-09-05 02:31:06,460 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,476 - __main__ - INFO - Manual white balance: 2995K
+2025-09-05 02:31:06,476 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 2995
+2025-09-05 02:31:06,477 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 2995
+2025-09-05 02:31:06,477 - __main__ - INFO - Manual white balance: 2995K
+2025-09-05 02:31:06,477 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 2995
+2025-09-05 02:31:06,477 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 2995
+2025-09-05 02:31:06,477 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,512 - __main__ - INFO - Manual white balance: 2973K
+2025-09-05 02:31:06,513 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 2973
+2025-09-05 02:31:06,513 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 2973
+2025-09-05 02:31:06,513 - __main__ - INFO - Manual white balance: 2973K
+2025-09-05 02:31:06,513 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 2973
+2025-09-05 02:31:06,513 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 2973
+2025-09-05 02:31:06,513 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:06,588 - __main__ - INFO - Manual white balance: 2950K
+2025-09-05 02:31:06,588 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 2950
+2025-09-05 02:31:06,588 - __main__ - INFO - ✅ Camera parameter updated: white_balance_temperature = 2950
+2025-09-05 02:31:06,588 - __main__ - INFO - Manual white balance: 2950K
+2025-09-05 02:31:06,588 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 2950
+2025-09-05 02:31:06,589 - __main__ - INFO - ✓ Camera parameter updated: white_balance_temperature = 2950
+2025-09-05 02:31:06,589 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:06] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:07,572 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:09,620 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:11,576 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:13,566 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:13,802 - __main__ - INFO - 🔄 Resetting camera to hardware defaults...
+2025-09-05 02:31:13,803 - __main__ - INFO - ✅ Camera reset to hardware defaults (auto modes enabled)
+2025-09-05 02:31:13,804 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:13] "POST /api/reset_camera_defaults HTTP/1.1" 200 -
+2025-09-05 02:31:15,572 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:17,574 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:19,589 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:21,571 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:23,568 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:25,566 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:27,576 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:27,961 - __main__ - INFO - FST: 25.735788345336914, Range: 21.1875-30.23046875
+2025-09-05 02:31:27,963 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.13%, Green: 76.73%
+2025-09-05 02:31:29,458 - __main__ - INFO - FST: 26.373472213745117, Range: 21.09375-30.90625
+2025-09-05 02:31:29,460 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.09%, Green: 78.53%
+2025-09-05 02:31:29,568 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:30,973 - __main__ - INFO - FST: 26.032367706298828, Range: 21.09375-31.0
+2025-09-05 02:31:30,975 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.15%, Green: 75.43%
+2025-09-05 02:31:31,567 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:32,451 - __main__ - INFO - FST: 26.666414260864258, Range: 20.84375-30.78125
+2025-09-05 02:31:32,453 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.03%, Green: 76.27%
+2025-09-05 02:31:33,576 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:33,971 - __main__ - INFO - FST: 26.668413162231445, Range: 21.03125-31.25
+2025-09-05 02:31:33,972 - __main__ - INFO - Color distribution - Red: 0.06%, Yellow: 0.12%, Green: 76.73%
+2025-09-05 02:31:35,494 - __main__ - INFO - FST: 26.434131622314453, Range: 20.90625-30.90625
+2025-09-05 02:31:35,496 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.06%, Green: 79.94%
+2025-09-05 02:31:35,580 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:37,027 - __main__ - INFO - FST: 26.275596618652344, Range: 20.84375-30.65625
+2025-09-05 02:31:37,029 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 77.42%
+2025-09-05 02:31:37,581 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:38,544 - __main__ - INFO - FST: 26.1555118560791, Range: 20.84375-30.28125
+2025-09-05 02:31:38,546 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 79.57%
+2025-09-05 02:31:39,565 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:40,036 - __main__ - INFO - FST: 25.390588760375977, Range: 20.96875-30.46875
+2025-09-05 02:31:40,037 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 78.91%
+2025-09-05 02:31:41,533 - __main__ - INFO - FST: 25.47876739501953, Range: 20.96875-30.59375
+2025-09-05 02:31:41,535 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 79.60%
+2025-09-05 02:31:41,563 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:43,020 - __main__ - INFO - FST: 25.53621482849121, Range: 20.90625-30.53125
+2025-09-05 02:31:43,022 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.09%, Green: 78.62%
+2025-09-05 02:31:43,349 - __main__ - INFO - Manual exposure: 8000µs, ISO 154
+2025-09-05 02:31:43,349 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 154
+2025-09-05 02:31:43,349 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 154
+2025-09-05 02:31:43,349 - __main__ - INFO - Manual exposure: 8000µs, ISO 154
+2025-09-05 02:31:43,349 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 154
+2025-09-05 02:31:43,349 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 154
+2025-09-05 02:31:43,349 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:43] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:43,584 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:44,532 - __main__ - INFO - FST: 25.58441162109375, Range: 20.853515625-30.53125
+2025-09-05 02:31:44,534 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.13%, Green: 80.38%
+2025-09-05 02:31:45,568 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:46,041 - __main__ - INFO - FST: 25.47454833984375, Range: 20.86328125-30.40625
+2025-09-05 02:31:46,042 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.09%, Green: 79.37%
+2025-09-05 02:31:47,574 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:49,572 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:51,605 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:51,660 - __main__ - INFO - Manual exposure: 3883µs, ISO 154
+2025-09-05 02:31:51,660 - __main__ - INFO - ✅ Camera control sent: exposure_time = 3883
+2025-09-05 02:31:51,660 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 3883
+2025-09-05 02:31:51,661 - __main__ - INFO - Manual exposure: 3883µs, ISO 154
+2025-09-05 02:31:51,661 - __main__ - INFO - ✅ Camera control sent: exposure_time = 3883
+2025-09-05 02:31:51,661 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 3883
+2025-09-05 02:31:51,661 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:51] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:53,565 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:54,747 - __main__ - INFO - Manual exposure: 748µs, ISO 154
+2025-09-05 02:31:54,748 - __main__ - INFO - ✅ Camera control sent: exposure_time = 748
+2025-09-05 02:31:54,748 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 748
+2025-09-05 02:31:54,748 - __main__ - INFO - Manual exposure: 748µs, ISO 154
+2025-09-05 02:31:54,748 - __main__ - INFO - ✅ Camera control sent: exposure_time = 748
+2025-09-05 02:31:54,748 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 748
+2025-09-05 02:31:54,749 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:31:55,589 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:57,570 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:31:59,524 - __main__ - INFO - FST: 25.614431381225586, Range: 20.84375-30.34375
+2025-09-05 02:31:59,526 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 75.45%
+2025-09-05 02:31:59,597 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:31:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:01,030 - __main__ - INFO - FST: 25.498435974121094, Range: 20.84375-30.21875
+2025-09-05 02:32:01,032 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.03%, Green: 78.41%
+2025-09-05 02:32:01,588 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:02,579 - __main__ - INFO - FST: 25.3339786529541, Range: 20.84375-30.34375
+2025-09-05 02:32:02,581 - __main__ - INFO - Color distribution - Red: 0.09%, Yellow: 0.00%, Green: 75.65%
+2025-09-05 02:32:03,573 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:04,144 - __main__ - INFO - FST: 25.45487403869629, Range: 20.84375-30.34375
+2025-09-05 02:32:04,146 - __main__ - INFO - Color distribution - Red: 0.13%, Yellow: 0.03%, Green: 73.45%
+2025-09-05 02:32:05,132 - __main__ - INFO - Manual exposure: 748µs, ISO 127
+2025-09-05 02:32:05,132 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 127
+2025-09-05 02:32:05,132 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 127
+2025-09-05 02:32:05,132 - __main__ - INFO - Manual exposure: 748µs, ISO 127
+2025-09-05 02:32:05,132 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 127
+2025-09-05 02:32:05,132 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 127
+2025-09-05 02:32:05,132 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:05] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:32:05,567 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:05,665 - __main__ - INFO - FST: 25.352405548095703, Range: 20.84375-30.34375
+2025-09-05 02:32:05,667 - __main__ - INFO - Color distribution - Red: 0.06%, Yellow: 0.03%, Green: 73.89%
+2025-09-05 02:32:07,175 - __main__ - INFO - FST: 25.310317993164062, Range: 20.84375-30.28125
+2025-09-05 02:32:07,177 - __main__ - INFO - Color distribution - Red: 0.16%, Yellow: 0.03%, Green: 72.99%
+2025-09-05 02:32:07,647 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:08,687 - __main__ - INFO - FST: 25.332246780395508, Range: 20.84375-30.34375
+2025-09-05 02:32:08,689 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.28%, Green: 71.05%
+2025-09-05 02:32:09,590 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:10,196 - __main__ - INFO - FST: 25.54219627380371, Range: 20.84375-30.34375
+2025-09-05 02:32:10,199 - __main__ - INFO - Color distribution - Red: 0.22%, Yellow: 0.12%, Green: 78.48%
+2025-09-05 02:32:11,564 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:11,721 - __main__ - INFO - FST: 25.450592041015625, Range: 20.84375-30.28125
+2025-09-05 02:32:11,723 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.03%, Green: 79.40%
+2025-09-05 02:32:11,873 - __main__ - INFO - Manual exposure: 1046µs, ISO 127
+2025-09-05 02:32:11,874 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1046
+2025-09-05 02:32:11,874 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 1046
+2025-09-05 02:32:11,874 - __main__ - INFO - Manual exposure: 1046µs, ISO 127
+2025-09-05 02:32:11,874 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1046
+2025-09-05 02:32:11,874 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 1046
+2025-09-05 02:32:11,874 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:11] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:32:12,155 - __main__ - INFO - Manual exposure: 897µs, ISO 127
+2025-09-05 02:32:12,155 - __main__ - INFO - ✅ Camera control sent: exposure_time = 897
+2025-09-05 02:32:12,156 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 897
+2025-09-05 02:32:12,156 - __main__ - INFO - Manual exposure: 897µs, ISO 127
+2025-09-05 02:32:12,156 - __main__ - INFO - ✅ Camera control sent: exposure_time = 897
+2025-09-05 02:32:12,157 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 897
+2025-09-05 02:32:12,157 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:12] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:32:12,788 - __main__ - INFO - Manual exposure: 748µs, ISO 127
+2025-09-05 02:32:12,788 - __main__ - INFO - ✅ Camera control sent: exposure_time = 748
+2025-09-05 02:32:12,788 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 748
+2025-09-05 02:32:12,788 - __main__ - INFO - Manual exposure: 748µs, ISO 127
+2025-09-05 02:32:12,788 - __main__ - INFO - ✅ Camera control sent: exposure_time = 748
+2025-09-05 02:32:12,788 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 748
+2025-09-05 02:32:12,789 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:12] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:32:12,918 - __main__ - INFO - Manual exposure: 598µs, ISO 127
+2025-09-05 02:32:12,918 - __main__ - INFO - ✅ Camera control sent: exposure_time = 598
+2025-09-05 02:32:12,918 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 598
+2025-09-05 02:32:12,919 - __main__ - INFO - Manual exposure: 598µs, ISO 127
+2025-09-05 02:32:12,919 - __main__ - INFO - ✅ Camera control sent: exposure_time = 598
+2025-09-05 02:32:12,919 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 598
+2025-09-05 02:32:12,919 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:12] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:32:13,231 - __main__ - INFO - FST: 25.528564453125, Range: 20.84375-30.625
+2025-09-05 02:32:13,233 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.00%, Green: 75.33%
+2025-09-05 02:32:13,312 - __main__ - INFO - Manual exposure: 449µs, ISO 127
+2025-09-05 02:32:13,312 - __main__ - INFO - ✅ Camera control sent: exposure_time = 449
+2025-09-05 02:32:13,313 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 449
+2025-09-05 02:32:13,313 - __main__ - INFO - Manual exposure: 449µs, ISO 127
+2025-09-05 02:32:13,313 - __main__ - INFO - ✅ Camera control sent: exposure_time = 449
+2025-09-05 02:32:13,313 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 449
+2025-09-05 02:32:13,313 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:13] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:32:13,568 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:14,744 - __main__ - INFO - FST: 25.794118881225586, Range: 20.84375-30.53125
+2025-09-05 02:32:14,746 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.09%, Green: 78.86%
+2025-09-05 02:32:15,620 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:16,256 - __main__ - INFO - FST: 26.01312255859375, Range: 20.78125-30.59375
+2025-09-05 02:32:16,257 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.25%, Green: 72.82%
+2025-09-05 02:32:17,583 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:17,776 - __main__ - INFO - FST: 25.792924880981445, Range: 20.78125-30.53125
+2025-09-05 02:32:17,778 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.03%, Green: 87.04%
+2025-09-05 02:32:19,289 - __main__ - INFO - FST: 26.78594398498535, Range: 20.71875-30.40625
+2025-09-05 02:32:19,291 - __main__ - INFO - Color distribution - Red: 0.13%, Yellow: 0.38%, Green: 85.91%
+2025-09-05 02:32:19,569 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:20,804 - __main__ - INFO - FST: 26.765907287597656, Range: 20.65625-30.53125
+2025-09-05 02:32:20,806 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.13%, Green: 85.26%
+2025-09-05 02:32:21,576 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:22,334 - __main__ - INFO - FST: 25.76124382019043, Range: 20.818359375-30.71875
+2025-09-05 02:32:22,336 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.09%, Green: 82.06%
+2025-09-05 02:32:22,753 - __main__ - INFO - Manual exposure: 449µs, ISO 114
+2025-09-05 02:32:22,754 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 114
+2025-09-05 02:32:22,760 - __main__ - INFO - Manual exposure: 449µs, ISO 107
+2025-09-05 02:32:22,760 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 114
+2025-09-05 02:32:22,761 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 107
+2025-09-05 02:32:22,761 - __main__ - INFO - Manual exposure: 449µs, ISO 114
+2025-09-05 02:32:22,761 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 107
+2025-09-05 02:32:22,761 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 114
+2025-09-05 02:32:22,761 - __main__ - INFO - Manual exposure: 449µs, ISO 107
+2025-09-05 02:32:22,761 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 114
+2025-09-05 02:32:22,761 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 107
+2025-09-05 02:32:22,762 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:22] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:32:22,762 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 107
+2025-09-05 02:32:22,763 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:22] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:32:22,838 - __main__ - INFO - Manual exposure: 449µs, ISO 100
+2025-09-05 02:32:22,838 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 100
+2025-09-05 02:32:22,838 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 100
+2025-09-05 02:32:22,838 - __main__ - INFO - Manual exposure: 449µs, ISO 100
+2025-09-05 02:32:22,838 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 100
+2025-09-05 02:32:22,838 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 100
+2025-09-05 02:32:22,839 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:22] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:32:23,575 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:23,839 - __main__ - INFO - FST: 25.95922088623047, Range: 20.78125-30.64453125
+2025-09-05 02:32:23,841 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.00%, Green: 86.03%
+2025-09-05 02:32:25,307 - __main__ - INFO - FST: 25.874216079711914, Range: 20.78125-30.59375
+2025-09-05 02:32:25,309 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.20%, Green: 81.58%
+2025-09-05 02:32:25,595 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:26,806 - __main__ - INFO - FST: 26.128602981567383, Range: 20.96875-30.77734375
+2025-09-05 02:32:26,807 - __main__ - INFO - Color distribution - Red: 0.17%, Yellow: 0.44%, Green: 80.74%
+2025-09-05 02:32:27,565 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:28,276 - __main__ - INFO - FST: 25.97945785522461, Range: 21.03125-30.77734375
+2025-09-05 02:32:28,277 - __main__ - INFO - Color distribution - Red: 0.12%, Yellow: 0.49%, Green: 87.52%
+2025-09-05 02:32:29,579 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:29,753 - __main__ - INFO - FST: 25.906343460083008, Range: 21.03125-30.78125
+2025-09-05 02:32:29,755 - __main__ - INFO - Color distribution - Red: 0.06%, Yellow: 0.37%, Green: 88.07%
+2025-09-05 02:32:31,293 - __main__ - INFO - FST: 25.553333282470703, Range: 21.15625-30.88671875
+2025-09-05 02:32:31,294 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.37%, Green: 88.29%
+2025-09-05 02:32:31,577 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:32,820 - __main__ - INFO - FST: 25.870208740234375, Range: 20.84375-30.46875
+2025-09-05 02:32:32,822 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.06%, Green: 86.87%
+2025-09-05 02:32:33,597 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:34,369 - __main__ - INFO - FST: 26.357866287231445, Range: 20.65625-29.90625
+2025-09-05 02:32:34,371 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.19%, Green: 88.43%
+2025-09-05 02:32:35,576 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:35,874 - __main__ - INFO - FST: 26.422182083129883, Range: 20.78125-29.84375
+2025-09-05 02:32:35,876 - __main__ - INFO - Color distribution - Red: 0.09%, Yellow: 0.33%, Green: 85.83%
+2025-09-05 02:32:37,377 - __main__ - INFO - FST: 25.991735458374023, Range: 20.90625-29.96875
+2025-09-05 02:32:37,379 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.09%, Green: 88.29%
+2025-09-05 02:32:37,578 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:38,872 - __main__ - INFO - FST: 25.278316497802734, Range: 20.90625-29.96875
+2025-09-05 02:32:38,874 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.25%, Green: 88.46%
+2025-09-05 02:32:39,582 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:40,348 - __main__ - INFO - FST: 25.288225173950195, Range: 20.875-29.87890625
+2025-09-05 02:32:40,350 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.45%, Green: 86.27%
+2025-09-05 02:32:41,595 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:41,828 - __main__ - INFO - FST: 25.555288314819336, Range: 20.90625-29.90625
+2025-09-05 02:32:41,830 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.12%, Green: 87.29%
+2025-09-05 02:32:43,303 - __main__ - INFO - FST: 24.842172622680664, Range: 20.90625-29.84375
+2025-09-05 02:32:43,305 - __main__ - INFO - Color distribution - Red: 0.06%, Yellow: 0.24%, Green: 83.68%
+2025-09-05 02:32:43,575 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:44,679 - __main__ - INFO - Manual exposure: 300µs, ISO 100
+2025-09-05 02:32:44,679 - __main__ - INFO - ✅ Camera control sent: exposure_time = 300
+2025-09-05 02:32:44,680 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 300
+2025-09-05 02:32:44,680 - __main__ - INFO - Manual exposure: 300µs, ISO 100
+2025-09-05 02:32:44,680 - __main__ - INFO - ✅ Camera control sent: exposure_time = 300
+2025-09-05 02:32:44,684 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 300
+2025-09-05 02:32:44,685 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:44] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:32:44,782 - __main__ - INFO - FST: 24.73579216003418, Range: 21.0-29.96875
+2025-09-05 02:32:44,784 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.03%, Green: 86.68%
+2025-09-05 02:32:45,594 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:46,270 - __main__ - INFO - FST: 24.683073043823242, Range: 20.96875-29.84375
+2025-09-05 02:32:46,272 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.18%, Green: 87.65%
+2025-09-05 02:32:47,424 - __main__ - INFO - Manual exposure: 150µs, ISO 100
+2025-09-05 02:32:47,424 - __main__ - INFO - ✅ Camera control sent: exposure_time = 150
+2025-09-05 02:32:47,424 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 150
+2025-09-05 02:32:47,424 - __main__ - INFO - Manual exposure: 150µs, ISO 100
+2025-09-05 02:32:47,425 - __main__ - INFO - ✅ Camera control sent: exposure_time = 150
+2025-09-05 02:32:47,425 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 150
+2025-09-05 02:32:47,425 - __main__ - INFO - Manual exposure: 1µs, ISO 100
+2025-09-05 02:32:47,426 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:47] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:32:47,426 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1
+2025-09-05 02:32:47,426 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 1
+2025-09-05 02:32:47,426 - __main__ - INFO - Manual exposure: 1µs, ISO 100
+2025-09-05 02:32:47,427 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1
+2025-09-05 02:32:47,427 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 1
+2025-09-05 02:32:47,427 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:47] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:32:47,569 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:47,769 - __main__ - INFO - FST: 24.638280868530273, Range: 20.96875-29.875
+2025-09-05 02:32:47,770 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.18%, Green: 85.94%
+2025-09-05 02:32:49,267 - __main__ - INFO - FST: 24.74680519104004, Range: 20.90625-29.8125
+2025-09-05 02:32:49,269 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.40%, Green: 71.84%
+2025-09-05 02:32:49,616 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:50,750 - __main__ - INFO - FST: 24.83987045288086, Range: 20.875-29.7890625
+2025-09-05 02:32:50,752 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.87%, Green: 70.59%
+2025-09-05 02:32:51,576 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:53,047 - __main__ - INFO - 🔄 Resetting camera to hardware defaults...
+2025-09-05 02:32:53,047 - __main__ - INFO - ✅ Camera reset to hardware defaults (auto modes enabled)
+2025-09-05 02:32:53,048 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:53] "POST /api/reset_camera_defaults HTTP/1.1" 200 -
+2025-09-05 02:32:53,572 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:55,575 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:57,571 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:58,414 - __main__ - INFO - FST: 24.716352462768555, Range: 20.71875-29.84375
+2025-09-05 02:32:58,415 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.21%, Green: 83.99%
+2025-09-05 02:32:59,587 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:32:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:32:59,904 - __main__ - INFO - FST: 25.890859603881836, Range: 20.5625-29.59375
+2025-09-05 02:32:59,906 - __main__ - INFO - Color distribution - Red: 0.49%, Yellow: 0.19%, Green: 75.87%
+2025-09-05 02:33:01,393 - __main__ - INFO - FST: 27.744001388549805, Range: 20.55078125-29.53125
+2025-09-05 02:33:01,395 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.32%, Green: 73.88%
+2025-09-05 02:33:01,581 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:33:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:33:02,879 - __main__ - INFO - FST: 25.906993865966797, Range: 20.84375-29.59375
+2025-09-05 02:33:02,881 - __main__ - INFO - Color distribution - Red: 0.03%, Yellow: 0.06%, Green: 72.74%
+2025-09-05 02:33:03,584 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:33:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:33:04,427 - __main__ - INFO - FST: 25.82050895690918, Range: 20.84375-29.59375
+2025-09-05 02:33:04,429 - __main__ - INFO - Color distribution - Red: 0.06%, Yellow: 0.00%, Green: 76.13%
+2025-09-05 02:33:05,581 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:33:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:33:05,918 - __main__ - INFO - FST: 24.725719451904297, Range: 20.90625-29.40625
+2025-09-05 02:33:05,920 - __main__ - INFO - Color distribution - Red: 0.57%, Yellow: 1.51%, Green: 76.61%
+2025-09-05 02:33:07,609 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:33:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:33:09,572 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:33:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:33:11,572 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:33:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:33:13,570 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:33:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:33:15,622 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:33:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:33:17,565 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:33:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:33:19,570 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:33:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:33:19,577 - __main__ - INFO - Received interrupt signal
+2025-09-05 02:33:19,645 - __main__ - INFO - ✓ Inference worker thread stopped
+2025-09-05 02:33:19,646 - __main__ - INFO - ✓ Inference service stopped
+2025-09-05 02:33:21,579 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:33:21] "GET /api/status HTTP/1.1" 200 -

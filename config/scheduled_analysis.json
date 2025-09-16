@@ -1,10 +1,10 @@
 {
   "capture_settings": {
-    "total_captures": 5,
-    "interval_seconds": 60,
-    "warmup_time": 10,
+    "total_captures": 3,
+    "interval_seconds": 5,
+    "warmup_time": 2,
     "capture_timeout": 30,
-    "description": "Settings for scheduled image capture"
+    "description": "Test configuration for main.py validation"
   },
   "camera_settings": {
     "confidence_threshold": 0.7,
@@ -13,88 +13,40 @@
     "thermal_weight": 0.6,
     "fps": 15.0,
     "resolution": "1080p",
-    "poe_ip": "169.254.1.222",
-    "description": "Camera and thermal alignment parameters"
+    "poe_ip": "169.254.1.222"
   },
   "analysis_settings": {
     "save_images": true,
     "save_thermal_data": true,
     "create_annotated_images": true,
     "enable_fst_analysis": true,
-    "enable_color_analysis": true,
-    "fst_hottest_pixels_ratio": 0.2,
-    "description": "Analysis and data saving options"
+    "enable_color_analysis": true
   },
-  "output_settings": {
-    "create_summary_report": true,
-    "export_json": true,
-    "export_csv": true,
-    "cleanup_temp_files": false,
-    "compress_output": false,
-    "description": "Output and export configuration"
+  "lora_settings": {
+    "enable_transmission": true,
+    "transmission_port": 1,
+    "retry_failed": true,
+    "max_retries": 2
+  },
+  "camera_controls": {
+    "auto_exposure": true,
+    "exposure_time": 8000,
+    "iso_sensitivity": 400,
+    "auto_focus": true,
+    "focus_position": 130,
+    "auto_white_balance": true,
+    "white_balance_temperature": 4000,
+    "brightness": 0,
+    "contrast": 0,
+    "saturation": 0,
+    "sharpness": 0,
+    "anti_banding_mode": "60Hz"
   },
   "system_settings": {
     "max_processing_time": 180,
     "cpu_threshold": 85,
     "memory_threshold": 85,
     "temperature_threshold": 70,
-    "enable_system_monitoring": true,
-    "description": "System performance and safety limits"
-  },
-  "web_panel_settings": {
-    "port": 5000,
-    "enable_live_feed": true,
-    "feed_fps": 10,
-    "enable_remote_control": true,
-    "auto_refresh_interval": 2000,
-    "enable_snapshots": true,
-    "snapshot_quality": 90,
-    "description": "Web control panel configuration"
-  },
-  "display_settings": {
-    "show_detections": true,
-    "show_thermal_overlay": true,
-    "show_fst_data": true,
-    "show_color_data": true,
-    "default_view": "blended",
-    "overlay_opacity": 0.7,
-    "description": "Display and visualization options"
-  },
-  "color_analysis": {
-    "red_hue_ranges": [[0, 19], [165, 180]],
-    "yellow_hue_range": [20, 34],
-    "green_hue_range": [35, 85],
-    "saturation_threshold": 40,
-    "value_threshold": 40,
-    "description": "HSV color analysis parameters"
-  },
-  "thermal_analysis": {
-    "min_valid_temperature": -10,
-    "max_valid_temperature": 60,
-    "nan_handling": "interpolate",
-    "smoothing_enabled": false,
-    "description": "Thermal data processing settings"
-  },
-  "profiles": {
-    "quick_test": {
-      "total_captures": 3,
-      "interval_seconds": 10,
-      "description": "Quick testing profile"
-    },
-    "hourly_monitoring": {
-      "total_captures": 12,
-      "interval_seconds": 300,
-      "description": "Hourly monitoring for 1 hour"
-    },
-    "daily_sampling": {
-      "total_captures": 24,
-      "interval_seconds": 3600,
-      "description": "Daily sampling every hour"
-    },
-    "intensive_study": {
-      "total_captures": 60,
-      "interval_seconds": 60,
-      "description": "Intensive 1-hour study"
-    }
+    "enable_system_monitoring": true
   }
 }

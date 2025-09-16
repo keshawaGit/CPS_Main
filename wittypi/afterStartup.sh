@@ -13,7 +13,7 @@ echo "USB devices:" >> /home/thermalcam/bootlog.txt
 lsusb >> /home/thermalcam/bootlog.txt
 
 source /home/thermalcam/depthaienv/bin/activate
-cd /home/thermalcam/CPS_Main
+cd /home/thermalcam/CPS_Main2
 
 MAX_RETRIES=5
 RETRY_DELAY=5

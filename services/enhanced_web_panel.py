@@ -15,6 +15,7 @@ from datetime import datetime
 import time
 
 from models.detection_result import FruitDetection
+from config.config_manager import config_manager
 
 class EnhancedWebControlPanel:
     """Enhanced web control panel with live video feed and comprehensive controls"""
@@ -268,6 +269,19 @@ class EnhancedWebControlPanel:
                     except Exception as e:
                         self.logger.warning(f"Generic camera callback error for {parameter}: {e}")
                 
+                # Save camera settings to configuration after successful update
+                if camera_success:
+                    try:
+                        camera_controls = {k: v for k, v in self.camera_parameters.items() 
+                                         if k in ['auto_exposure', 'exposure_time', 'iso_sensitivity', 
+                                                 'auto_focus', 'focus_position', 'auto_white_balance', 
+                                                 'white_balance_temperature', 'brightness', 'contrast', 
+                                                 'saturation', 'sharpness', 'anti_banding_mode']}
+                        config_manager.save_camera_settings(camera_controls)
+                        self.logger.info(f"✅ Camera settings saved to configuration")
+                    except Exception as e:
+                        self.logger.error(f"❌ Failed to save camera settings: {e}")
+                
                 return jsonify({
                     'success': True, 
                     'parameter': parameter, 
@@ -300,6 +314,20 @@ class EnhancedWebControlPanel:
                         })
                     else:
                         return jsonify({'success': False, 'error': f'Failed to apply preset: {preset_name}'})
+                    
+                    # Save camera settings to configuration after successful preset application
+                    if success:
+                        try:
+                            camera_controls = {k: v for k, v in camera_state.items() 
+                                             if k in ['auto_exposure', 'exposure_time', 'iso_sensitivity', 
+                                                     'auto_focus', 'focus_position', 'auto_white_balance', 
+                                                     'white_balance_temperature', 'brightness', 'contrast', 
+                                                     'saturation', 'sharpness', 'anti_banding_mode']}
+                            config_manager.save_camera_settings(camera_controls)
+                            self.logger.info(f"✅ Preset {preset_name} settings saved to configuration")
+                        except Exception as e:
+                            self.logger.error(f"❌ Failed to save preset settings: {e}")
+                            
                 except Exception as e:
                     return jsonify({'success': False, 'error': f'Preset application error: {str(e)}'})
             else:
@@ -317,6 +345,18 @@ class EnhancedWebControlPanel:
                         for param, value in camera_state.items():
                             if param in self.camera_parameters:
                                 self.camera_parameters[param] = value
+                        
+                        # Save reset settings to configuration
+                        try:
+                            camera_controls = {k: v for k, v in camera_state.items() 
+                                             if k in ['auto_exposure', 'exposure_time', 'iso_sensitivity', 
+                                                     'auto_focus', 'focus_position', 'auto_white_balance', 
+                                                     'white_balance_temperature', 'brightness', 'contrast', 
+                                                     'saturation', 'sharpness', 'anti_banding_mode']}
+                            config_manager.save_camera_settings(camera_controls)
+                            self.logger.info(f"✅ Reset settings saved to configuration")
+                        except Exception as e:
+                            self.logger.error(f"❌ Failed to save reset settings: {e}")
                         
                         return jsonify({
                             'success': True,
@@ -602,6 +642,28 @@ class EnhancedWebControlPanel:
     def _handle_lora_action(self, action: str, params: dict) -> dict:
         """Handle LoRa testing actions"""
         try:
+            # Check if main.py (scheduled analysis) is running using lock file
+            import os
+            lock_file = 'data/.main_py_running.lock'
+            
+            if os.path.exists(lock_file):
+                try:
+                    # Check if lock file is recent (within last 5 minutes)
+                    import time
+                    lock_age = time.time() - os.path.getmtime(lock_file)
+                    if lock_age < 300:  # 5 minutes
+                        return {
+                            'success': False,
+                            'message': 'LoRa unavailable: Scheduled analysis (main.py) is running. Please wait for it to complete.',
+                            'status': 'busy'
+                        }
+                    else:
+                        # Remove stale lock file
+                        os.remove(lock_file)
+                except (OSError, ValueError):
+                    # If we can't check the lock file, allow LoRa access
+                    pass
+            
             # Initialize LoRa test service if not already done
             if self.lora_test_service is None:
                 try:

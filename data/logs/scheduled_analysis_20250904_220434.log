@@ -1,0 +1,670 @@
+2025-09-04 22:04:34,831 - __main__ - INFO - ✓ Loaded configuration from config/scheduled_analysis.json
+2025-09-04 22:04:34,832 - __main__ - INFO - ============================================================
+2025-09-04 22:04:34,832 - __main__ - INFO - 🍎 SCHEDULED FRUIT ANALYSIS WITH WEB CONTROL
+2025-09-04 22:04:34,832 - __main__ - INFO - ============================================================
+2025-09-04 22:04:34,832 - __main__ - INFO - Session ID: 20250904_220434
+2025-09-04 22:04:34,832 - __main__ - INFO - ✓ Using YOLO model: ML_models/best.pt
+2025-09-04 22:04:47,162 - __main__ - INFO - ✓ Connected to Oak Thermal device at 169.254.1.222
+2025-09-04 22:04:47,162 - __main__ - INFO - Detecting cameras...
+2025-09-04 22:04:47,167 - __main__ - INFO -   - IMX462 on socket CAM_A
+2025-09-04 22:04:47,167 - __main__ - INFO -   - TINY1C on socket CAM_E
+2025-09-04 22:04:47,167 - __main__ - INFO -     ✓ Thermal camera found: 256x192
+2025-09-04 22:04:47,190 - __main__ - INFO - ✓ Camera calibration loaded
+2025-09-04 22:04:47,191 - __main__ - INFO - ✓ Pipeline created
+2025-09-04 22:04:47,616 - __main__ - INFO - ✓ Pipeline started
+2025-09-04 22:04:49,411 - __main__ - INFO - ✓ YOLO model loaded: ML_models/best.pt
+2025-09-04 22:04:49,411 - __main__ - INFO - Model classes: {0: 'apple', 1: 'grape'}
+2025-09-04 22:04:49,412 - __main__ - INFO - ✓ Starting inference worker thread
+2025-09-04 22:04:49,412 - __main__ - INFO - ✓ Inference service started
+2025-09-04 22:04:49,412 - __main__ - INFO - ✓ All data directories created
+2025-09-04 22:04:49,412 - __main__ - INFO - ✓ CSV file initialized: data/exports/session_20250904_220434/fruit_analysis_log.csv
+2025-09-04 22:04:49,412 - __main__ - INFO - ✓ Enhanced DataLogger initialized - saving to: data/exports/session_20250904_220434
+2025-09-04 22:04:49,416 - __main__ - INFO - ✓ Enhanced web control panel initialized
+2025-09-04 22:04:49,417 - __main__ - INFO - ✓ Enhanced web control panel started at http://localhost:5000
+2025-09-04 22:04:49,417 - __main__ - INFO - ✓ All components initialized successfully
+2025-09-04 22:04:49,417 - __main__ - INFO - ✓ Web Control Panel: http://localhost:5000
+2025-09-04 22:04:49,417 - __main__ - INFO - Starting enhanced web server...
+2025-09-04 22:04:49,417 - __main__ - INFO - Local access: http://localhost:5000
+2025-09-04 22:04:49,417 - __main__ - INFO - ✓ Live monitoring thread started
+2025-09-04 22:04:49,417 - __main__ - INFO - Remote access: http://127.0.1.1:5000
+2025-09-04 22:04:49,417 - __main__ - INFO - 🌐 System ready - use web control panel to start analysis
+2025-09-04 22:04:49,418 - __main__ - INFO -    Web Panel: http://localhost:5000
+2025-09-04 22:04:49,419 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.27.119.126:5000
+2025-09-04 22:04:49,419 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-04 22:04:53,038 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:04:53] "GET / HTTP/1.1" 200 -
+2025-09-04 22:04:53,092 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:04:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:04:55,116 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:04:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:04:57,123 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:04:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:04:59,150 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:04:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:01,119 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:03,152 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:05,124 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:07,106 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:09,117 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:11,113 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:13,144 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:15,116 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:16,045 - __main__ - INFO - [LoRa Test] Testing serial connection...
+2025-09-04 22:05:17,114 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:18,246 - __main__ - INFO - [LoRa Test] Serial test result: Serial connection successful
+2025-09-04 22:05:18,246 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:18] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-04 22:05:19,111 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:21,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:23,110 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:25,112 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:27,106 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:29,145 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:31,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:33,111 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:35,208 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:37,172 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:37,997 - __main__ - INFO - [LoRa Test] Testing LoRa initialization...
+2025-09-04 22:05:39,109 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:41,113 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:43,113 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:45,119 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:47,118 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:49,110 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:49,199 - __main__ - INFO - [LoRa Test] LoRa initialization successful
+2025-09-04 22:05:49,199 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:49] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-04 22:05:51,949 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:53,117 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:55,105 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:57,121 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:05:59,110 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:05:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:01,110 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:01,349 - __main__ - INFO - [LoRa Test] Testing network join...
+2025-09-04 22:06:03,158 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:05,113 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:07,709 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:09,609 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:11,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:13,710 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:15,706 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:17,708 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:19,708 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:21,710 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:23,711 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:25,109 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:26,554 - __main__ - INFO - [LoRa Test] Network join successful
+2025-09-04 22:06:26,555 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:26] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-04 22:06:27,112 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:29,726 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:31,712 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:33,713 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:35,726 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:37,712 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:39,721 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:41,716 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:43,746 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:45,713 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:47,712 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:49,718 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:51,726 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:53,715 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:55,720 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:57,703 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:06:59,746 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:06:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:01,711 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:03,723 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:05,713 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:07,748 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:09,730 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:11,712 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:13,725 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:15,723 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:17,711 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:19,715 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:21,722 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:23,703 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:25,713 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:27,714 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:40,792 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:40] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:41,111 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:43,149 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:44,520 - __main__ - INFO - [LoRa Test] Sending dummy data: basic
+2025-09-04 22:07:45,113 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:47,108 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:49,112 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:51,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:53,715 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:55,119 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:57,789 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:07:59,724 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:07:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:01,714 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:03,713 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:05,705 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:07,712 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:09,712 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:11,707 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:11,925 - __main__ - WARNING - [LoRa Test] Failed to send dummy data: +MSGHEX: Start
++MSGHEX: FPENDING
++MSGHEX: RXWIN1, RSSI -14, SNR 10.0
++MSGHEX: Done
+2025-09-04 22:08:11,925 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:11] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-04 22:08:13,701 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:15,714 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:17,711 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:19,710 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:21,717 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:23,737 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:25,715 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:27,706 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:29,704 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:31,744 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:33,716 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:35,714 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:37,707 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:39,709 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:41,714 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:43,707 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:45,715 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:47,708 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:49,717 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:51,718 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:08:53,708 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:08:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:09:42,854 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:09:42] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:10:42,860 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:10:42] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:10:55,141 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:10:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:10:57,143 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:10:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:10:59,119 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:10:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:01,168 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:03,117 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:05,114 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:07,116 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:09,158 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:11,118 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:13,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:15,125 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:17,145 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:19,130 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:21,122 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:23,156 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:25,161 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:27,118 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:29,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:31,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:33,149 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:35,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:37,114 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:39,117 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:41,117 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:43,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:45,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:47,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:49,123 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:51,138 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:53,149 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:55,133 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:56,692 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:56] "POST /api/toggle_feed HTTP/1.1" 200 -
+2025-09-04 22:11:56,730 - __main__ - INFO - Processing frame 1 for fruit detection...
+2025-09-04 22:11:56,943 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:56] "GET /api/video_feed?t=1757049183876 HTTP/1.1" 200 -
+2025-09-04 22:11:57,112 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:11:59,143 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:11:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:00,090 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-09-04 22:12:00,291 - __main__ - INFO - Processing frame 2 for fruit detection...
+2025-09-04 22:12:01,112 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:01,465 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:01] "POST /api/toggle_feed HTTP/1.1" 200 -
+2025-09-04 22:12:01,611 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-09-04 22:12:01,812 - __main__ - INFO - Processing frame 3 for fruit detection...
+2025-09-04 22:12:03,090 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-09-04 22:12:03,114 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:05,116 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:07,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:09,125 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:11,122 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:13,117 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:15,124 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:17,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:19,120 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:21,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:23,117 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:25,140 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:27,136 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:29,116 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:31,115 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:33,130 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:35,134 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:37,117 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:39,112 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:41,151 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:43,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:45,123 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:47,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:49,158 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:51,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:53,118 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:55,118 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:57,152 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:12:59,143 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:12:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:01,120 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:03,157 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:05,159 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:07,124 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:09,121 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:11,121 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:13,134 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:15,131 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:17,152 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:19,221 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:21,192 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:23,155 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:25,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:27,143 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:29,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:31,153 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:33,139 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:35,123 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:37,134 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:39,148 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:41,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:43,114 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:45,138 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:47,166 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:49,135 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:51,115 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:53,144 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:55,156 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:57,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:13:59,125 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:13:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:01,121 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:03,202 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:05,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:07,125 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:09,124 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:11,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:13,141 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:15,135 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:17,141 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:19,194 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:21,156 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:23,122 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:25,130 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:27,125 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:29,146 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:31,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:33,124 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:35,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:37,136 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:39,121 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:41,124 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:43,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:45,119 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:47,118 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:49,118 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:51,123 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:53,116 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:55,121 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:57,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:14:59,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:14:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:01,119 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:03,143 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:05,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:07,140 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:09,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:11,155 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:13,119 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:15,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:17,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:19,123 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:21,116 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:23,120 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:25,138 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:27,117 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:29,135 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:31,124 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:33,118 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:35,121 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:37,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:39,154 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:41,814 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:43,739 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:45,727 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:47,719 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:49,726 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:51,728 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:53,726 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:55,717 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:57,721 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:15:59,721 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:15:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:01,733 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:03,712 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:05,726 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:07,717 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:09,740 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:11,715 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:13,714 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:15,722 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:17,739 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:19,713 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:21,726 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:23,719 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:25,731 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:27,715 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:29,722 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:31,720 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:33,726 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:35,751 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:37,721 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:39,736 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:16:42,815 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:16:42] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:17:42,824 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:17:42] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:18:42,830 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:18:42] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:19:42,846 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:19:42] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:20:42,846 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:20:42] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:11,171 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:13,162 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:15,130 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:17,133 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:19,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:19,822 - __main__ - INFO - [LoRa Test] Sending dummy data: color_test
+2025-09-04 22:21:21,138 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:23,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:25,147 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:27,142 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:29,123 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:31,172 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:33,122 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:34,072 - __main__ - INFO - [LoRa Test] Sending dummy data: full_test
+2025-09-04 22:21:35,146 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:37,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:39,179 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:41,155 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:43,123 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:45,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:47,124 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:49,139 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:51,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:53,138 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:55,029 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:55] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-04 22:21:55,156 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:57,145 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:21:59,121 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:21:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:01,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:03,145 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:03,477 - __main__ - WARNING - [LoRa Test] Failed to send dummy data: +MSGHEX: Please join network first
+2025-09-04 22:22:03,477 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:03] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-04 22:22:05,125 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:07,130 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:09,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:11,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:13,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:15,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:17,125 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:19,134 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:21,157 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:23,135 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:25,130 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:25,651 - __main__ - INFO - [LoRa Test] Testing network join...
+2025-09-04 22:22:27,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:29,151 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:31,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:33,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:35,145 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:37,157 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:39,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:41,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:43,124 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:45,160 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:47,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:48,855 - __main__ - INFO - [LoRa Test] Network join successful
+2025-09-04 22:22:48,856 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:48] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-04 22:22:49,138 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:51,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:53,165 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:53,484 - __main__ - INFO - [LoRa Test] Sending dummy data: color_test
+2025-09-04 22:22:55,144 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:57,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:22:59,131 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:22:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:01,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:03,144 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:05,130 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:07,145 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:09,134 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:11,144 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:13,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:15,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:17,130 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:19,158 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:21,136 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:22,889 - __main__ - WARNING - [LoRa Test] Failed to send dummy data: +MSGHEX: Please join network first
+2025-09-04 22:23:22,890 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:22] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-04 22:23:23,138 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:25,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:27,164 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:29,134 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:31,123 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:33,133 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:35,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:37,140 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:39,143 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:41,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:42,282 - __main__ - INFO - [LoRa Test] Testing network join...
+2025-09-04 22:23:43,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:45,138 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:47,124 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:49,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:51,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:53,138 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:55,139 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:57,136 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:23:59,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:23:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:01,141 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:03,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:04,996 - __main__ - INFO - [LoRa Test] Sending dummy data: basic
+2025-09-04 22:24:05,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:07,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:09,157 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:11,155 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:13,135 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:15,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:17,133 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:17,488 - __main__ - WARNING - [LoRa Test] Network join failed
+2025-09-04 22:24:17,489 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:17] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-04 22:24:19,136 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:21,135 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:23,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:25,125 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:27,149 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:29,125 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:31,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:33,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:34,401 - __main__ - WARNING - [LoRa Test] Failed to send dummy data: +MSGHEX: Please join network first
+2025-09-04 22:24:34,401 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:34] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-04 22:24:35,147 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:37,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:39,124 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:41,130 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:43,152 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:45,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:47,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:49,125 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:51,163 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:52,252 - __main__ - INFO - [LoRa Test] Testing LoRa initialization...
+2025-09-04 22:24:53,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:55,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:57,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:24:59,161 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:24:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:01,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:03,144 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:03,454 - __main__ - INFO - [LoRa Test] LoRa initialization successful
+2025-09-04 22:25:03,454 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:03] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-04 22:25:05,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:07,147 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:09,131 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:11,125 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:13,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:13,276 - __main__ - INFO - [LoRa Test] Testing network join...
+2025-09-04 22:25:15,188 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:17,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:19,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:21,135 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:23,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:25,139 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:27,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:29,133 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:31,181 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:33,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:35,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:37,134 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:38,481 - __main__ - INFO - [LoRa Test] Network join successful
+2025-09-04 22:25:38,481 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:38] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-04 22:25:39,140 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:41,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:43,135 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:45,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:47,144 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:49,155 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:51,141 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:53,133 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:55,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:57,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:25:58,668 - __main__ - INFO - [LoRa Test] Sending dummy data: basic
+2025-09-04 22:25:59,135 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:25:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:01,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:03,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:05,147 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:07,135 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:09,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:11,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:13,150 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:15,156 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:17,143 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:19,165 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:21,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:23,166 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:25,149 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:26,073 - __main__ - WARNING - [LoRa Test] Failed to send dummy data: +MSGHEX: Start
++MSGHEX: FPENDING
++MSGHEX: RXWIN1, RSSI -15, SNR 11.0
++MSGHEX: Done
+2025-09-04 22:26:26,074 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:26] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-04 22:26:27,131 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:29,134 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:31,159 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:33,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:35,138 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:37,094 - __main__ - INFO - [LoRa Test] Sending dummy data: full_test
+2025-09-04 22:26:37,152 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:39,127 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:41,134 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:43,134 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:45,143 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:47,139 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:49,191 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:51,154 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:53,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:55,133 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:57,162 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:26:59,138 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:26:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:01,135 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:03,152 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:04,499 - __main__ - WARNING - [LoRa Test] Failed to send dummy data: +MSGHEX: Start
++MSGHEX: FPENDING
++MSGHEX: RXWIN1, RSSI -14, SNR 9.0
++MSGHEX: Done
+2025-09-04 22:27:04,500 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:04] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-04 22:27:05,142 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:07,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:09,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:11,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:13,159 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:15,147 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:17,133 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:19,176 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:21,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:23,152 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:25,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:27,134 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:29,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:31,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:33,141 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:35,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:37,130 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:39,158 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:41,135 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:43,149 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:45,140 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:47,173 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:49,134 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:51,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:53,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:55,198 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:57,142 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:27:59,146 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:27:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:01,140 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:03,130 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:05,243 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:07,134 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:09,131 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:11,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:13,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:15,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:17,128 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:19,131 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:21,150 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:23,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:25,130 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:27,151 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:29,168 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:31,140 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:33,177 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:35,144 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:37,177 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:39,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:41,130 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:43,133 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:45,175 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:47,133 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:49,133 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:51,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:53,169 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:55,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:57,139 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:28:59,152 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:28:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:01,140 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:03,145 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:05,145 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:07,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:09,134 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:11,152 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:13,138 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:15,136 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:17,146 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:19,185 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:21,126 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:23,129 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:25,136 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:27,170 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:29,167 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:31,158 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:33,140 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:35,182 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:37,148 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:39,136 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:41,141 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:43,132 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:45,139 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:47,147 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:49,133 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:51,143 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:53,142 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:55,134 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:57,144 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:29:59,146 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:29:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:30:01,157 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:30:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:30:03,155 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:30:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:30:05,140 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:30:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:30:07,130 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:30:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:30:09,158 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:30:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:30:11,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:30:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:30:13,135 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:30:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:30:15,140 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:30:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:30:17,178 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:30:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:30:19,141 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:30:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:30:21,137 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:30:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-04 22:30:22,500 - __main__ - INFO - Received interrupt signal
+2025-09-04 22:30:23,159 - werkzeug - INFO - 10.27.119.39 - - [04/Sep/2025 22:30:23] "GET /api/status HTTP/1.1" 200 -

@@ -319,22 +319,53 @@ class InferenceService:
             fst_data = None
             color_data = None
             
+            # Create mask for analysis (use segmentation mask or create from bounding box)
+            analysis_mask = None
             if segmentation_mask is not None:
+                # Use segmentation mask if available
+                mask_resized = cv2.resize(segmentation_mask.astype(np.uint8), 
+                                        (INFERENCE_SIZE, INFERENCE_SIZE))
+                analysis_mask = (mask_resized > 0.5).astype(np.uint8) * 255
+                self.logger.debug(f"Using segmentation mask for {class_name} analysis")
+            else:
+                # Create rectangular mask from bounding box
+                analysis_mask = np.zeros((INFERENCE_SIZE, INFERENCE_SIZE), dtype=np.uint8)
+                # Scale bounding box to inference size
+                scale_factor = INFERENCE_SIZE / max(rgb_frame.shape[0], rgb_frame.shape[1])
+                bbox_x1 = int(x1 * scale_factor)
+                bbox_y1 = int(y1 * scale_factor)
+                bbox_x2 = int(x2 * scale_factor)
+                bbox_y2 = int(y2 * scale_factor)
+                
+                # Ensure coordinates are within bounds
+                bbox_x1 = max(0, min(bbox_x1, INFERENCE_SIZE-1))
+                bbox_y1 = max(0, min(bbox_y1, INFERENCE_SIZE-1))
+                bbox_x2 = max(bbox_x1+1, min(bbox_x2, INFERENCE_SIZE))
+                bbox_y2 = max(bbox_y1+1, min(bbox_y2, INFERENCE_SIZE))
+                
+                analysis_mask[bbox_y1:bbox_y2, bbox_x1:bbox_x2] = 255
+                self.logger.debug(f"Created bounding box mask for {class_name}: {bbox_x1},{bbox_y1} to {bbox_x2},{bbox_y2}")
+            
+            if analysis_mask is not None:
                 try:
-                    # Create individual fruit mask for analysis
-                    individual_mask = np.zeros((INFERENCE_SIZE, INFERENCE_SIZE), dtype=np.uint8)
-                    mask_resized = cv2.resize(segmentation_mask.astype(np.uint8), 
-                                            (INFERENCE_SIZE, INFERENCE_SIZE))
-                    individual_mask = (mask_resized > 0.5).astype(np.uint8)
-                    
                     # FST estimation
-                    fst_data = self.fst_estimator.estimate_fst(individual_mask, thermal_frame)
+                    fst_data = self.fst_estimator.estimate_fst(analysis_mask, thermal_frame)
                     
-                    # Color quantification
-                    color_data = self.color_quantifier.process_fruit_image(rgb_frame, individual_mask)
+                    # Color quantification with proper mask
+                    color_data = self.color_quantifier.process_fruit_image(rgb_frame, analysis_mask, class_name)
+                    
+                    # Log color analysis results for debugging
+                    if color_data:
+                        total_coverage = color_data.red_percent + color_data.yellow_percent + color_data.green_percent
+                        self.logger.info(f"Color analysis for {class_name}: R={color_data.red_percent:.1f}% Y={color_data.yellow_percent:.1f}% G={color_data.green_percent:.1f}% (total={total_coverage:.1f}%)")
+                        
+                        if total_coverage < 10.0:
+                            self.logger.warning(f"Low color coverage ({total_coverage:.1f}%) for {class_name} - check mask quality")
                     
                 except Exception as e:
-                    self.logger.error(f"Error in FST/Color analysis: {e}")
+                    self.logger.error(f"Error in FST/Color analysis for {class_name}: {e}")
+                    import traceback
+                    self.logger.error(traceback.format_exc())
             
             return FruitDetection(
                 bbox=(x1, y1, x2, y2),

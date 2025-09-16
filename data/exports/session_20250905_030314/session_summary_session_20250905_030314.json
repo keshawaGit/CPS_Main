@@ -1,0 +1,61 @@
+{
+  "session_id": "session_20250905_030314",
+  "start_time": "2025-09-05T03:03:14.452037",
+  "end_time": "2025-09-05T03:03:50.813080",
+  "duration_seconds": 36.36,
+  "captures_completed": 0,
+  "successful_transmissions": 0,
+  "failed_transmissions": 0,
+  "configuration_used": {
+    "capture_settings": {
+      "total_captures": 3,
+      "interval_seconds": 5,
+      "warmup_time": 2,
+      "capture_timeout": 30,
+      "description": "Test configuration for main.py validation"
+    },
+    "camera_settings": {
+      "confidence_threshold": 0.7,
+      "depth_plane": 823,
+      "rgb_weight": 0.4,
+      "thermal_weight": 0.6,
+      "fps": 15.0,
+      "resolution": "1080p",
+      "poe_ip": "169.254.1.222"
+    },
+    "analysis_settings": {
+      "save_images": true,
+      "save_thermal_data": true,
+      "create_annotated_images": true,
+      "enable_fst_analysis": true,
+      "enable_color_analysis": true
+    },
+    "lora_settings": {
+      "enable_transmission": true,
+      "transmission_port": 1,
+      "retry_failed": true,
+      "max_retries": 2
+    },
+    "camera_controls": {
+      "auto_exposure": true,
+      "exposure_time": 8000,
+      "iso_sensitivity": 400,
+      "auto_focus": true,
+      "focus_position": 130,
+      "auto_white_balance": true,
+      "white_balance_temperature": 4000,
+      "brightness": 0,
+      "contrast": 0,
+      "saturation": 0,
+      "sharpness": 0,
+      "anti_banding_mode": "60Hz"
+    },
+    "system_settings": {
+      "max_processing_time": 180,
+      "cpu_threshold": 85,
+      "memory_threshold": 85,
+      "temperature_threshold": 70,
+      "enable_system_monitoring": true
+    }
+  }
+}

@@ -1,0 +1,143 @@
+2025-09-05 00:29:12,816 - __main__ - INFO - ✓ Loaded configuration from config/scheduled_analysis.json
+2025-09-05 00:29:12,817 - __main__ - INFO - ============================================================
+2025-09-05 00:29:12,817 - __main__ - INFO - 🍎 SCHEDULED FRUIT ANALYSIS WITH WEB CONTROL
+2025-09-05 00:29:12,817 - __main__ - INFO - ============================================================
+2025-09-05 00:29:12,817 - __main__ - INFO - Session ID: 20250905_002912
+2025-09-05 00:29:12,817 - __main__ - INFO - ✓ Using YOLO model: ML_models/best.pt
+2025-09-05 00:29:26,166 - __main__ - INFO - ✓ Connected to Oak Thermal device at 169.254.1.222
+2025-09-05 00:29:26,167 - __main__ - INFO - Detecting cameras...
+2025-09-05 00:29:26,171 - __main__ - INFO -   - IMX462 on socket CAM_A
+2025-09-05 00:29:26,172 - __main__ - INFO -   - TINY1C on socket CAM_E
+2025-09-05 00:29:26,172 - __main__ - INFO -     ✓ Thermal camera found: 256x192
+2025-09-05 00:29:26,196 - __main__ - INFO - ✓ Camera calibration loaded
+2025-09-05 00:29:26,196 - __main__ - INFO - ✓ Pipeline created
+2025-09-05 00:29:26,623 - __main__ - INFO - ✓ Pipeline started
+2025-09-05 00:29:28,434 - __main__ - INFO - ✓ YOLO model loaded: ML_models/best.pt
+2025-09-05 00:29:28,434 - __main__ - INFO - Model classes: {0: 'apple', 1: 'grape'}
+2025-09-05 00:29:28,434 - __main__ - INFO - ✓ Starting inference worker thread
+2025-09-05 00:29:28,435 - __main__ - INFO - ✓ Inference service started
+2025-09-05 00:29:28,435 - __main__ - INFO - ✓ All data directories created
+2025-09-05 00:29:28,435 - __main__ - INFO - ✓ CSV file initialized: data/exports/session_20250905_002912/fruit_analysis_log.csv
+2025-09-05 00:29:28,435 - __main__ - INFO - ✓ Enhanced DataLogger initialized - saving to: data/exports/session_20250905_002912
+2025-09-05 00:29:28,440 - __main__ - INFO - ✓ Enhanced web control panel initialized
+2025-09-05 00:29:28,440 - __main__ - INFO - ✓ Inference service connected to web panel: True
+2025-09-05 00:29:28,440 - __main__ - INFO - ✓ Auto LoRa initial status: False
+2025-09-05 00:29:28,440 - __main__ - INFO - ✓ Enhanced web control panel started at http://localhost:5000
+2025-09-05 00:29:28,440 - __main__ - INFO - ✓ All components initialized successfully
+2025-09-05 00:29:28,440 - __main__ - INFO - ✓ Web Control Panel: http://localhost:5000
+2025-09-05 00:29:28,441 - __main__ - INFO - Starting enhanced web server...
+2025-09-05 00:29:28,441 - __main__ - INFO - ✓ Live monitoring thread started
+2025-09-05 00:29:28,441 - __main__ - INFO - Local access: http://localhost:5000
+2025-09-05 00:29:28,441 - __main__ - INFO - 🌐 System ready - use web control panel to start analysis
+2025-09-05 00:29:28,441 - __main__ - INFO - Remote access: http://127.0.1.1:5000
+2025-09-05 00:29:28,441 - __main__ - INFO -    Web Panel: http://localhost:5000
+2025-09-05 00:29:28,442 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.27.119.126:5000
+2025-09-05 00:29:28,442 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-05 00:29:28,961 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:28] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:29:29,786 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:29] "GET / HTTP/1.1" 200 -
+2025-09-05 00:29:29,824 - __main__ - INFO - Control action received: auto_lora_status with params: {}
+2025-09-05 00:29:29,825 - __main__ - INFO - Auto LoRa status request: inference_service=True
+2025-09-05 00:29:29,825 - __main__ - INFO - LoRa action result: {'success': True, 'enabled': False, 'message': 'Auto LoRa is disabled'}
+2025-09-05 00:29:29,825 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:29] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-05 00:29:29,833 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:29:31,842 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:29:33,852 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:29:35,843 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:29:37,842 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:29:39,857 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:29:41,840 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:29:43,838 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:29:45,749 - __main__ - INFO - Control action received: auto_lora_toggle with params: {'enabled': True}
+2025-09-05 00:29:45,749 - __main__ - INFO - Auto LoRa toggle request: enabled=True, inference_service=True
+2025-09-05 00:29:45,750 - __main__ - INFO - Automatic LoRa transmission enabled
+2025-09-05 00:29:45,750 - __main__ - INFO - LoRa action result: {'success': True, 'message': 'Auto LoRa transmission enabled', 'enabled': True}
+2025-09-05 00:29:45,750 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:45] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-05 00:29:45,837 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:29:47,909 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:29:49,860 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:29:51,271 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:51] "POST /api/toggle_feed HTTP/1.1" 200 -
+2025-09-05 00:29:51,378 - __main__ - INFO - Processing frame 1 for fruit detection...
+2025-09-05 00:29:51,511 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:51] "GET /api/video_feed?t=1757057458403 HTTP/1.1" 200 -
+2025-09-05 00:29:51,848 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:29:53,215 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:53] "POST /api/update_view HTTP/1.1" 200 -
+2025-09-05 00:29:53,855 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:29:54,774 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-09-05 00:29:54,974 - __main__ - INFO - Processing frame 2 for fruit detection...
+2025-09-05 00:29:55,878 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:29:56,248 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-09-05 00:29:56,452 - __main__ - INFO - Processing frame 3 for fruit detection...
+2025-09-05 00:29:57,780 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-09-05 00:29:57,843 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:29:59,843 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:29:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:01,840 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:02,208 - __main__ - INFO - FST: 30.253713607788086, Range: 20.1328125-32.78125
+2025-09-05 00:30:02,210 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 84.19%
+2025-09-05 00:30:03,871 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:05,838 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:07,852 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:09,842 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:11,839 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:13,859 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:15,848 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:17,837 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:19,846 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:21,847 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:23,850 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:25,844 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:27,842 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:29,617 - __main__ - INFO - ✅ Auto LoRa sent for apple (ID: AUTO_20250905_003002_00)
+2025-09-05 00:30:29,841 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:31,835 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:32,150 - __main__ - INFO - FST: 30.197053909301758, Range: 20.28125-32.71875
+2025-09-05 00:30:32,151 - __main__ - INFO - Color distribution - Red: 0.00%, Yellow: 0.00%, Green: 83.48%
+2025-09-05 00:30:33,861 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:35,843 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:37,889 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:39,839 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:41,851 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:43,848 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:45,898 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:47,853 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:49,839 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:51,842 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:53,872 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:55,850 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:57,839 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:30:59,560 - __main__ - INFO - ✅ Auto LoRa sent for apple (ID: AUTO_20250905_003032_00)
+2025-09-05 00:30:59,840 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:30:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:01,837 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:03,836 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:05,851 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:07,845 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:09,943 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:11,863 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:13,834 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:15,199 - __main__ - INFO - Control action received: auto_lora_toggle with params: {'enabled': False}
+2025-09-05 00:31:15,200 - __main__ - INFO - Auto LoRa toggle request: enabled=False, inference_service=True
+2025-09-05 00:31:15,200 - __main__ - INFO - Automatic LoRa transmission disabled
+2025-09-05 00:31:15,200 - __main__ - INFO - LoRa action result: {'success': True, 'message': 'Auto LoRa transmission disabled', 'enabled': False}
+2025-09-05 00:31:15,200 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:15] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-05 00:31:15,842 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:17,848 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:19,846 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:21,841 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:23,843 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:25,847 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:27,890 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:29,847 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:31,845 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:33,854 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:35,839 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:37,846 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:39,847 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:41,845 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:43,848 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:44,982 - __main__ - INFO - Received interrupt signal
+2025-09-05 00:31:45,451 - __main__ - INFO - ✓ Inference worker thread stopped
+2025-09-05 00:31:45,452 - __main__ - INFO - ✓ Inference service stopped
+2025-09-05 00:31:45,851 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 00:31:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 00:31:46,278 - __main__ - INFO - ✓ Camera service closed
+2025-09-05 00:31:46,278 - __main__ - INFO - ✓ Cleanup completed

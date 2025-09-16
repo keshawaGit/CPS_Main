@@ -1,0 +1,57 @@
+============================================================
+SCHEDULED FRUIT ANALYSIS SESSION REPORT
+============================================================
+Session ID: 20250814_000833
+Generated: 2025-08-14 00:17:25
+
+SESSION SUMMARY
+------------------------------
+Total captures planned: 5
+Successful captures: 5
+Success rate: 100.0%
+Total session time: 240.2 seconds
+
+DETECTION SUMMARY
+------------------------------
+Total fruits detected: 1
+Apples: 1
+Grapes: 0
+Average per capture: 0.2
+
+FST ANALYSIS
+------------------------------
+FST measurements: 1
+Average FST: 22.54°C
+FST range: 22.54°C - 22.54°C
+Standard deviation: 0.00°C
+
+COLOR ANALYSIS
+------------------------------
+Red: 0.0% ± 0.0%
+Yellow: 0.0% ± 0.0%
+Green: 0.0% ± 0.0%
+
+CAPTURE DETAILS
+------------------------------
+Capture 1: 2025-08-14 00:13:25.532846
+  Detections: 0 (0 apples, 0 grapes)
+  Inference: 1254.0ms
+
+Capture 2: 2025-08-14 00:14:25.558013
+  Detections: 1 (1 apples, 0 grapes)
+  Inference: 1273.1ms
+  Images saved: 1
+
+Capture 3: 2025-08-14 00:15:25.594763
+  Detections: 0 (0 apples, 0 grapes)
+  Inference: 1309.1ms
+
+Capture 4: 2025-08-14 00:16:25.631089
+  Detections: 0 (0 apples, 0 grapes)
+  Inference: 1295.2ms
+
+Capture 5: 2025-08-14 00:17:25.659691
+  Detections: 0 (0 apples, 0 grapes)
+  Inference: 1301.0ms
+
+============================================================

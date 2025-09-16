@@ -1,0 +1,115 @@
+2025-09-05 02:59:22,146 - __main__ - INFO - === Starting Scheduled Analysis Session: session_20250905_025922 ===
+2025-09-05 02:59:22,146 - __main__ - INFO - ✓ Configuration loaded from config/scheduled_analysis.json
+2025-09-05 02:59:22,146 - __main__ - INFO - Configuration validated - will capture 3 images
+2025-09-05 02:59:22,146 - __main__ - INFO - 🔧 Initializing services...
+2025-09-05 02:59:22,146 - __main__ - INFO - Initializing camera service...
+2025-09-05 02:59:35,034 - __main__ - INFO - ✓ Connected to Oak Thermal device at 169.254.1.222
+2025-09-05 02:59:35,035 - __main__ - INFO - Detecting cameras...
+2025-09-05 02:59:35,039 - __main__ - INFO -   - IMX462 on socket CAM_A
+2025-09-05 02:59:35,040 - __main__ - INFO -   - TINY1C on socket CAM_E
+2025-09-05 02:59:35,040 - __main__ - INFO -     ✓ Thermal camera found: 256x192
+2025-09-05 02:59:35,063 - __main__ - INFO - ✓ Camera calibration loaded
+2025-09-05 02:59:35,063 - __main__ - INFO - ✓ Pipeline created
+2025-09-05 02:59:35,498 - __main__ - INFO - ✓ Pipeline started
+2025-09-05 02:59:35,498 - __main__ - INFO - Applying saved camera control settings...
+2025-09-05 02:59:35,498 - __main__ - INFO - Auto exposure enabled
+2025-09-05 02:59:35,498 - __main__ - INFO - ✅ Camera control sent: auto_exposure = True
+2025-09-05 02:59:35,498 - __main__ - INFO -   auto_exposure: True
+2025-09-05 02:59:35,498 - __main__ - INFO - Manual exposure: 8000µs, ISO 400
+2025-09-05 02:59:35,498 - __main__ - INFO - ✅ Camera control sent: exposure_time = 8000
+2025-09-05 02:59:35,498 - __main__ - INFO -   exposure_time: 8000
+2025-09-05 02:59:35,499 - __main__ - INFO - Manual exposure: 8000µs, ISO 400
+2025-09-05 02:59:35,499 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 400
+2025-09-05 02:59:35,499 - __main__ - INFO -   iso_sensitivity: 400
+2025-09-05 02:59:35,499 - __main__ - INFO - Auto focus enabled
+2025-09-05 02:59:35,499 - __main__ - INFO - ✅ Camera control sent: auto_focus = True
+2025-09-05 02:59:35,499 - __main__ - INFO -   auto_focus: True
+2025-09-05 02:59:35,499 - __main__ - INFO - Manual focus: position 130
+2025-09-05 02:59:35,499 - __main__ - INFO - ✅ Camera control sent: focus_position = 130
+2025-09-05 02:59:35,499 - __main__ - INFO -   focus_position: 130
+2025-09-05 02:59:35,499 - __main__ - INFO - Auto white balance enabled
+2025-09-05 02:59:35,499 - __main__ - INFO - ✅ Camera control sent: auto_white_balance = True
+2025-09-05 02:59:35,499 - __main__ - INFO -   auto_white_balance: True
+2025-09-05 02:59:35,499 - __main__ - INFO - Manual white balance: 4000K
+2025-09-05 02:59:35,499 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 4000
+2025-09-05 02:59:35,499 - __main__ - INFO -   white_balance_temperature: 4000
+2025-09-05 02:59:35,499 - __main__ - INFO - Brightness: 0
+2025-09-05 02:59:35,500 - __main__ - INFO - ✅ Camera control sent: brightness = 0
+2025-09-05 02:59:35,500 - __main__ - INFO -   brightness: 0
+2025-09-05 02:59:35,500 - __main__ - INFO - Contrast: 0
+2025-09-05 02:59:35,500 - __main__ - INFO - ✅ Camera control sent: contrast = 0
+2025-09-05 02:59:35,500 - __main__ - INFO -   contrast: 0
+2025-09-05 02:59:35,500 - __main__ - INFO - Saturation: 0
+2025-09-05 02:59:35,500 - __main__ - INFO - ✅ Camera control sent: saturation = 0
+2025-09-05 02:59:35,500 - __main__ - INFO -   saturation: 0
+2025-09-05 02:59:35,500 - __main__ - INFO - Sharpness: 0
+2025-09-05 02:59:35,500 - __main__ - INFO - ✅ Camera control sent: sharpness = 0
+2025-09-05 02:59:35,500 - __main__ - INFO -   sharpness: 0
+2025-09-05 02:59:35,500 - __main__ - INFO - Anti-banding: 60Hz
+2025-09-05 02:59:35,500 - __main__ - INFO - ✅ Camera control sent: anti_banding_mode = 60Hz
+2025-09-05 02:59:35,500 - __main__ - INFO -   anti_banding_mode: 60Hz
+2025-09-05 02:59:35,500 - __main__ - INFO - Depth plane set to: 823
+2025-09-05 02:59:35,500 - __main__ - INFO - Initializing inference service...
+2025-09-05 02:59:35,500 - __main__ - INFO - ✓ Found model: /home/thermalcam/CPS_Main2/ML_models/best.pt
+2025-09-05 02:59:37,384 - __main__ - INFO - ✓ YOLO model loaded: /home/thermalcam/CPS_Main2/ML_models/best.pt
+2025-09-05 02:59:37,384 - __main__ - INFO - Model classes: {0: 'apple', 1: 'grape'}
+2025-09-05 02:59:37,384 - __main__ - INFO - ✓ Starting inference worker thread
+2025-09-05 02:59:37,385 - __main__ - INFO - ✓ Inference service started
+2025-09-05 02:59:37,385 - __main__ - INFO - Confidence threshold set to: 0.7
+2025-09-05 02:59:37,385 - __main__ - INFO - Initializing data logger...
+2025-09-05 02:59:37,385 - __main__ - INFO - ✓ All data directories created
+2025-09-05 02:59:37,385 - __main__ - INFO - ✓ CSV file initialized: data/exports/session_20250905_025922/fruit_analysis_log.csv
+2025-09-05 02:59:37,385 - __main__ - INFO - ✓ Enhanced DataLogger initialized - saving to: data/exports/session_20250905_025922
+2025-09-05 02:59:37,385 - __main__ - INFO - ✓ All services initialized successfully
+2025-09-05 02:59:37,385 - __main__ - INFO - 📸 Running capture session...
+2025-09-05 02:59:37,385 - __main__ - INFO - 🚀 Starting capture session: 3 captures, 5s intervals
+2025-09-05 02:59:37,385 - __main__ - INFO - ⏱️  Warmup period: 2 seconds...
+2025-09-05 02:59:39,386 - __main__ - INFO - 
+--- Capture 1/3 ---
+2025-09-05 02:59:39,386 - __main__ - ERROR - System health check failed: 'SystemMonitor' object has no attribute 'get_system_stats'
+2025-09-05 02:59:39,386 - __main__ - INFO - 📸 Capturing frame 1...
+2025-09-05 02:59:39,386 - __main__ - ERROR - Frame capture/analysis failed: 'CameraService' object has no attribute 'capture_frames'
+2025-09-05 02:59:39,386 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/thermalcam/CPS_Main2/main.py", line 214, in capture_and_analyze_frame
+    frame_generator = self.camera_service.capture_frames()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CameraService' object has no attribute 'capture_frames'
+
+2025-09-05 02:59:39,386 - __main__ - ERROR - ❌ Capture 1 failed
+2025-09-05 02:59:39,386 - __main__ - INFO - ⏱️  Waiting 5 seconds until next capture...
+2025-09-05 02:59:44,386 - __main__ - INFO - 
+--- Capture 2/3 ---
+2025-09-05 02:59:44,387 - __main__ - ERROR - System health check failed: 'SystemMonitor' object has no attribute 'get_system_stats'
+2025-09-05 02:59:44,387 - __main__ - INFO - 📸 Capturing frame 2...
+2025-09-05 02:59:44,387 - __main__ - ERROR - Frame capture/analysis failed: 'CameraService' object has no attribute 'capture_frames'
+2025-09-05 02:59:44,387 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/thermalcam/CPS_Main2/main.py", line 214, in capture_and_analyze_frame
+    frame_generator = self.camera_service.capture_frames()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CameraService' object has no attribute 'capture_frames'
+
+2025-09-05 02:59:44,387 - __main__ - ERROR - ❌ Capture 2 failed
+2025-09-05 02:59:44,388 - __main__ - INFO - ⏱️  Waiting 5 seconds until next capture...
+2025-09-05 02:59:49,388 - __main__ - INFO - 
+--- Capture 3/3 ---
+2025-09-05 02:59:49,388 - __main__ - ERROR - System health check failed: 'SystemMonitor' object has no attribute 'get_system_stats'
+2025-09-05 02:59:49,388 - __main__ - INFO - 📸 Capturing frame 3...
+2025-09-05 02:59:49,388 - __main__ - ERROR - Frame capture/analysis failed: 'CameraService' object has no attribute 'capture_frames'
+2025-09-05 02:59:49,388 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/thermalcam/CPS_Main2/main.py", line 214, in capture_and_analyze_frame
+    frame_generator = self.camera_service.capture_frames()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CameraService' object has no attribute 'capture_frames'
+
+2025-09-05 02:59:49,388 - __main__ - ERROR - ❌ Capture 3 failed
+2025-09-05 02:59:49,388 - __main__ - INFO - 🧹 Cleaning up services...
+2025-09-05 02:59:49,989 - __main__ - INFO - ✓ Inference worker thread stopped
+2025-09-05 02:59:49,989 - __main__ - INFO - ✓ Inference service stopped
+2025-09-05 02:59:49,989 - __main__ - ERROR - Cleanup error: 'CameraService' object has no attribute 'cleanup'
+2025-09-05 02:59:49,990 - __main__ - INFO - 📊 Session Summary:
+2025-09-05 02:59:49,990 - __main__ - INFO -    Duration: 27.8s
+2025-09-05 02:59:49,990 - __main__ - INFO -    Captures: 0
+2025-09-05 02:59:49,990 - __main__ - INFO -    LoRa Success: 0
+2025-09-05 02:59:49,990 - __main__ - INFO -    LoRa Failed: 0
+2025-09-05 02:59:49,990 - __main__ - INFO -    Summary saved: data/exports/session_20250905_025922/session_summary_session_20250905_025922.json
+2025-09-05 02:59:49,990 - __main__ - INFO - === Session Complete: session_20250905_025922 ===

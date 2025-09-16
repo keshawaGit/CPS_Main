@@ -1,0 +1,1299 @@
+2025-09-05 02:18:54,593 - __main__ - INFO - ✓ Loaded configuration from config/scheduled_analysis.json
+2025-09-05 02:18:54,593 - __main__ - INFO - ============================================================
+2025-09-05 02:18:54,593 - __main__ - INFO - 🍎 SCHEDULED FRUIT ANALYSIS WITH WEB CONTROL
+2025-09-05 02:18:54,593 - __main__ - INFO - ============================================================
+2025-09-05 02:18:54,593 - __main__ - INFO - Session ID: 20250905_021854
+2025-09-05 02:18:54,593 - __main__ - INFO - ✓ Using YOLO model: ML_models/best.pt
+2025-09-05 02:19:07,930 - __main__ - INFO - ✓ Connected to Oak Thermal device at 169.254.1.222
+2025-09-05 02:19:07,931 - __main__ - INFO - Detecting cameras...
+2025-09-05 02:19:07,935 - __main__ - INFO -   - IMX462 on socket CAM_A
+2025-09-05 02:19:07,935 - __main__ - INFO -   - TINY1C on socket CAM_E
+2025-09-05 02:19:07,936 - __main__ - INFO -     ✓ Thermal camera found: 256x192
+2025-09-05 02:19:07,959 - __main__ - INFO - ✓ Camera calibration loaded
+2025-09-05 02:19:07,959 - __main__ - INFO - ✓ Pipeline created
+2025-09-05 02:19:08,395 - __main__ - INFO - ✓ Pipeline started
+2025-09-05 02:19:10,199 - __main__ - INFO - ✓ YOLO model loaded: ML_models/best.pt
+2025-09-05 02:19:10,199 - __main__ - INFO - Model classes: {0: 'apple', 1: 'grape'}
+2025-09-05 02:19:10,199 - __main__ - INFO - ✓ Starting inference worker thread
+2025-09-05 02:19:10,199 - __main__ - INFO - ✓ Inference service started
+2025-09-05 02:19:10,200 - __main__ - INFO - ✓ All data directories created
+2025-09-05 02:19:10,200 - __main__ - INFO - ✓ CSV file initialized: data/exports/session_20250905_021854/fruit_analysis_log.csv
+2025-09-05 02:19:10,200 - __main__ - INFO - ✓ Enhanced DataLogger initialized - saving to: data/exports/session_20250905_021854
+2025-09-05 02:19:10,205 - __main__ - INFO - ✓ Enhanced web control panel initialized
+2025-09-05 02:19:10,205 - __main__ - INFO - ✓ Inference service connected to web panel: True
+2025-09-05 02:19:10,205 - __main__ - INFO - ✓ Auto LoRa initial status: False
+2025-09-05 02:19:10,205 - __main__ - INFO - ✓ Enhanced web control panel started at http://localhost:5000
+2025-09-05 02:19:10,205 - __main__ - INFO - ✓ All components initialized successfully
+2025-09-05 02:19:10,205 - __main__ - INFO - ✓ Web Control Panel: http://localhost:5000
+2025-09-05 02:19:10,205 - __main__ - INFO - Starting enhanced web server...
+2025-09-05 02:19:10,206 - __main__ - INFO - Local access: http://localhost:5000
+2025-09-05 02:19:10,206 - __main__ - INFO - ✓ Live monitoring thread started
+2025-09-05 02:19:10,206 - __main__ - INFO - Remote access: http://127.0.1.1:5000
+2025-09-05 02:19:10,206 - __main__ - INFO - 🌐 System ready - use web control panel to start analysis
+2025-09-05 02:19:10,206 - __main__ - INFO -    Web Panel: http://localhost:5000
+2025-09-05 02:19:10,207 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.27.119.126:5000
+2025-09-05 02:19:10,207 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-05 02:19:15,319 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:16,622 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:16] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:17,153 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:17] "GET / HTTP/1.1" 200 -
+2025-09-05 02:19:17,200 - __main__ - INFO - Control action received: auto_lora_status with params: {}
+2025-09-05 02:19:17,201 - __main__ - INFO - Auto LoRa status request: inference_service=True
+2025-09-05 02:19:17,201 - __main__ - INFO - LoRa action result: {'success': True, 'enabled': False, 'message': 'Auto LoRa is disabled'}
+2025-09-05 02:19:17,201 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:17] "POST /api/control_action HTTP/1.1" 200 -
+2025-09-05 02:19:17,209 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:19,222 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:21,231 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:23,217 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:24,900 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:24] "POST /api/toggle_feed HTTP/1.1" 200 -
+2025-09-05 02:19:25,005 - __main__ - INFO - Processing frame 1 for fruit detection...
+2025-09-05 02:19:25,131 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:25] "GET /api/video_feed?t=1757064031970 HTTP/1.1" 200 -
+2025-09-05 02:19:25,213 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:27,222 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:27,231 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:27] "POST /api/update_view HTTP/1.1" 200 -
+2025-09-05 02:19:28,325 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-09-05 02:19:28,526 - __main__ - INFO - Processing frame 2 for fruit detection...
+2025-09-05 02:19:29,260 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:29,796 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-09-05 02:19:29,997 - __main__ - INFO - Processing frame 3 for fruit detection...
+2025-09-05 02:19:31,239 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:31,294 - __main__ - INFO - Processed: 0 raw -> 0 valid -> 0 apples, 0 grapes
+2025-09-05 02:19:33,053 - __main__ - INFO - Applying camera preset: sunlight
+2025-09-05 02:19:33,054 - __main__ - INFO - Manual exposure: 8000µs, ISO 400
+2025-09-05 02:19:33,054 - __main__ - INFO - ✅ Camera control sent: auto_exposure = False
+2025-09-05 02:19:33,054 - __main__ - INFO - Manual exposure: 3000µs, ISO 400
+2025-09-05 02:19:33,054 - __main__ - INFO - ✅ Camera control sent: exposure_time = 3000
+2025-09-05 02:19:33,054 - __main__ - INFO - Manual exposure: 3000µs, ISO 150
+2025-09-05 02:19:33,054 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 150
+2025-09-05 02:19:33,054 - __main__ - INFO - Manual focus: position 130
+2025-09-05 02:19:33,055 - __main__ - INFO - ✅ Camera control sent: auto_focus = False
+2025-09-05 02:19:33,055 - __main__ - INFO - Manual focus: position 220
+2025-09-05 02:19:33,055 - __main__ - INFO - ✅ Camera control sent: focus_position = 220
+2025-09-05 02:19:33,055 - __main__ - INFO - Manual white balance: 4000K
+2025-09-05 02:19:33,055 - __main__ - INFO - ✅ Camera control sent: auto_white_balance = False
+2025-09-05 02:19:33,055 - __main__ - INFO - Manual white balance: 5800K
+2025-09-05 02:19:33,055 - __main__ - INFO - ✅ Camera control sent: white_balance_temperature = 5800
+2025-09-05 02:19:33,055 - __main__ - INFO - Brightness: -5
+2025-09-05 02:19:33,057 - __main__ - INFO - ✅ Camera control sent: brightness = -5
+2025-09-05 02:19:33,057 - __main__ - INFO - Contrast: 8
+2025-09-05 02:19:33,057 - __main__ - INFO - ✅ Camera control sent: contrast = 8
+2025-09-05 02:19:33,057 - __main__ - INFO - Saturation: 3
+2025-09-05 02:19:33,057 - __main__ - INFO - ✅ Camera control sent: saturation = 3
+2025-09-05 02:19:33,057 - __main__ - INFO - Sharpness: 3
+2025-09-05 02:19:33,058 - __main__ - INFO - ✅ Camera control sent: sharpness = 3
+2025-09-05 02:19:33,058 - __main__ - INFO - Anti-banding: 60Hz
+2025-09-05 02:19:33,058 - __main__ - INFO - ✅ Camera control sent: anti_banding_mode = 60Hz
+2025-09-05 02:19:33,058 - __main__ - INFO - ✅ Camera preset 'sunlight' applied successfully
+2025-09-05 02:19:33,058 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:33] "POST /api/apply_camera_preset HTTP/1.1" 200 -
+2025-09-05 02:19:33,227 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:35,219 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:37,263 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:38,220 - __main__ - INFO - 🔄 Resetting camera to hardware defaults...
+2025-09-05 02:19:38,221 - __main__ - INFO - ✅ Camera reset to hardware defaults (auto modes enabled)
+2025-09-05 02:19:38,221 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:38] "POST /api/reset_camera_defaults HTTP/1.1" 200 -
+2025-09-05 02:19:39,215 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:41,224 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:43,218 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:45,266 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:47,119 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,120 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,125 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,132 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,137 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,148 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,151 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,175 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,183 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,184 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,185 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,271 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,284 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,294 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,295 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:47,296 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,306 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,334 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,335 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,336 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,338 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,342 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,369 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,371 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,373 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,375 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,382 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,398 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,417 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:47,428 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:47] "POST /api/update_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:49,222 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:51,224 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:53,221 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:53,975 - __main__ - INFO - Manual exposure: 8000µs, ISO 243
+2025-09-05 02:19:53,975 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 243
+2025-09-05 02:19:53,975 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 243
+2025-09-05 02:19:53,975 - __main__ - INFO - Manual exposure: 8000µs, ISO 243
+2025-09-05 02:19:53,975 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 243
+2025-09-05 02:19:53,975 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 243
+2025-09-05 02:19:53,976 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:53] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:53,982 - __main__ - INFO - Manual exposure: 8000µs, ISO 249
+2025-09-05 02:19:53,982 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 249
+2025-09-05 02:19:53,983 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 249
+2025-09-05 02:19:53,986 - __main__ - INFO - Manual exposure: 8000µs, ISO 249
+2025-09-05 02:19:53,986 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 249
+2025-09-05 02:19:53,986 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 249
+2025-09-05 02:19:53,987 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:53] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:53,990 - __main__ - INFO - Manual exposure: 8000µs, ISO 256
+2025-09-05 02:19:53,990 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 256
+2025-09-05 02:19:53,990 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 256
+2025-09-05 02:19:53,990 - __main__ - INFO - Manual exposure: 8000µs, ISO 256
+2025-09-05 02:19:53,990 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 256
+2025-09-05 02:19:53,990 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 256
+2025-09-05 02:19:53,991 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:53] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,010 - __main__ - INFO - Manual exposure: 8000µs, ISO 270
+2025-09-05 02:19:54,011 - __main__ - INFO - Manual exposure: 8000µs, ISO 276
+2025-09-05 02:19:54,011 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 270
+2025-09-05 02:19:54,011 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 276
+2025-09-05 02:19:54,011 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 270
+2025-09-05 02:19:54,011 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 276
+2025-09-05 02:19:54,011 - __main__ - INFO - Manual exposure: 8000µs, ISO 270
+2025-09-05 02:19:54,011 - __main__ - INFO - Manual exposure: 8000µs, ISO 276
+2025-09-05 02:19:54,012 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 276
+2025-09-05 02:19:54,012 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 270
+2025-09-05 02:19:54,012 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 276
+2025-09-05 02:19:54,012 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 270
+2025-09-05 02:19:54,012 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,013 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,021 - __main__ - INFO - Manual exposure: 8000µs, ISO 283
+2025-09-05 02:19:54,021 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 283
+2025-09-05 02:19:54,021 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 283
+2025-09-05 02:19:54,022 - __main__ - INFO - Manual exposure: 8000µs, ISO 283
+2025-09-05 02:19:54,022 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 283
+2025-09-05 02:19:54,022 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 283
+2025-09-05 02:19:54,022 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,034 - __main__ - INFO - Manual exposure: 8000µs, ISO 304
+2025-09-05 02:19:54,035 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 304
+2025-09-05 02:19:54,035 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 304
+2025-09-05 02:19:54,035 - __main__ - INFO - Manual exposure: 8000µs, ISO 304
+2025-09-05 02:19:54,035 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 304
+2025-09-05 02:19:54,035 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 304
+2025-09-05 02:19:54,036 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,048 - __main__ - INFO - Manual exposure: 8000µs, ISO 310
+2025-09-05 02:19:54,048 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 310
+2025-09-05 02:19:54,049 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 310
+2025-09-05 02:19:54,049 - __main__ - INFO - Manual exposure: 8000µs, ISO 310
+2025-09-05 02:19:54,049 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 310
+2025-09-05 02:19:54,049 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 310
+2025-09-05 02:19:54,050 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,136 - __main__ - INFO - Manual exposure: 8000µs, ISO 324
+2025-09-05 02:19:54,136 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 324
+2025-09-05 02:19:54,136 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 324
+2025-09-05 02:19:54,136 - __main__ - INFO - Manual exposure: 8000µs, ISO 324
+2025-09-05 02:19:54,136 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 324
+2025-09-05 02:19:54,136 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 324
+2025-09-05 02:19:54,136 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,137 - __main__ - INFO - Manual exposure: 8000µs, ISO 338
+2025-09-05 02:19:54,138 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 338
+2025-09-05 02:19:54,138 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 338
+2025-09-05 02:19:54,139 - __main__ - INFO - Manual exposure: 8000µs, ISO 338
+2025-09-05 02:19:54,139 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 338
+2025-09-05 02:19:54,139 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 338
+2025-09-05 02:19:54,139 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,152 - __main__ - INFO - Manual exposure: 8000µs, ISO 378
+2025-09-05 02:19:54,153 - __main__ - INFO - Manual exposure: 8000µs, ISO 351
+2025-09-05 02:19:54,153 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 378
+2025-09-05 02:19:54,154 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 378
+2025-09-05 02:19:54,154 - __main__ - INFO - Manual exposure: 8000µs, ISO 378
+2025-09-05 02:19:54,154 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 378
+2025-09-05 02:19:54,154 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 378
+2025-09-05 02:19:54,154 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,154 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 351
+2025-09-05 02:19:54,155 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 351
+2025-09-05 02:19:54,155 - __main__ - INFO - Manual exposure: 8000µs, ISO 351
+2025-09-05 02:19:54,155 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 351
+2025-09-05 02:19:54,156 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 351
+2025-09-05 02:19:54,156 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,163 - __main__ - INFO - Manual exposure: 8000µs, ISO 399
+2025-09-05 02:19:54,163 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 399
+2025-09-05 02:19:54,163 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 399
+2025-09-05 02:19:54,163 - __main__ - INFO - Manual exposure: 8000µs, ISO 399
+2025-09-05 02:19:54,163 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 399
+2025-09-05 02:19:54,163 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 399
+2025-09-05 02:19:54,164 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,171 - __main__ - INFO - Manual exposure: 8000µs, ISO 453
+2025-09-05 02:19:54,173 - __main__ - INFO - Manual exposure: 8000µs, ISO 419
+2025-09-05 02:19:54,173 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 453
+2025-09-05 02:19:54,173 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 419
+2025-09-05 02:19:54,173 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 419
+2025-09-05 02:19:54,173 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 453
+2025-09-05 02:19:54,173 - __main__ - INFO - Manual exposure: 8000µs, ISO 419
+2025-09-05 02:19:54,173 - __main__ - INFO - Manual exposure: 8000µs, ISO 453
+2025-09-05 02:19:54,173 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 419
+2025-09-05 02:19:54,174 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 453
+2025-09-05 02:19:54,174 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 453
+2025-09-05 02:19:54,174 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 419
+2025-09-05 02:19:54,174 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,174 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,187 - __main__ - INFO - Manual exposure: 8000µs, ISO 494
+2025-09-05 02:19:54,189 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 494
+2025-09-05 02:19:54,189 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 494
+2025-09-05 02:19:54,189 - __main__ - INFO - Manual exposure: 8000µs, ISO 494
+2025-09-05 02:19:54,189 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 494
+2025-09-05 02:19:54,189 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 494
+2025-09-05 02:19:54,190 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,192 - __main__ - INFO - Manual exposure: 8000µs, ISO 534
+2025-09-05 02:19:54,192 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 534
+2025-09-05 02:19:54,192 - __main__ - INFO - Manual exposure: 8000µs, ISO 555
+2025-09-05 02:19:54,193 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 534
+2025-09-05 02:19:54,193 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 555
+2025-09-05 02:19:54,193 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 555
+2025-09-05 02:19:54,193 - __main__ - INFO - Manual exposure: 8000µs, ISO 555
+2025-09-05 02:19:54,193 - __main__ - INFO - Manual exposure: 8000µs, ISO 534
+2025-09-05 02:19:54,193 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 555
+2025-09-05 02:19:54,194 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 534
+2025-09-05 02:19:54,194 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 555
+2025-09-05 02:19:54,194 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,194 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 534
+2025-09-05 02:19:54,194 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,212 - __main__ - INFO - Manual exposure: 8000µs, ISO 616
+2025-09-05 02:19:54,213 - __main__ - INFO - Manual exposure: 8000µs, ISO 629
+2025-09-05 02:19:54,213 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 616
+2025-09-05 02:19:54,214 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 629
+2025-09-05 02:19:54,214 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 616
+2025-09-05 02:19:54,214 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 629
+2025-09-05 02:19:54,214 - __main__ - INFO - Manual exposure: 8000µs, ISO 629
+2025-09-05 02:19:54,214 - __main__ - INFO - Manual exposure: 8000µs, ISO 616
+2025-09-05 02:19:54,214 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 629
+2025-09-05 02:19:54,214 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 616
+2025-09-05 02:19:54,214 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 629
+2025-09-05 02:19:54,214 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 616
+2025-09-05 02:19:54,215 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,215 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,220 - __main__ - INFO - Manual exposure: 8000µs, ISO 670
+2025-09-05 02:19:54,220 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 670
+2025-09-05 02:19:54,221 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 670
+2025-09-05 02:19:54,221 - __main__ - INFO - Manual exposure: 8000µs, ISO 670
+2025-09-05 02:19:54,221 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 670
+2025-09-05 02:19:54,221 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 670
+2025-09-05 02:19:54,221 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,236 - __main__ - INFO - Manual exposure: 8000µs, ISO 697
+2025-09-05 02:19:54,236 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 697
+2025-09-05 02:19:54,237 - __main__ - INFO - Manual exposure: 8000µs, ISO 711
+2025-09-05 02:19:54,237 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 697
+2025-09-05 02:19:54,237 - __main__ - INFO - Manual exposure: 8000µs, ISO 697
+2025-09-05 02:19:54,237 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 697
+2025-09-05 02:19:54,237 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 697
+2025-09-05 02:19:54,238 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,238 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 711
+2025-09-05 02:19:54,238 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 711
+2025-09-05 02:19:54,238 - __main__ - INFO - Manual exposure: 8000µs, ISO 711
+2025-09-05 02:19:54,238 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 711
+2025-09-05 02:19:54,238 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 711
+2025-09-05 02:19:54,239 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,250 - __main__ - INFO - Manual exposure: 8000µs, ISO 731
+2025-09-05 02:19:54,251 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 731
+2025-09-05 02:19:54,251 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 731
+2025-09-05 02:19:54,251 - __main__ - INFO - Manual exposure: 8000µs, ISO 731
+2025-09-05 02:19:54,251 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 731
+2025-09-05 02:19:54,251 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 731
+2025-09-05 02:19:54,251 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,266 - __main__ - INFO - Manual exposure: 8000µs, ISO 745
+2025-09-05 02:19:54,267 - __main__ - INFO - Manual exposure: 8000µs, ISO 758
+2025-09-05 02:19:54,267 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 745
+2025-09-05 02:19:54,269 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 758
+2025-09-05 02:19:54,271 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 745
+2025-09-05 02:19:54,271 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 758
+2025-09-05 02:19:54,272 - __main__ - INFO - Manual exposure: 8000µs, ISO 758
+2025-09-05 02:19:54,273 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 758
+2025-09-05 02:19:54,273 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 758
+2025-09-05 02:19:54,272 - __main__ - INFO - Manual exposure: 8000µs, ISO 745
+2025-09-05 02:19:54,273 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,273 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 745
+2025-09-05 02:19:54,274 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 745
+2025-09-05 02:19:54,274 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,276 - __main__ - INFO - Manual exposure: 8000µs, ISO 792
+2025-09-05 02:19:54,279 - __main__ - INFO - Manual exposure: 8000µs, ISO 779
+2025-09-05 02:19:54,279 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 792
+2025-09-05 02:19:54,280 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 779
+2025-09-05 02:19:54,280 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 792
+2025-09-05 02:19:54,280 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 779
+2025-09-05 02:19:54,280 - __main__ - INFO - Manual exposure: 8000µs, ISO 792
+2025-09-05 02:19:54,280 - __main__ - INFO - Manual exposure: 8000µs, ISO 779
+2025-09-05 02:19:54,280 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 792
+2025-09-05 02:19:54,280 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 779
+2025-09-05 02:19:54,280 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 792
+2025-09-05 02:19:54,281 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 779
+2025-09-05 02:19:54,281 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,281 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,287 - __main__ - INFO - Manual exposure: 8000µs, ISO 806
+2025-09-05 02:19:54,287 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 806
+2025-09-05 02:19:54,287 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 806
+2025-09-05 02:19:54,288 - __main__ - INFO - Manual exposure: 8000µs, ISO 806
+2025-09-05 02:19:54,288 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 806
+2025-09-05 02:19:54,288 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 806
+2025-09-05 02:19:54,289 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,307 - __main__ - INFO - Manual exposure: 8000µs, ISO 819
+2025-09-05 02:19:54,308 - __main__ - INFO - Manual exposure: 8000µs, ISO 813
+2025-09-05 02:19:54,309 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 819
+2025-09-05 02:19:54,309 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 813
+2025-09-05 02:19:54,309 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 819
+2025-09-05 02:19:54,309 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 813
+2025-09-05 02:19:54,310 - __main__ - INFO - Manual exposure: 8000µs, ISO 813
+2025-09-05 02:19:54,310 - __main__ - INFO - Manual exposure: 8000µs, ISO 819
+2025-09-05 02:19:54,310 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 813
+2025-09-05 02:19:54,310 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 813
+2025-09-05 02:19:54,311 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 819
+2025-09-05 02:19:54,311 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 819
+2025-09-05 02:19:54,312 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,312 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,313 - __main__ - INFO - Manual exposure: 8000µs, ISO 826
+2025-09-05 02:19:54,314 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 826
+2025-09-05 02:19:54,314 - __main__ - INFO - Manual exposure: 8000µs, ISO 833
+2025-09-05 02:19:54,316 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 826
+2025-09-05 02:19:54,316 - __main__ - INFO - Manual exposure: 8000µs, ISO 826
+2025-09-05 02:19:54,316 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 833
+2025-09-05 02:19:54,316 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 826
+2025-09-05 02:19:54,316 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 833
+2025-09-05 02:19:54,316 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 826
+2025-09-05 02:19:54,317 - __main__ - INFO - Manual exposure: 8000µs, ISO 833
+2025-09-05 02:19:54,317 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:54,317 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 833
+2025-09-05 02:19:54,317 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 833
+2025-09-05 02:19:54,317 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:54] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:19:55,246 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:57,228 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:59,219 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:19:59,588 - __main__ - INFO - Manual exposure: 8000µs, ISO 188
+2025-09-05 02:19:59,588 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 188
+2025-09-05 02:19:59,588 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 188
+2025-09-05 02:19:59,588 - __main__ - INFO - Manual exposure: 8000µs, ISO 188
+2025-09-05 02:19:59,589 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 188
+2025-09-05 02:19:59,589 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 188
+2025-09-05 02:19:59,589 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:19:59] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:01,218 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:03,232 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:05,229 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:07,211 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:08,631 - __main__ - INFO - Manual exposure: 8000µs, ISO 154
+2025-09-05 02:20:08,631 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 154
+2025-09-05 02:20:08,631 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 154
+2025-09-05 02:20:08,631 - __main__ - INFO - Manual exposure: 8000µs, ISO 154
+2025-09-05 02:20:08,631 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 154
+2025-09-05 02:20:08,631 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 154
+2025-09-05 02:20:08,631 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:08] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:08,641 - __main__ - INFO - Manual exposure: 8000µs, ISO 148
+2025-09-05 02:20:08,641 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 148
+2025-09-05 02:20:08,641 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 148
+2025-09-05 02:20:08,641 - __main__ - INFO - Manual exposure: 8000µs, ISO 148
+2025-09-05 02:20:08,642 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 148
+2025-09-05 02:20:08,642 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 148
+2025-09-05 02:20:08,642 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:08] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:08,644 - __main__ - INFO - Manual exposure: 8000µs, ISO 141
+2025-09-05 02:20:08,644 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 141
+2025-09-05 02:20:08,644 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 141
+2025-09-05 02:20:08,644 - __main__ - INFO - Manual exposure: 8000µs, ISO 141
+2025-09-05 02:20:08,645 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 141
+2025-09-05 02:20:08,645 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 141
+2025-09-05 02:20:08,645 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:08] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:08,650 - __main__ - INFO - Manual exposure: 8000µs, ISO 134
+2025-09-05 02:20:08,651 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 134
+2025-09-05 02:20:08,651 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 134
+2025-09-05 02:20:08,651 - __main__ - INFO - Manual exposure: 8000µs, ISO 134
+2025-09-05 02:20:08,651 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 134
+2025-09-05 02:20:08,651 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 134
+2025-09-05 02:20:08,651 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:08] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:08,662 - __main__ - INFO - Manual exposure: 8000µs, ISO 127
+2025-09-05 02:20:08,663 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 127
+2025-09-05 02:20:08,663 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 127
+2025-09-05 02:20:08,663 - __main__ - INFO - Manual exposure: 8000µs, ISO 127
+2025-09-05 02:20:08,663 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 127
+2025-09-05 02:20:08,663 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 127
+2025-09-05 02:20:08,663 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:08] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:08,676 - __main__ - INFO - Manual exposure: 8000µs, ISO 120
+2025-09-05 02:20:08,676 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 120
+2025-09-05 02:20:08,676 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 120
+2025-09-05 02:20:08,676 - __main__ - INFO - Manual exposure: 8000µs, ISO 120
+2025-09-05 02:20:08,676 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 120
+2025-09-05 02:20:08,676 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 120
+2025-09-05 02:20:08,676 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:08] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:08,694 - __main__ - INFO - Manual exposure: 8000µs, ISO 114
+2025-09-05 02:20:08,695 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 114
+2025-09-05 02:20:08,695 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 114
+2025-09-05 02:20:08,695 - __main__ - INFO - Manual exposure: 8000µs, ISO 114
+2025-09-05 02:20:08,696 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 114
+2025-09-05 02:20:08,696 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 114
+2025-09-05 02:20:08,697 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:08] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:08,701 - __main__ - INFO - Manual exposure: 8000µs, ISO 107
+2025-09-05 02:20:08,701 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 107
+2025-09-05 02:20:08,701 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 107
+2025-09-05 02:20:08,701 - __main__ - INFO - Manual exposure: 8000µs, ISO 107
+2025-09-05 02:20:08,701 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 107
+2025-09-05 02:20:08,701 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 107
+2025-09-05 02:20:08,701 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:08] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:08,788 - __main__ - INFO - Manual exposure: 8000µs, ISO 100
+2025-09-05 02:20:08,788 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 100
+2025-09-05 02:20:08,788 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 100
+2025-09-05 02:20:08,788 - __main__ - INFO - Manual exposure: 8000µs, ISO 100
+2025-09-05 02:20:08,788 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 100
+2025-09-05 02:20:08,788 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 100
+2025-09-05 02:20:08,789 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:08] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:09,223 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:09,633 - __main__ - INFO - Manual exposure: 8000µs, ISO 107
+2025-09-05 02:20:09,634 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 107
+2025-09-05 02:20:09,634 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 107
+2025-09-05 02:20:09,634 - __main__ - INFO - Manual exposure: 8000µs, ISO 107
+2025-09-05 02:20:09,634 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 107
+2025-09-05 02:20:09,634 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 107
+2025-09-05 02:20:09,635 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:09] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:09,641 - __main__ - INFO - Manual exposure: 8000µs, ISO 114
+2025-09-05 02:20:09,642 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 114
+2025-09-05 02:20:09,642 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 114
+2025-09-05 02:20:09,642 - __main__ - INFO - Manual exposure: 8000µs, ISO 114
+2025-09-05 02:20:09,642 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 114
+2025-09-05 02:20:09,643 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 114
+2025-09-05 02:20:09,643 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:09] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:09,653 - __main__ - INFO - Manual exposure: 8000µs, ISO 120
+2025-09-05 02:20:09,653 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 120
+2025-09-05 02:20:09,653 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 120
+2025-09-05 02:20:09,653 - __main__ - INFO - Manual exposure: 8000µs, ISO 120
+2025-09-05 02:20:09,653 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 120
+2025-09-05 02:20:09,653 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 120
+2025-09-05 02:20:09,654 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:09] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:09,670 - __main__ - INFO - Manual exposure: 8000µs, ISO 127
+2025-09-05 02:20:09,671 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 127
+2025-09-05 02:20:09,671 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 127
+2025-09-05 02:20:09,671 - __main__ - INFO - Manual exposure: 8000µs, ISO 127
+2025-09-05 02:20:09,671 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 127
+2025-09-05 02:20:09,671 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 127
+2025-09-05 02:20:09,671 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:09] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:09,672 - __main__ - INFO - Manual exposure: 8000µs, ISO 134
+2025-09-05 02:20:09,672 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 134
+2025-09-05 02:20:09,673 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 134
+2025-09-05 02:20:09,673 - __main__ - INFO - Manual exposure: 8000µs, ISO 134
+2025-09-05 02:20:09,673 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 134
+2025-09-05 02:20:09,673 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 134
+2025-09-05 02:20:09,674 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:09] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:09,782 - __main__ - INFO - Manual exposure: 8000µs, ISO 141
+2025-09-05 02:20:09,783 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 141
+2025-09-05 02:20:09,783 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 141
+2025-09-05 02:20:09,783 - __main__ - INFO - Manual exposure: 8000µs, ISO 141
+2025-09-05 02:20:09,783 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 141
+2025-09-05 02:20:09,783 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 141
+2025-09-05 02:20:09,784 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:09] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:11,254 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:13,230 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:15,220 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:17,222 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:18,144 - __main__ - INFO - Manual exposure: 8000µs, ISO 365
+2025-09-05 02:20:18,144 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 365
+2025-09-05 02:20:18,145 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 365
+2025-09-05 02:20:18,145 - __main__ - INFO - Manual exposure: 8000µs, ISO 365
+2025-09-05 02:20:18,145 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 365
+2025-09-05 02:20:18,145 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 365
+2025-09-05 02:20:18,146 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:18] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:19,211 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:21,220 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:21,739 - __main__ - INFO - Manual exposure: 8000µs, ISO 127
+2025-09-05 02:20:21,740 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 127
+2025-09-05 02:20:21,741 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 127
+2025-09-05 02:20:21,741 - __main__ - INFO - Manual exposure: 8000µs, ISO 127
+2025-09-05 02:20:21,741 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 127
+2025-09-05 02:20:21,742 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 127
+2025-09-05 02:20:21,743 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:21] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:23,223 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:25,213 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:26,044 - __main__ - INFO - Manual exposure: 3734µs, ISO 127
+2025-09-05 02:20:26,044 - __main__ - INFO - ✅ Camera control sent: exposure_time = 3734
+2025-09-05 02:20:26,044 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 3734
+2025-09-05 02:20:26,044 - __main__ - INFO - Manual exposure: 3734µs, ISO 127
+2025-09-05 02:20:26,044 - __main__ - INFO - ✅ Camera control sent: exposure_time = 3734
+2025-09-05 02:20:26,044 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 3734
+2025-09-05 02:20:26,045 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:26] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:27,249 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:29,225 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:30,651 - __main__ - INFO - Manual exposure: 1643µs, ISO 127
+2025-09-05 02:20:30,651 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1643
+2025-09-05 02:20:30,651 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 1643
+2025-09-05 02:20:30,651 - __main__ - INFO - Manual exposure: 1643µs, ISO 127
+2025-09-05 02:20:30,651 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1643
+2025-09-05 02:20:30,651 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 1643
+2025-09-05 02:20:30,652 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:30] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:31,226 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:33,210 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:35,283 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:37,262 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:37,314 - __main__ - INFO - Manual exposure: 598µs, ISO 127
+2025-09-05 02:20:37,314 - __main__ - INFO - ✅ Camera control sent: exposure_time = 598
+2025-09-05 02:20:37,314 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 598
+2025-09-05 02:20:37,314 - __main__ - INFO - Manual exposure: 598µs, ISO 127
+2025-09-05 02:20:37,314 - __main__ - INFO - ✅ Camera control sent: exposure_time = 598
+2025-09-05 02:20:37,314 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 598
+2025-09-05 02:20:37,315 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:37] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:37,328 - __main__ - INFO - Manual exposure: 449µs, ISO 127
+2025-09-05 02:20:37,329 - __main__ - INFO - ✅ Camera control sent: exposure_time = 449
+2025-09-05 02:20:37,329 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 449
+2025-09-05 02:20:37,329 - __main__ - INFO - Manual exposure: 449µs, ISO 127
+2025-09-05 02:20:37,330 - __main__ - INFO - ✅ Camera control sent: exposure_time = 449
+2025-09-05 02:20:37,330 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 449
+2025-09-05 02:20:37,330 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:37] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:37,344 - __main__ - INFO - Manual exposure: 300µs, ISO 127
+2025-09-05 02:20:37,344 - __main__ - INFO - ✅ Camera control sent: exposure_time = 300
+2025-09-05 02:20:37,344 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 300
+2025-09-05 02:20:37,344 - __main__ - INFO - Manual exposure: 300µs, ISO 127
+2025-09-05 02:20:37,344 - __main__ - INFO - ✅ Camera control sent: exposure_time = 300
+2025-09-05 02:20:37,344 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 300
+2025-09-05 02:20:37,345 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:37] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:37,364 - __main__ - INFO - Manual exposure: 150µs, ISO 127
+2025-09-05 02:20:37,365 - __main__ - INFO - ✅ Camera control sent: exposure_time = 150
+2025-09-05 02:20:37,365 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 150
+2025-09-05 02:20:37,365 - __main__ - INFO - Manual exposure: 150µs, ISO 127
+2025-09-05 02:20:37,365 - __main__ - INFO - ✅ Camera control sent: exposure_time = 150
+2025-09-05 02:20:37,365 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 150
+2025-09-05 02:20:37,366 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:37] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:37,884 - __main__ - INFO - Manual exposure: 300µs, ISO 127
+2025-09-05 02:20:37,885 - __main__ - INFO - ✅ Camera control sent: exposure_time = 300
+2025-09-05 02:20:37,885 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 300
+2025-09-05 02:20:37,885 - __main__ - INFO - Manual exposure: 300µs, ISO 127
+2025-09-05 02:20:37,885 - __main__ - INFO - ✅ Camera control sent: exposure_time = 300
+2025-09-05 02:20:37,885 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 300
+2025-09-05 02:20:37,886 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:37] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:37,904 - __main__ - INFO - Manual exposure: 598µs, ISO 127
+2025-09-05 02:20:37,904 - __main__ - INFO - Manual exposure: 449µs, ISO 127
+2025-09-05 02:20:37,905 - __main__ - INFO - ✅ Camera control sent: exposure_time = 598
+2025-09-05 02:20:37,905 - __main__ - INFO - ✅ Camera control sent: exposure_time = 449
+2025-09-05 02:20:37,905 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 598
+2025-09-05 02:20:37,905 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 449
+2025-09-05 02:20:37,905 - __main__ - INFO - Manual exposure: 598µs, ISO 127
+2025-09-05 02:20:37,905 - __main__ - INFO - Manual exposure: 449µs, ISO 127
+2025-09-05 02:20:37,905 - __main__ - INFO - ✅ Camera control sent: exposure_time = 598
+2025-09-05 02:20:37,906 - __main__ - INFO - ✅ Camera control sent: exposure_time = 449
+2025-09-05 02:20:37,906 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 598
+2025-09-05 02:20:37,906 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 449
+2025-09-05 02:20:37,906 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:37] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:37,907 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:37] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:37,924 - __main__ - INFO - Manual exposure: 748µs, ISO 127
+2025-09-05 02:20:37,924 - __main__ - INFO - ✅ Camera control sent: exposure_time = 748
+2025-09-05 02:20:37,924 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 748
+2025-09-05 02:20:37,924 - __main__ - INFO - Manual exposure: 748µs, ISO 127
+2025-09-05 02:20:37,925 - __main__ - INFO - ✅ Camera control sent: exposure_time = 748
+2025-09-05 02:20:37,925 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 748
+2025-09-05 02:20:37,925 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:37] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:37,952 - __main__ - INFO - Manual exposure: 897µs, ISO 127
+2025-09-05 02:20:37,952 - __main__ - INFO - ✅ Camera control sent: exposure_time = 897
+2025-09-05 02:20:37,952 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 897
+2025-09-05 02:20:37,952 - __main__ - INFO - Manual exposure: 897µs, ISO 127
+2025-09-05 02:20:37,952 - __main__ - INFO - ✅ Camera control sent: exposure_time = 897
+2025-09-05 02:20:37,953 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 897
+2025-09-05 02:20:37,953 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:37] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:38,011 - __main__ - INFO - Manual exposure: 1046µs, ISO 127
+2025-09-05 02:20:38,011 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1046
+2025-09-05 02:20:38,012 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 1046
+2025-09-05 02:20:38,012 - __main__ - INFO - Manual exposure: 1046µs, ISO 127
+2025-09-05 02:20:38,012 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1046
+2025-09-05 02:20:38,012 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 1046
+2025-09-05 02:20:38,013 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:38] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:39,218 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:41,212 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:42,181 - __main__ - INFO - Manual exposure: 1345µs, ISO 127
+2025-09-05 02:20:42,181 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1345
+2025-09-05 02:20:42,181 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 1345
+2025-09-05 02:20:42,181 - __main__ - INFO - Manual exposure: 1345µs, ISO 127
+2025-09-05 02:20:42,181 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1345
+2025-09-05 02:20:42,181 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 1345
+2025-09-05 02:20:42,182 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:42,229 - __main__ - INFO - Manual exposure: 1196µs, ISO 127
+2025-09-05 02:20:42,229 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1196
+2025-09-05 02:20:42,229 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 1196
+2025-09-05 02:20:42,229 - __main__ - INFO - Manual exposure: 1196µs, ISO 127
+2025-09-05 02:20:42,229 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1196
+2025-09-05 02:20:42,229 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 1196
+2025-09-05 02:20:42,230 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:42,236 - __main__ - INFO - Manual exposure: 1046µs, ISO 127
+2025-09-05 02:20:42,236 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1046
+2025-09-05 02:20:42,237 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 1046
+2025-09-05 02:20:42,237 - __main__ - INFO - Manual exposure: 1046µs, ISO 127
+2025-09-05 02:20:42,237 - __main__ - INFO - ✅ Camera control sent: exposure_time = 1046
+2025-09-05 02:20:42,237 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 1046
+2025-09-05 02:20:42,237 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:42,270 - __main__ - INFO - Manual exposure: 897µs, ISO 127
+2025-09-05 02:20:42,270 - __main__ - INFO - ✅ Camera control sent: exposure_time = 897
+2025-09-05 02:20:42,270 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 897
+2025-09-05 02:20:42,270 - __main__ - INFO - Manual exposure: 897µs, ISO 127
+2025-09-05 02:20:42,270 - __main__ - INFO - ✅ Camera control sent: exposure_time = 897
+2025-09-05 02:20:42,271 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 897
+2025-09-05 02:20:42,271 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:42,390 - __main__ - INFO - Manual exposure: 748µs, ISO 127
+2025-09-05 02:20:42,390 - __main__ - INFO - ✅ Camera control sent: exposure_time = 748
+2025-09-05 02:20:42,390 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 748
+2025-09-05 02:20:42,391 - __main__ - INFO - Manual exposure: 748µs, ISO 127
+2025-09-05 02:20:42,391 - __main__ - INFO - ✅ Camera control sent: exposure_time = 748
+2025-09-05 02:20:42,391 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 748
+2025-09-05 02:20:42,391 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:42,609 - __main__ - INFO - Manual exposure: 598µs, ISO 127
+2025-09-05 02:20:42,609 - __main__ - INFO - ✅ Camera control sent: exposure_time = 598
+2025-09-05 02:20:42,609 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 598
+2025-09-05 02:20:42,609 - __main__ - INFO - Manual exposure: 598µs, ISO 127
+2025-09-05 02:20:42,609 - __main__ - INFO - ✅ Camera control sent: exposure_time = 598
+2025-09-05 02:20:42,609 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 598
+2025-09-05 02:20:42,610 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:42,639 - __main__ - INFO - Manual exposure: 449µs, ISO 127
+2025-09-05 02:20:42,639 - __main__ - INFO - ✅ Camera control sent: exposure_time = 449
+2025-09-05 02:20:42,639 - __main__ - INFO - ✅ Camera parameter updated: exposure_time = 449
+2025-09-05 02:20:42,639 - __main__ - INFO - Manual exposure: 449µs, ISO 127
+2025-09-05 02:20:42,640 - __main__ - INFO - ✅ Camera control sent: exposure_time = 449
+2025-09-05 02:20:42,640 - __main__ - INFO - ✓ Camera parameter updated: exposure_time = 449
+2025-09-05 02:20:42,640 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:42] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:43,218 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:45,236 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:47,215 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:49,227 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:49,415 - __main__ - INFO - Manual exposure: 449µs, ISO 134
+2025-09-05 02:20:49,415 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 134
+2025-09-05 02:20:49,415 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 134
+2025-09-05 02:20:49,415 - __main__ - INFO - Manual exposure: 449µs, ISO 134
+2025-09-05 02:20:49,415 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 134
+2025-09-05 02:20:49,415 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 134
+2025-09-05 02:20:49,415 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,450 - __main__ - INFO - Manual exposure: 449µs, ISO 141
+2025-09-05 02:20:49,450 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 141
+2025-09-05 02:20:49,450 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 141
+2025-09-05 02:20:49,450 - __main__ - INFO - Manual exposure: 449µs, ISO 141
+2025-09-05 02:20:49,450 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 141
+2025-09-05 02:20:49,450 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 141
+2025-09-05 02:20:49,451 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,467 - __main__ - INFO - Manual exposure: 449µs, ISO 148
+2025-09-05 02:20:49,467 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 148
+2025-09-05 02:20:49,467 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 148
+2025-09-05 02:20:49,467 - __main__ - INFO - Manual exposure: 449µs, ISO 148
+2025-09-05 02:20:49,467 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 148
+2025-09-05 02:20:49,467 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 148
+2025-09-05 02:20:49,468 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,480 - __main__ - INFO - Manual exposure: 449µs, ISO 154
+2025-09-05 02:20:49,480 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 154
+2025-09-05 02:20:49,481 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 154
+2025-09-05 02:20:49,481 - __main__ - INFO - Manual exposure: 449µs, ISO 154
+2025-09-05 02:20:49,481 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 154
+2025-09-05 02:20:49,482 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 154
+2025-09-05 02:20:49,482 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,496 - __main__ - INFO - Manual exposure: 449µs, ISO 161
+2025-09-05 02:20:49,497 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 161
+2025-09-05 02:20:49,497 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 161
+2025-09-05 02:20:49,497 - __main__ - INFO - Manual exposure: 449µs, ISO 161
+2025-09-05 02:20:49,497 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 161
+2025-09-05 02:20:49,497 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 161
+2025-09-05 02:20:49,497 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,521 - __main__ - INFO - Manual exposure: 449µs, ISO 168
+2025-09-05 02:20:49,522 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 168
+2025-09-05 02:20:49,522 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 168
+2025-09-05 02:20:49,522 - __main__ - INFO - Manual exposure: 449µs, ISO 168
+2025-09-05 02:20:49,522 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 168
+2025-09-05 02:20:49,522 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 168
+2025-09-05 02:20:49,522 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,537 - __main__ - INFO - Manual exposure: 449µs, ISO 175
+2025-09-05 02:20:49,537 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 175
+2025-09-05 02:20:49,537 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 175
+2025-09-05 02:20:49,537 - __main__ - INFO - Manual exposure: 449µs, ISO 175
+2025-09-05 02:20:49,538 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 175
+2025-09-05 02:20:49,538 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 175
+2025-09-05 02:20:49,538 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,543 - __main__ - INFO - Manual exposure: 449µs, ISO 181
+2025-09-05 02:20:49,543 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 181
+2025-09-05 02:20:49,543 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 181
+2025-09-05 02:20:49,543 - __main__ - INFO - Manual exposure: 449µs, ISO 181
+2025-09-05 02:20:49,543 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 181
+2025-09-05 02:20:49,543 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 181
+2025-09-05 02:20:49,544 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,557 - __main__ - INFO - Manual exposure: 449µs, ISO 188
+2025-09-05 02:20:49,557 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 188
+2025-09-05 02:20:49,557 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 188
+2025-09-05 02:20:49,557 - __main__ - INFO - Manual exposure: 449µs, ISO 188
+2025-09-05 02:20:49,557 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 188
+2025-09-05 02:20:49,557 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 188
+2025-09-05 02:20:49,558 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,578 - __main__ - INFO - Manual exposure: 449µs, ISO 195
+2025-09-05 02:20:49,579 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 195
+2025-09-05 02:20:49,579 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 195
+2025-09-05 02:20:49,579 - __main__ - INFO - Manual exposure: 449µs, ISO 195
+2025-09-05 02:20:49,579 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 195
+2025-09-05 02:20:49,579 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 195
+2025-09-05 02:20:49,580 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,661 - __main__ - INFO - Manual exposure: 449µs, ISO 202
+2025-09-05 02:20:49,661 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 202
+2025-09-05 02:20:49,661 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 202
+2025-09-05 02:20:49,661 - __main__ - INFO - Manual exposure: 449µs, ISO 202
+2025-09-05 02:20:49,662 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 202
+2025-09-05 02:20:49,662 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 202
+2025-09-05 02:20:49,662 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,664 - __main__ - INFO - Manual exposure: 449µs, ISO 209
+2025-09-05 02:20:49,665 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 209
+2025-09-05 02:20:49,665 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 209
+2025-09-05 02:20:49,665 - __main__ - INFO - Manual exposure: 449µs, ISO 209
+2025-09-05 02:20:49,665 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 209
+2025-09-05 02:20:49,665 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 209
+2025-09-05 02:20:49,666 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,667 - __main__ - INFO - Manual exposure: 449µs, ISO 215
+2025-09-05 02:20:49,667 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 215
+2025-09-05 02:20:49,667 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 215
+2025-09-05 02:20:49,667 - __main__ - INFO - Manual exposure: 449µs, ISO 215
+2025-09-05 02:20:49,667 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 215
+2025-09-05 02:20:49,667 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 215
+2025-09-05 02:20:49,667 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,682 - __main__ - INFO - Manual exposure: 449µs, ISO 222
+2025-09-05 02:20:49,683 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 222
+2025-09-05 02:20:49,683 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 222
+2025-09-05 02:20:49,683 - __main__ - INFO - Manual exposure: 449µs, ISO 222
+2025-09-05 02:20:49,683 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 222
+2025-09-05 02:20:49,683 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 222
+2025-09-05 02:20:49,683 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,704 - __main__ - INFO - Manual exposure: 449µs, ISO 229
+2025-09-05 02:20:49,705 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 229
+2025-09-05 02:20:49,705 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 229
+2025-09-05 02:20:49,705 - __main__ - INFO - Manual exposure: 449µs, ISO 229
+2025-09-05 02:20:49,705 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 229
+2025-09-05 02:20:49,705 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 229
+2025-09-05 02:20:49,706 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,725 - __main__ - INFO - Manual exposure: 449µs, ISO 236
+2025-09-05 02:20:49,725 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 236
+2025-09-05 02:20:49,725 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 236
+2025-09-05 02:20:49,725 - __main__ - INFO - Manual exposure: 449µs, ISO 236
+2025-09-05 02:20:49,726 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 236
+2025-09-05 02:20:49,726 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 236
+2025-09-05 02:20:49,726 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,728 - __main__ - INFO - Manual exposure: 449µs, ISO 243
+2025-09-05 02:20:49,729 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 243
+2025-09-05 02:20:49,729 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 243
+2025-09-05 02:20:49,729 - __main__ - INFO - Manual exposure: 449µs, ISO 243
+2025-09-05 02:20:49,729 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 243
+2025-09-05 02:20:49,729 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 243
+2025-09-05 02:20:49,729 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,743 - __main__ - INFO - Manual exposure: 449µs, ISO 256
+2025-09-05 02:20:49,743 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 256
+2025-09-05 02:20:49,743 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 256
+2025-09-05 02:20:49,743 - __main__ - INFO - Manual exposure: 449µs, ISO 256
+2025-09-05 02:20:49,743 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 256
+2025-09-05 02:20:49,744 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 256
+2025-09-05 02:20:49,744 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,760 - __main__ - INFO - Manual exposure: 449µs, ISO 270
+2025-09-05 02:20:49,761 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 270
+2025-09-05 02:20:49,761 - __main__ - INFO - Manual exposure: 449µs, ISO 283
+2025-09-05 02:20:49,762 - __main__ - INFO - Manual exposure: 449µs, ISO 304
+2025-09-05 02:20:49,769 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 270
+2025-09-05 02:20:49,771 - __main__ - INFO - Manual exposure: 449µs, ISO 317
+2025-09-05 02:20:49,771 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 283
+2025-09-05 02:20:49,772 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 304
+2025-09-05 02:20:49,772 - __main__ - INFO - Manual exposure: 449µs, ISO 270
+2025-09-05 02:20:49,773 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 304
+2025-09-05 02:20:49,773 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 283
+2025-09-05 02:20:49,773 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 317
+2025-09-05 02:20:49,773 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 270
+2025-09-05 02:20:49,773 - __main__ - INFO - Manual exposure: 449µs, ISO 304
+2025-09-05 02:20:49,773 - __main__ - INFO - Manual exposure: 449µs, ISO 283
+2025-09-05 02:20:49,773 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 317
+2025-09-05 02:20:49,774 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 270
+2025-09-05 02:20:49,774 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 304
+2025-09-05 02:20:49,774 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 283
+2025-09-05 02:20:49,774 - __main__ - INFO - Manual exposure: 449µs, ISO 317
+2025-09-05 02:20:49,774 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,775 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 304
+2025-09-05 02:20:49,775 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,776 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 283
+2025-09-05 02:20:49,776 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 317
+2025-09-05 02:20:49,776 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,776 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 317
+2025-09-05 02:20:49,777 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,778 - __main__ - INFO - Manual exposure: 449µs, ISO 338
+2025-09-05 02:20:49,781 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 338
+2025-09-05 02:20:49,781 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 338
+2025-09-05 02:20:49,782 - __main__ - INFO - Manual exposure: 449µs, ISO 338
+2025-09-05 02:20:49,782 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 338
+2025-09-05 02:20:49,782 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 338
+2025-09-05 02:20:49,783 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,815 - __main__ - INFO - Manual exposure: 449µs, ISO 358
+2025-09-05 02:20:49,815 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 358
+2025-09-05 02:20:49,816 - __main__ - INFO - Manual exposure: 449µs, ISO 378
+2025-09-05 02:20:49,817 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 358
+2025-09-05 02:20:49,817 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 378
+2025-09-05 02:20:49,818 - __main__ - INFO - Manual exposure: 449µs, ISO 392
+2025-09-05 02:20:49,818 - __main__ - INFO - Manual exposure: 449µs, ISO 358
+2025-09-05 02:20:49,819 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 378
+2025-09-05 02:20:49,819 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 392
+2025-09-05 02:20:49,820 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 358
+2025-09-05 02:20:49,820 - __main__ - INFO - Manual exposure: 449µs, ISO 378
+2025-09-05 02:20:49,820 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 392
+2025-09-05 02:20:49,821 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 358
+2025-09-05 02:20:49,821 - __main__ - INFO - Manual exposure: 449µs, ISO 412
+2025-09-05 02:20:49,822 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 378
+2025-09-05 02:20:49,822 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 378
+2025-09-05 02:20:49,822 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,822 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 412
+2025-09-05 02:20:49,822 - __main__ - INFO - Manual exposure: 449µs, ISO 392
+2025-09-05 02:20:49,823 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 412
+2025-09-05 02:20:49,821 - __main__ - INFO - Manual exposure: 449µs, ISO 426
+2025-09-05 02:20:49,823 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,823 - __main__ - INFO - Manual exposure: 449µs, ISO 412
+2025-09-05 02:20:49,823 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 426
+2025-09-05 02:20:49,824 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 412
+2025-09-05 02:20:49,824 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 392
+2025-09-05 02:20:49,824 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 426
+2025-09-05 02:20:49,824 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 412
+2025-09-05 02:20:49,825 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 392
+2025-09-05 02:20:49,826 - __main__ - INFO - Manual exposure: 449µs, ISO 426
+2025-09-05 02:20:49,826 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,826 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,826 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 426
+2025-09-05 02:20:49,827 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 426
+2025-09-05 02:20:49,827 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,862 - __main__ - INFO - Manual exposure: 449µs, ISO 433
+2025-09-05 02:20:49,863 - __main__ - INFO - Manual exposure: 449µs, ISO 439
+2025-09-05 02:20:49,864 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 433
+2025-09-05 02:20:49,864 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 439
+2025-09-05 02:20:49,864 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 433
+2025-09-05 02:20:49,864 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 439
+2025-09-05 02:20:49,865 - __main__ - INFO - Manual exposure: 449µs, ISO 433
+2025-09-05 02:20:49,865 - __main__ - INFO - Manual exposure: 449µs, ISO 439
+2025-09-05 02:20:49,865 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 433
+2025-09-05 02:20:49,865 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 439
+2025-09-05 02:20:49,865 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 439
+2025-09-05 02:20:49,865 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 433
+2025-09-05 02:20:49,865 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,865 - __main__ - INFO - Manual exposure: 449µs, ISO 446
+2025-09-05 02:20:49,866 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:49,867 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 446
+2025-09-05 02:20:49,867 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 446
+2025-09-05 02:20:49,867 - __main__ - INFO - Manual exposure: 449µs, ISO 446
+2025-09-05 02:20:49,868 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 446
+2025-09-05 02:20:49,868 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 446
+2025-09-05 02:20:49,868 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:49] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:51,234 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:53,275 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:55,226 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:57,232 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:20:57,756 - __main__ - INFO - Manual exposure: 449µs, ISO 439
+2025-09-05 02:20:57,756 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 439
+2025-09-05 02:20:57,756 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 439
+2025-09-05 02:20:57,756 - __main__ - INFO - Manual exposure: 449µs, ISO 439
+2025-09-05 02:20:57,756 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 439
+2025-09-05 02:20:57,756 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 439
+2025-09-05 02:20:57,756 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:57,782 - __main__ - INFO - Manual exposure: 449µs, ISO 433
+2025-09-05 02:20:57,782 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 433
+2025-09-05 02:20:57,782 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 433
+2025-09-05 02:20:57,782 - __main__ - INFO - Manual exposure: 449µs, ISO 433
+2025-09-05 02:20:57,782 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 433
+2025-09-05 02:20:57,782 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 433
+2025-09-05 02:20:57,782 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:57,785 - __main__ - INFO - Manual exposure: 449µs, ISO 426
+2025-09-05 02:20:57,785 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 426
+2025-09-05 02:20:57,785 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 426
+2025-09-05 02:20:57,785 - __main__ - INFO - Manual exposure: 449µs, ISO 426
+2025-09-05 02:20:57,785 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 426
+2025-09-05 02:20:57,785 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 426
+2025-09-05 02:20:57,786 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:57,794 - __main__ - INFO - Manual exposure: 449µs, ISO 412
+2025-09-05 02:20:57,794 - __main__ - INFO - Manual exposure: 449µs, ISO 405
+2025-09-05 02:20:57,794 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 412
+2025-09-05 02:20:57,794 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 405
+2025-09-05 02:20:57,794 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 412
+2025-09-05 02:20:57,794 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 405
+2025-09-05 02:20:57,794 - __main__ - INFO - Manual exposure: 449µs, ISO 412
+2025-09-05 02:20:57,794 - __main__ - INFO - Manual exposure: 449µs, ISO 405
+2025-09-05 02:20:57,794 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 412
+2025-09-05 02:20:57,795 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 405
+2025-09-05 02:20:57,795 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 412
+2025-09-05 02:20:57,795 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 405
+2025-09-05 02:20:57,795 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:57,795 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:57,823 - __main__ - INFO - Manual exposure: 449µs, ISO 392
+2025-09-05 02:20:57,823 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 392
+2025-09-05 02:20:57,824 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 392
+2025-09-05 02:20:57,824 - __main__ - INFO - Manual exposure: 449µs, ISO 392
+2025-09-05 02:20:57,824 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 392
+2025-09-05 02:20:57,824 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 392
+2025-09-05 02:20:57,824 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:57,834 - __main__ - INFO - Manual exposure: 449µs, ISO 385
+2025-09-05 02:20:57,835 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 385
+2025-09-05 02:20:57,835 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 385
+2025-09-05 02:20:57,835 - __main__ - INFO - Manual exposure: 449µs, ISO 385
+2025-09-05 02:20:57,835 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 385
+2025-09-05 02:20:57,835 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 385
+2025-09-05 02:20:57,836 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:57,843 - __main__ - INFO - Manual exposure: 449µs, ISO 378
+2025-09-05 02:20:57,843 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 378
+2025-09-05 02:20:57,844 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 378
+2025-09-05 02:20:57,844 - __main__ - INFO - Manual exposure: 449µs, ISO 378
+2025-09-05 02:20:57,844 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 378
+2025-09-05 02:20:57,844 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 378
+2025-09-05 02:20:57,844 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:57,851 - __main__ - INFO - Manual exposure: 449µs, ISO 371
+2025-09-05 02:20:57,855 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 371
+2025-09-05 02:20:57,856 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 371
+2025-09-05 02:20:57,856 - __main__ - INFO - Manual exposure: 449µs, ISO 371
+2025-09-05 02:20:57,856 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 371
+2025-09-05 02:20:57,857 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 371
+2025-09-05 02:20:57,857 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:57,860 - __main__ - INFO - Manual exposure: 449µs, ISO 365
+2025-09-05 02:20:57,861 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 365
+2025-09-05 02:20:57,861 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 365
+2025-09-05 02:20:57,861 - __main__ - INFO - Manual exposure: 449µs, ISO 365
+2025-09-05 02:20:57,861 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 365
+2025-09-05 02:20:57,861 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 365
+2025-09-05 02:20:57,861 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:57,872 - __main__ - INFO - Manual exposure: 449µs, ISO 358
+2025-09-05 02:20:57,873 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 358
+2025-09-05 02:20:57,874 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 358
+2025-09-05 02:20:57,876 - __main__ - INFO - Manual exposure: 449µs, ISO 358
+2025-09-05 02:20:57,877 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 358
+2025-09-05 02:20:57,877 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 358
+2025-09-05 02:20:57,878 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:57,950 - __main__ - INFO - Manual exposure: 449µs, ISO 344
+2025-09-05 02:20:57,950 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 344
+2025-09-05 02:20:57,951 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 344
+2025-09-05 02:20:57,951 - __main__ - INFO - Manual exposure: 449µs, ISO 344
+2025-09-05 02:20:57,951 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 344
+2025-09-05 02:20:57,951 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 344
+2025-09-05 02:20:57,953 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:57,958 - __main__ - INFO - Manual exposure: 449µs, ISO 324
+2025-09-05 02:20:57,958 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 324
+2025-09-05 02:20:57,958 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 324
+2025-09-05 02:20:57,958 - __main__ - INFO - Manual exposure: 449µs, ISO 324
+2025-09-05 02:20:57,958 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 324
+2025-09-05 02:20:57,958 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 324
+2025-09-05 02:20:57,959 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:57,960 - __main__ - INFO - Manual exposure: 449µs, ISO 338
+2025-09-05 02:20:57,960 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 338
+2025-09-05 02:20:57,960 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 338
+2025-09-05 02:20:57,960 - __main__ - INFO - Manual exposure: 449µs, ISO 338
+2025-09-05 02:20:57,960 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 338
+2025-09-05 02:20:57,960 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 338
+2025-09-05 02:20:57,960 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:57,968 - __main__ - INFO - Manual exposure: 449µs, ISO 317
+2025-09-05 02:20:57,969 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 317
+2025-09-05 02:20:57,969 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 317
+2025-09-05 02:20:57,969 - __main__ - INFO - Manual exposure: 449µs, ISO 317
+2025-09-05 02:20:57,969 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 317
+2025-09-05 02:20:57,969 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 317
+2025-09-05 02:20:57,969 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:57,971 - __main__ - INFO - Manual exposure: 449µs, ISO 310
+2025-09-05 02:20:57,972 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 310
+2025-09-05 02:20:57,972 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 310
+2025-09-05 02:20:57,972 - __main__ - INFO - Manual exposure: 449µs, ISO 310
+2025-09-05 02:20:57,973 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 310
+2025-09-05 02:20:57,973 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 310
+2025-09-05 02:20:57,974 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:57,994 - __main__ - INFO - Manual exposure: 449µs, ISO 304
+2025-09-05 02:20:57,994 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 304
+2025-09-05 02:20:57,995 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 304
+2025-09-05 02:20:57,995 - __main__ - INFO - Manual exposure: 449µs, ISO 304
+2025-09-05 02:20:57,995 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 304
+2025-09-05 02:20:57,995 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 304
+2025-09-05 02:20:57,995 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:57] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,007 - __main__ - INFO - Manual exposure: 449µs, ISO 270
+2025-09-05 02:20:58,008 - __main__ - INFO - Manual exposure: 449µs, ISO 276
+2025-09-05 02:20:58,008 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 270
+2025-09-05 02:20:58,009 - __main__ - INFO - Manual exposure: 449µs, ISO 283
+2025-09-05 02:20:58,009 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 270
+2025-09-05 02:20:58,009 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 276
+2025-09-05 02:20:58,010 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 283
+2025-09-05 02:20:58,011 - __main__ - INFO - Manual exposure: 449µs, ISO 290
+2025-09-05 02:20:58,011 - __main__ - INFO - Manual exposure: 449µs, ISO 270
+2025-09-05 02:20:58,011 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 276
+2025-09-05 02:20:58,011 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 283
+2025-09-05 02:20:58,012 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 290
+2025-09-05 02:20:58,012 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 270
+2025-09-05 02:20:58,012 - __main__ - INFO - Manual exposure: 449µs, ISO 276
+2025-09-05 02:20:58,012 - __main__ - INFO - Manual exposure: 449µs, ISO 283
+2025-09-05 02:20:58,012 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 290
+2025-09-05 02:20:58,012 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 270
+2025-09-05 02:20:58,012 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 276
+2025-09-05 02:20:58,012 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 283
+2025-09-05 02:20:58,012 - __main__ - INFO - Manual exposure: 449µs, ISO 290
+2025-09-05 02:20:58,013 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,013 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 276
+2025-09-05 02:20:58,013 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 283
+2025-09-05 02:20:58,013 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 290
+2025-09-05 02:20:58,014 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,014 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,015 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 290
+2025-09-05 02:20:58,015 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,023 - __main__ - INFO - Manual exposure: 449µs, ISO 263
+2025-09-05 02:20:58,023 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 263
+2025-09-05 02:20:58,023 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 263
+2025-09-05 02:20:58,023 - __main__ - INFO - Manual exposure: 449µs, ISO 263
+2025-09-05 02:20:58,023 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 263
+2025-09-05 02:20:58,023 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 263
+2025-09-05 02:20:58,024 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,044 - __main__ - INFO - Manual exposure: 449µs, ISO 256
+2025-09-05 02:20:58,044 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 256
+2025-09-05 02:20:58,044 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 256
+2025-09-05 02:20:58,044 - __main__ - INFO - Manual exposure: 449µs, ISO 256
+2025-09-05 02:20:58,045 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 256
+2025-09-05 02:20:58,045 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 256
+2025-09-05 02:20:58,045 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,054 - __main__ - INFO - Manual exposure: 449µs, ISO 249
+2025-09-05 02:20:58,054 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 249
+2025-09-05 02:20:58,054 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 249
+2025-09-05 02:20:58,054 - __main__ - INFO - Manual exposure: 449µs, ISO 249
+2025-09-05 02:20:58,055 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 249
+2025-09-05 02:20:58,055 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 249
+2025-09-05 02:20:58,055 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,117 - __main__ - INFO - Manual exposure: 449µs, ISO 243
+2025-09-05 02:20:58,117 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 243
+2025-09-05 02:20:58,117 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 243
+2025-09-05 02:20:58,117 - __main__ - INFO - Manual exposure: 449µs, ISO 243
+2025-09-05 02:20:58,117 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 243
+2025-09-05 02:20:58,118 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 243
+2025-09-05 02:20:58,118 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,120 - __main__ - INFO - Manual exposure: 449µs, ISO 236
+2025-09-05 02:20:58,120 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 236
+2025-09-05 02:20:58,120 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 236
+2025-09-05 02:20:58,120 - __main__ - INFO - Manual exposure: 449µs, ISO 236
+2025-09-05 02:20:58,121 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 236
+2025-09-05 02:20:58,121 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 236
+2025-09-05 02:20:58,121 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,127 - __main__ - INFO - Manual exposure: 449µs, ISO 222
+2025-09-05 02:20:58,127 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 222
+2025-09-05 02:20:58,128 - __main__ - INFO - Manual exposure: 449µs, ISO 229
+2025-09-05 02:20:58,128 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 222
+2025-09-05 02:20:58,129 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 229
+2025-09-05 02:20:58,129 - __main__ - INFO - Manual exposure: 449µs, ISO 222
+2025-09-05 02:20:58,129 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 229
+2025-09-05 02:20:58,130 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 222
+2025-09-05 02:20:58,130 - __main__ - INFO - Manual exposure: 449µs, ISO 229
+2025-09-05 02:20:58,130 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 222
+2025-09-05 02:20:58,130 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 229
+2025-09-05 02:20:58,130 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,131 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 229
+2025-09-05 02:20:58,131 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,142 - __main__ - INFO - Manual exposure: 449µs, ISO 215
+2025-09-05 02:20:58,142 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 215
+2025-09-05 02:20:58,142 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 215
+2025-09-05 02:20:58,143 - __main__ - INFO - Manual exposure: 449µs, ISO 215
+2025-09-05 02:20:58,143 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 215
+2025-09-05 02:20:58,143 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 215
+2025-09-05 02:20:58,143 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,154 - __main__ - INFO - Manual exposure: 449µs, ISO 209
+2025-09-05 02:20:58,155 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 209
+2025-09-05 02:20:58,155 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 209
+2025-09-05 02:20:58,155 - __main__ - INFO - Manual exposure: 449µs, ISO 209
+2025-09-05 02:20:58,155 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 209
+2025-09-05 02:20:58,155 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 209
+2025-09-05 02:20:58,156 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,168 - __main__ - INFO - Manual exposure: 449µs, ISO 202
+2025-09-05 02:20:58,168 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 202
+2025-09-05 02:20:58,168 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 202
+2025-09-05 02:20:58,168 - __main__ - INFO - Manual exposure: 449µs, ISO 202
+2025-09-05 02:20:58,168 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 202
+2025-09-05 02:20:58,168 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 202
+2025-09-05 02:20:58,169 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,175 - __main__ - INFO - Manual exposure: 449µs, ISO 195
+2025-09-05 02:20:58,175 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 195
+2025-09-05 02:20:58,175 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 195
+2025-09-05 02:20:58,176 - __main__ - INFO - Manual exposure: 449µs, ISO 195
+2025-09-05 02:20:58,176 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 195
+2025-09-05 02:20:58,176 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 195
+2025-09-05 02:20:58,176 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,276 - __main__ - INFO - Manual exposure: 449µs, ISO 181
+2025-09-05 02:20:58,277 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 181
+2025-09-05 02:20:58,277 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 181
+2025-09-05 02:20:58,278 - __main__ - INFO - Manual exposure: 449µs, ISO 188
+2025-09-05 02:20:58,278 - __main__ - INFO - Manual exposure: 449µs, ISO 181
+2025-09-05 02:20:58,278 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 188
+2025-09-05 02:20:58,278 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 181
+2025-09-05 02:20:58,278 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 188
+2025-09-05 02:20:58,278 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 181
+2025-09-05 02:20:58,278 - __main__ - INFO - Manual exposure: 449µs, ISO 188
+2025-09-05 02:20:58,279 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,280 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 188
+2025-09-05 02:20:58,280 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 188
+2025-09-05 02:20:58,281 - __main__ - INFO - Manual exposure: 449µs, ISO 168
+2025-09-05 02:20:58,281 - __main__ - INFO - Manual exposure: 449µs, ISO 175
+2025-09-05 02:20:58,282 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,282 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 168
+2025-09-05 02:20:58,282 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 175
+2025-09-05 02:20:58,282 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 168
+2025-09-05 02:20:58,282 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 175
+2025-09-05 02:20:58,283 - __main__ - INFO - Manual exposure: 449µs, ISO 168
+2025-09-05 02:20:58,283 - __main__ - INFO - Manual exposure: 449µs, ISO 175
+2025-09-05 02:20:58,283 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 168
+2025-09-05 02:20:58,284 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 175
+2025-09-05 02:20:58,284 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 168
+2025-09-05 02:20:58,285 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 175
+2025-09-05 02:20:58,285 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,285 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,299 - __main__ - INFO - Manual exposure: 449µs, ISO 161
+2025-09-05 02:20:58,299 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 161
+2025-09-05 02:20:58,300 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 161
+2025-09-05 02:20:58,300 - __main__ - INFO - Manual exposure: 449µs, ISO 161
+2025-09-05 02:20:58,300 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 161
+2025-09-05 02:20:58,300 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 161
+2025-09-05 02:20:58,301 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,318 - __main__ - INFO - Manual exposure: 449µs, ISO 154
+2025-09-05 02:20:58,318 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 154
+2025-09-05 02:20:58,319 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 154
+2025-09-05 02:20:58,319 - __main__ - INFO - Manual exposure: 449µs, ISO 154
+2025-09-05 02:20:58,320 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 154
+2025-09-05 02:20:58,321 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 154
+2025-09-05 02:20:58,322 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,360 - __main__ - INFO - Manual exposure: 449µs, ISO 148
+2025-09-05 02:20:58,360 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 148
+2025-09-05 02:20:58,360 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 148
+2025-09-05 02:20:58,360 - __main__ - INFO - Manual exposure: 449µs, ISO 148
+2025-09-05 02:20:58,361 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 148
+2025-09-05 02:20:58,361 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 148
+2025-09-05 02:20:58,361 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,457 - __main__ - INFO - Manual exposure: 449µs, ISO 141
+2025-09-05 02:20:58,457 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 141
+2025-09-05 02:20:58,458 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 141
+2025-09-05 02:20:58,458 - __main__ - INFO - Manual exposure: 449µs, ISO 141
+2025-09-05 02:20:58,458 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 141
+2025-09-05 02:20:58,458 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 141
+2025-09-05 02:20:58,459 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,549 - __main__ - INFO - Manual exposure: 449µs, ISO 134
+2025-09-05 02:20:58,549 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 134
+2025-09-05 02:20:58,549 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 134
+2025-09-05 02:20:58,549 - __main__ - INFO - Manual exposure: 449µs, ISO 134
+2025-09-05 02:20:58,549 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 134
+2025-09-05 02:20:58,549 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 134
+2025-09-05 02:20:58,550 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,624 - __main__ - INFO - Manual exposure: 449µs, ISO 127
+2025-09-05 02:20:58,625 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 127
+2025-09-05 02:20:58,625 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 127
+2025-09-05 02:20:58,625 - __main__ - INFO - Manual exposure: 449µs, ISO 127
+2025-09-05 02:20:58,625 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 127
+2025-09-05 02:20:58,625 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 127
+2025-09-05 02:20:58,625 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,677 - __main__ - INFO - Manual exposure: 449µs, ISO 120
+2025-09-05 02:20:58,678 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 120
+2025-09-05 02:20:58,678 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 120
+2025-09-05 02:20:58,678 - __main__ - INFO - Manual exposure: 449µs, ISO 120
+2025-09-05 02:20:58,679 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 120
+2025-09-05 02:20:58,679 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 120
+2025-09-05 02:20:58,679 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,777 - __main__ - INFO - Manual exposure: 449µs, ISO 114
+2025-09-05 02:20:58,778 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 114
+2025-09-05 02:20:58,778 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 114
+2025-09-05 02:20:58,778 - __main__ - INFO - Manual exposure: 449µs, ISO 114
+2025-09-05 02:20:58,778 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 114
+2025-09-05 02:20:58,778 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 114
+2025-09-05 02:20:58,779 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:58,890 - __main__ - INFO - Manual exposure: 449µs, ISO 107
+2025-09-05 02:20:58,890 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 107
+2025-09-05 02:20:58,890 - __main__ - INFO - ✅ Camera parameter updated: iso_sensitivity = 107
+2025-09-05 02:20:58,890 - __main__ - INFO - Manual exposure: 449µs, ISO 107
+2025-09-05 02:20:58,890 - __main__ - INFO - ✅ Camera control sent: iso_sensitivity = 107
+2025-09-05 02:20:58,891 - __main__ - INFO - ✓ Camera parameter updated: iso_sensitivity = 107
+2025-09-05 02:20:58,891 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:58] "POST /api/update_camera_parameter HTTP/1.1" 200 -
+2025-09-05 02:20:59,232 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:20:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:01,218 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:03,228 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:05,224 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:07,219 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:07,357 - __main__ - INFO - 🔄 Resetting camera to hardware defaults...
+2025-09-05 02:21:07,357 - __main__ - INFO - ✅ Camera reset to hardware defaults (auto modes enabled)
+2025-09-05 02:21:07,358 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:07] "POST /api/reset_camera_defaults HTTP/1.1" 200 -
+2025-09-05 02:21:09,226 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:11,218 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:13,225 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:15,219 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:15,693 - __main__ - INFO - 🔄 Resetting camera to hardware defaults...
+2025-09-05 02:21:15,693 - __main__ - INFO - ✅ Camera reset to hardware defaults (auto modes enabled)
+2025-09-05 02:21:15,694 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:15] "POST /api/reset_camera_defaults HTTP/1.1" 200 -
+2025-09-05 02:21:17,229 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:19,260 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:21,210 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:23,227 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:25,282 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:27,259 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:29,214 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:31,218 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:33,219 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:35,287 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:37,221 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:39,223 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:41,211 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:43,269 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:45,229 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:47,217 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:49,213 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:51,220 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:53,268 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:55,210 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:57,231 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:21:59,254 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:21:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:01,247 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:03,219 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:05,229 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:07,233 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:09,225 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:11,235 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:13,227 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:15,230 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:17,252 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:19,235 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:21,226 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:23,225 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:25,224 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:27,349 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:29,214 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:31,221 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:33,264 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:35,218 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:37,235 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:39,242 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:41,263 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:43,217 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:45,221 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:47,228 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:49,271 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:51,235 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:53,235 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:55,213 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:57,270 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:22:59,246 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:22:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:01,219 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:03,216 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:05,235 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:07,247 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:09,216 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:11,229 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:13,234 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:15,243 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:17,222 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:19,224 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:21,229 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:23,225 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:25,219 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:27,237 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:29,223 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:31,257 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:33,227 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:33] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:35,220 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:35] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:37,233 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:37] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:39,265 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:39] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:41,234 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:41] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:43,229 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:45,230 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:45] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:47,235 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:47] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:49,216 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:49] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:51,226 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:53,221 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:53] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:55,237 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:57,225 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:57] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:23:59,282 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:23:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:24:01,228 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:24:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:24:03,217 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:24:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:24:05,233 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:24:05] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:24:07,277 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:24:07] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:24:09,220 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:24:09] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:24:11,217 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:24:11] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:24:13,223 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:24:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:24:15,234 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:24:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:24:17,233 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:24:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:24:19,228 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:24:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:24:21,238 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:24:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:24:23,217 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:24:23] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:24:25,221 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:24:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:24:27,023 - __main__ - INFO - Received interrupt signal
+2025-09-05 02:24:27,226 - werkzeug - INFO - 10.27.119.39 - - [05/Sep/2025 02:24:27] "GET /api/status HTTP/1.1" 200 -
+2025-09-05 02:24:27,557 - __main__ - INFO - ✓ Inference worker thread stopped

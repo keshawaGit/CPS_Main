@@ -1,0 +1,277 @@
+{
+  "session_info": {
+    "session_id": "20250814_000833",
+    "start_time": "2025-08-14T00:13:25.532846",
+    "end_time": "2025-08-14T00:17:25.686587",
+    "total_time_seconds": 240.15394115447998,
+    "successful_captures": 5,
+    "total_planned_captures": 5,
+    "success_rate": 100.0
+  },
+  "configuration": {
+    "capture_settings": {
+      "total_captures": 5,
+      "interval_seconds": 60,
+      "warmup_time": 10,
+      "capture_timeout": 30,
+      "description": "Settings for scheduled image capture"
+    },
+    "camera_settings": {
+      "confidence_threshold": 0.7,
+      "depth_plane": 823,
+      "rgb_weight": 0.4,
+      "thermal_weight": 0.6,
+      "fps": 5,
+      "resolution": "1080p",
+      "poe_ip": "169.254.1.222",
+      "description": "Camera and thermal alignment parameters"
+    },
+    "analysis_settings": {
+      "save_images": true,
+      "save_thermal_data": true,
+      "create_annotated_images": true,
+      "enable_fst_analysis": true,
+      "enable_color_analysis": true,
+      "fst_hottest_pixels_ratio": 0.2,
+      "description": "Analysis and data saving options"
+    },
+    "output_settings": {
+      "create_summary_report": true,
+      "export_json": true,
+      "export_csv": true,
+      "cleanup_temp_files": false,
+      "compress_output": false,
+      "description": "Output and export configuration"
+    },
+    "system_settings": {
+      "max_processing_time": 180,
+      "cpu_threshold": 85,
+      "memory_threshold": 85,
+      "enable_system_monitoring": true,
+      "temperature_threshold": 70,
+      "description": "System performance and safety limits"
+    },
+    "web_panel_settings": {
+      "port": 5000,
+      "enable_live_feed": true,
+      "feed_fps": 10,
+      "enable_remote_control": true,
+      "auto_refresh_interval": 2000,
+      "enable_snapshots": true,
+      "snapshot_quality": 90,
+      "description": "Web control panel configuration"
+    },
+    "display_settings": {
+      "show_detections": true,
+      "show_thermal_overlay": true,
+      "show_fst_data": true,
+      "show_color_data": true,
+      "default_view": "blended",
+      "overlay_opacity": 0.7,
+      "description": "Display and visualization options"
+    },
+    "color_analysis": {
+      "red_hue_ranges": [
+        [
+          0,
+          19
+        ],
+        [
+          165,
+          180
+        ]
+      ],
+      "yellow_hue_range": [
+        20,
+        34
+      ],
+      "green_hue_range": [
+        35,
+        85
+      ],
+      "saturation_threshold": 40,
+      "value_threshold": 40,
+      "description": "HSV color analysis parameters"
+    },
+    "thermal_analysis": {
+      "min_valid_temperature": -10,
+      "max_valid_temperature": 60,
+      "nan_handling": "interpolate",
+      "smoothing_enabled": false,
+      "description": "Thermal data processing settings"
+    },
+    "profiles": {
+      "quick_test": {
+        "total_captures": 3,
+        "interval_seconds": 10,
+        "description": "Quick testing profile"
+      },
+      "hourly_monitoring": {
+        "total_captures": 12,
+        "interval_seconds": 300,
+        "description": "Hourly monitoring for 1 hour"
+      },
+      "daily_sampling": {
+        "total_captures": 24,
+        "interval_seconds": 3600,
+        "description": "Daily sampling every hour"
+      },
+      "intensive_study": {
+        "total_captures": 60,
+        "interval_seconds": 60,
+        "description": "Intensive 1-hour study"
+      }
+    }
+  },
+  "summary_statistics": {
+    "fruit_counts": {
+      "total_apples": 1,
+      "total_grapes": 0,
+      "total_detections": 1,
+      "avg_per_capture": 0.2
+    },
+    "performance": {
+      "avg_inference_time_ms": 1286.4807605743408,
+      "min_inference_time_ms": 1254.0311813354492,
+      "max_inference_time_ms": 1309.067964553833
+    },
+    "fst_statistics": {
+      "count": 1,
+      "mean": 22.542850494384766,
+      "std": 0.0,
+      "min": 22.542850494384766,
+      "max": 22.542850494384766
+    },
+    "thermal_statistics": {
+      "count": 1,
+      "mean": 21.785499572753906,
+      "std": 0.0,
+      "min": 21.785499572753906,
+      "max": 21.785499572753906
+    },
+    "color_statistics": {
+      "red": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "yellow": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "green": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "captures": [
+    {
+      "capture_number": 1,
+      "timestamp": "2025-08-14 00:13:25.532846",
+      "total_detections": 0,
+      "apple_count": 0,
+      "grape_count": 0,
+      "inference_time_ms": 1254.0311813354492,
+      "system_stats": {
+        "cpu_usage": 2.4,
+        "memory_usage": 31.6,
+        "temperature": 61.7
+      },
+      "detections": []
+    },
+    {
+      "capture_number": 2,
+      "timestamp": "2025-08-14 00:14:25.558013",
+      "total_detections": 1,
+      "apple_count": 1,
+      "grape_count": 0,
+      "inference_time_ms": 1273.0770111083984,
+      "system_stats": {
+        "cpu_usage": 7.5,
+        "memory_usage": 31.7,
+        "temperature": 57.85
+      },
+      "detections": [
+        {
+          "index": 0,
+          "class_name": "apple",
+          "confidence": 0.8394213914871216,
+          "bbox": [
+            73,
+            110,
+            149,
+            265
+          ],
+          "thermal_stats": {
+            "min": 19.90625,
+            "max": 23.09375,
+            "mean": 21.785499572753906,
+            "std": 0.6029117107391357,
+            "count": 10956
+          },
+          "fst_data": {
+            "fst": 22.542850494384766,
+            "min_temp": 19.90625,
+            "max_temp": 23.09375
+          },
+          "color_data": {
+            "red_percent": 0.0,
+            "yellow_percent": 0.0,
+            "green_percent": 0.0
+          }
+        }
+      ],
+      "logged_image_ids": [
+        "IMG_000001_20250814_001425"
+      ]
+    },
+    {
+      "capture_number": 3,
+      "timestamp": "2025-08-14 00:15:25.594763",
+      "total_detections": 0,
+      "apple_count": 0,
+      "grape_count": 0,
+      "inference_time_ms": 1309.067964553833,
+      "system_stats": {
+        "cpu_usage": 7.5,
+        "memory_usage": 31.7,
+        "temperature": 55.1
+      },
+      "detections": []
+    },
+    {
+      "capture_number": 4,
+      "timestamp": "2025-08-14 00:16:25.631089",
+      "total_detections": 0,
+      "apple_count": 0,
+      "grape_count": 0,
+      "inference_time_ms": 1295.2470779418945,
+      "system_stats": {
+        "cpu_usage": 7.5,
+        "memory_usage": 32.0,
+        "temperature": 54.55
+      },
+      "detections": []
+    },
+    {
+      "capture_number": 5,
+      "timestamp": "2025-08-14 00:17:25.659691",
+      "total_detections": 0,
+      "apple_count": 0,
+      "grape_count": 0,
+      "inference_time_ms": 1300.980567932129,
+      "system_stats": {
+        "cpu_usage": 0.0,
+        "memory_usage": 31.8,
+        "temperature": 54.0
+      },
+      "detections": []
+    }
+  ]
+}
